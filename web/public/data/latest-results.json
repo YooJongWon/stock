@@ -1,221 +1,192 @@
 {
   "schema_version": 1,
   "status": "success",
-  "last_successful_run_at": "2026-11-27T22:01:01.558857+00:00",
-  "data_date": "2026-11-27",
+  "last_successful_run_at": "2026-11-30T22:36:49.673894+00:00",
+  "data_date": "2026-11-30",
   "spy_regime": "RISK_OFF",
-  "spy_reference_date": "2026-11-27",
+  "spy_reference_date": "2026-11-30",
   "monthly_momentum": {
-    "reference_date": "2026-10-30",
-    "rebalance_open_at": "2026-11-02T14:30:00+00:00",
-    "period_start": "2025-10-29",
-    "period_end": "2026-10-01",
-    "eligible_count": 1510,
+    "reference_date": "2026-11-30",
+    "rebalance_open_at": "2026-12-01T14:30:00+00:00",
+    "next_rebalance": {
+      "ranking_date": "2026-12-31",
+      "open_at": "2027-01-04T14:30:00+00:00"
+    },
+    "period_start": "2025-11-26",
+    "period_end": "2026-10-29",
+    "eligible_count": 1587,
     "items": [
-      {
-        "ticker": "AXTI",
-        "name": "AXT Inc - Common Stock",
-        "exchange": "NASDAQ",
-        "return_pct": 1057.1427945152261
-      },
       {
         "ticker": "MRNA",
         "name": "Moderna, Inc. - Common Stock",
         "exchange": "NASDAQ",
-        "return_pct": 664.9392575116715
+        "return_pct": 790.6836963943332
       },
       {
-        "ticker": "TXG",
-        "name": "10x Genomics, Inc. - Common Stock",
+        "ticker": "SLS",
+        "name": "SELLAS Life Sciences Group, Inc.  - Common Stock",
         "exchange": "NASDAQ",
-        "return_pct": 588.0620524106893
+        "return_pct": 595.8903823254107
       },
       {
-        "ticker": "ERAS",
-        "name": "Erasca, Inc. - Common Stock",
+        "ticker": "AXTI",
+        "name": "AXT Inc - Common Stock",
         "exchange": "NASDAQ",
-        "return_pct": 517.796634398327
-      },
-      {
-        "ticker": "MXL",
-        "name": "MaxLinear, Inc - Common Stock",
-        "exchange": "NASDAQ",
-        "return_pct": 505.6541914236904
+        "return_pct": 482.5837529120149
       },
       {
         "ticker": "TWST",
         "name": "Twist Bioscience Corporation - Common Stock",
         "exchange": "NASDAQ",
-        "return_pct": 483.82492516868876
+        "return_pct": 447.1608604849719
+      },
+      {
+        "ticker": "ERAS",
+        "name": "Erasca, Inc. - Common Stock",
+        "exchange": "NASDAQ",
+        "return_pct": 378.59421707759464
+      },
+      {
+        "ticker": "MXL",
+        "name": "MaxLinear, Inc - Common Stock",
+        "exchange": "NASDAQ",
+        "return_pct": 363.79535334529993
       },
       {
         "ticker": "KOD",
         "name": "Kodiak Sciences Inc - Common Stock",
         "exchange": "NASDAQ",
-        "return_pct": 420.12676966281947
+        "return_pct": 347.4153259198898
       },
       {
-        "ticker": "LITE",
-        "name": "Lumentum Holdings Inc. - Common Stock",
+        "ticker": "TXG",
+        "name": "10x Genomics, Inc. - Common Stock",
         "exchange": "NASDAQ",
-        "return_pct": 388.04369761734165
+        "return_pct": 334.933349609375
       },
       {
         "ticker": "MU",
         "name": "Micron Technology, Inc. - Common Stock",
         "exchange": "NASDAQ",
-        "return_pct": 384.6946073879846
+        "return_pct": 306.2065122203646
       },
       {
         "ticker": "CDNA",
         "name": "CareDx, Inc. - Common Stock",
         "exchange": "NASDAQ",
-        "return_pct": 363.79555038796445
+        "return_pct": 301.5721436703707
       }
     ],
-    "source": "existing_momentum_price_cache",
-    "universe_count": 5562,
-    "price_histories_read": 4201,
+    "previous": {
+      "reference_date": "2026-10-30",
+      "items": [
+        {
+          "ticker": "AXTI",
+          "name": "AXT Inc - Common Stock",
+          "exchange": "NASDAQ",
+          "return_pct": 1057.1427945152261
+        },
+        {
+          "ticker": "MRNA",
+          "name": "Moderna, Inc. - Common Stock",
+          "exchange": "NASDAQ",
+          "return_pct": 664.9392575116715
+        },
+        {
+          "ticker": "TXG",
+          "name": "10x Genomics, Inc. - Common Stock",
+          "exchange": "NASDAQ",
+          "return_pct": 588.0620524106893
+        },
+        {
+          "ticker": "ERAS",
+          "name": "Erasca, Inc. - Common Stock",
+          "exchange": "NASDAQ",
+          "return_pct": 517.796634398327
+        },
+        {
+          "ticker": "MXL",
+          "name": "MaxLinear, Inc - Common Stock",
+          "exchange": "NASDAQ",
+          "return_pct": 505.6541914236904
+        },
+        {
+          "ticker": "TWST",
+          "name": "Twist Bioscience Corporation - Common Stock",
+          "exchange": "NASDAQ",
+          "return_pct": 483.82492516868876
+        },
+        {
+          "ticker": "KOD",
+          "name": "Kodiak Sciences Inc - Common Stock",
+          "exchange": "NASDAQ",
+          "return_pct": 420.12676966281947
+        },
+        {
+          "ticker": "LITE",
+          "name": "Lumentum Holdings Inc. - Common Stock",
+          "exchange": "NASDAQ",
+          "return_pct": 388.04369761734165
+        },
+        {
+          "ticker": "MU",
+          "name": "Micron Technology, Inc. - Common Stock",
+          "exchange": "NASDAQ",
+          "return_pct": 384.6946073879846
+        },
+        {
+          "ticker": "CDNA",
+          "name": "CareDx, Inc. - Common Stock",
+          "exchange": "NASDAQ",
+          "return_pct": 363.79555038796445
+        }
+      ]
+    },
     "daily_risk": {
-      "reference_date": "2026-11-27",
-      "start_date": "2026-11-02",
+      "reference_date": "2026-11-30",
+      "start_date": "2026-12-01",
       "items": {
-        "AXTI": {
-          "status": "severe",
-          "drawdown_pct": -35.4455,
-          "rebalance_return_pct": -35.4455
-        },
         "MRNA": {
-          "status": "severe",
-          "drawdown_pct": -15.0037,
-          "rebalance_return_pct": 1.9986
+          "status": "pending"
         },
-        "TXG": {
-          "status": "severe",
-          "drawdown_pct": -19.5989,
-          "rebalance_return_pct": -19.5989
+        "SLS": {
+          "status": "pending"
         },
-        "ERAS": {
-          "status": "normal",
-          "drawdown_pct": 0.0,
-          "rebalance_return_pct": 14.2276
-        },
-        "MXL": {
-          "status": "severe",
-          "drawdown_pct": -34.3343,
-          "rebalance_return_pct": -34.3343
+        "AXTI": {
+          "status": "pending"
         },
         "TWST": {
-          "status": "severe",
-          "drawdown_pct": -28.2627,
-          "rebalance_return_pct": -28.2627
+          "status": "pending"
+        },
+        "ERAS": {
+          "status": "pending"
+        },
+        "MXL": {
+          "status": "pending"
         },
         "KOD": {
-          "status": "normal",
-          "drawdown_pct": -2.7642,
-          "rebalance_return_pct": 12.2848
+          "status": "pending"
         },
-        "LITE": {
-          "status": "severe",
-          "drawdown_pct": -35.8756,
-          "rebalance_return_pct": -35.8756
+        "TXG": {
+          "status": "pending"
         },
         "MU": {
-          "status": "severe",
-          "drawdown_pct": -27.3531,
-          "rebalance_return_pct": -27.3531
+          "status": "pending"
         },
         "CDNA": {
-          "status": "severe",
-          "drawdown_pct": -12.784,
-          "rebalance_return_pct": -11.7869
+          "status": "pending"
         }
       }
     },
-    "next_rebalance": {
-      "ranking_date": "2026-11-30",
-      "open_at": "2026-12-01T14:30:00+00:00"
-    },
     "company_risk": {
-      "checked_at": "2026-11-27T22:00:45.140063+00:00",
-      "price_date": "2026-11-27",
-      "price_context": {
-        "AXTI": {
-          "daily_return_pct": 13.73,
-          "spy_change": 1.62,
-          "sector_change": 2.8
-        },
-        "MRNA": {
-          "daily_return_pct": 3.53,
-          "spy_change": 1.62,
-          "sector_change": 0.28
-        },
-        "TXG": {
-          "daily_return_pct": 1.53,
-          "spy_change": 1.62,
-          "sector_change": 0.28
-        },
-        "ERAS": {
-          "daily_return_pct": 6.57,
-          "spy_change": 1.62,
-          "sector_change": 0.28
-        },
-        "MXL": {
-          "daily_return_pct": 6.61,
-          "spy_change": 1.62,
-          "sector_change": 2.8
-        },
-        "TWST": {
-          "daily_return_pct": 1.67,
-          "spy_change": 1.62,
-          "sector_change": 0.28
-        },
-        "KOD": {
-          "daily_return_pct": 1.02,
-          "spy_change": 1.62,
-          "sector_change": 0.28
-        },
-        "LITE": {
-          "daily_return_pct": 7.98,
-          "spy_change": 1.62,
-          "sector_change": 2.8
-        },
-        "MU": {
-          "daily_return_pct": 7.6,
-          "spy_change": 1.62,
-          "sector_change": 2.8
-        },
-        "CDNA": {
-          "daily_return_pct": 1.71,
-          "spy_change": 1.62,
-          "sector_change": 0.28
-        }
-      },
+      "checked_at": "2026-11-30T22:00:54.656535+00:00",
+      "price_date": "2026-11-30",
+      "price_context": {},
       "items": {
-        "AXTI": {
-          "status": "watch",
-          "details": [
-            "리밸런싱 이후 고점 대비 -35.45%.",
-            "당일 +13.73% · SPY 대비 +12.11%p · 섹터 ETF 대비 +10.93%p."
-          ],
-          "evidence": [
-            {
-              "date": "2026-10-29",
-              "message": "실적 발표 공시가 나왔습니다.",
-              "form": "8-K",
-              "url": "https://www.sec.gov/Archives/edgar/data/1051627/000143774926033941/0001437749-26-033941-index.htm",
-              "facts": [
-                "첨부 실적 자료에서 자동으로 검증할 수 있는 수치를 확보하지 못했습니다."
-              ],
-              "guidance": "실적 발표만으로 월중 매도로 판단하기는 어렵습니다. 자금 여력과 적자 흐름을 함께 보고, 다음 실적이나 자금 조달 공시에서 보유 근거가 달라지는지 확인하세요."
-            }
-          ]
-        },
         "MRNA": {
-          "status": "watch",
+          "status": "unavailable",
           "details": [
-            "리밸런싱 이후 고점 대비 -15.00%.",
-            "당일 +3.53% · SPY 대비 +1.91%p · 섹터 ETF 대비 +3.25%p."
+            "고점 대비 하락률은 집계 대기 중입니다."
           ],
           "evidence": [
             {
@@ -230,18 +201,43 @@
             }
           ]
         },
-        "TXG": {
-          "status": "watch",
+        "SLS": {
+          "status": "unavailable",
           "details": [
-            "리밸런싱 이후 고점 대비 -19.60%.",
-            "당일 +1.53% · SPY 대비 -0.09%p · 섹터 ETF 대비 +1.25%p."
+            "고점 대비 하락률은 집계 대기 중입니다."
           ],
           "evidence": [
             {
-              "date": "2026-11-05",
+              "date": "2026-11-12",
               "message": "실적 발표 공시가 나왔습니다.",
               "form": "8-K",
-              "url": "https://www.sec.gov/Archives/edgar/data/1770787/000162828026071025/0001628280-26-071025-index.htm",
+              "url": "https://www.sec.gov/Archives/edgar/data/1390478/000139047826000021/0001390478-26-000021-index.htm",
+              "facts": [
+                "첨부 실적 자료에서 자동으로 검증할 수 있는 수치를 확보하지 못했습니다."
+              ],
+              "guidance": "실적 발표만으로 월중 매도로 판단하기는 어렵습니다. 자금 여력과 적자 흐름을 함께 보고, 다음 실적이나 자금 조달 공시에서 보유 근거가 달라지는지 확인하세요."
+            }
+          ]
+        },
+        "AXTI": {
+          "status": "unavailable",
+          "details": [
+            "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다.",
+            "고점 대비 하락률은 집계 대기 중입니다."
+          ],
+          "evidence": []
+        },
+        "TWST": {
+          "status": "unavailable",
+          "details": [
+            "고점 대비 하락률은 집계 대기 중입니다."
+          ],
+          "evidence": [
+            {
+              "date": "2026-11-12",
+              "message": "실적 발표 공시가 나왔습니다.",
+              "form": "8-K",
+              "url": "https://www.sec.gov/Archives/edgar/data/1581280/000158128026000053/0001581280-26-000053-index.htm",
               "facts": [
                 "첨부 실적 자료에서 자동으로 검증할 수 있는 수치를 확보하지 못했습니다."
               ],
@@ -250,10 +246,9 @@
           ]
         },
         "ERAS": {
-          "status": "observe",
+          "status": "unavailable",
           "details": [
-            "리밸런싱 이후 고점 대비 +0.00%.",
-            "당일 +6.57% · SPY 대비 +4.95%p · 섹터 ETF 대비 +6.29%p."
+            "고점 대비 하락률은 집계 대기 중입니다."
           ],
           "evidence": [
             {
@@ -272,38 +267,17 @@
           ]
         },
         "MXL": {
-          "status": "watch",
+          "status": "unavailable",
           "details": [
-            "리밸런싱 이후 고점 대비 -34.33%.",
-            "당일 +6.61% · SPY 대비 +4.99%p · 섹터 ETF 대비 +3.81%p.",
-            "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다."
+            "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다.",
+            "고점 대비 하락률은 집계 대기 중입니다."
           ],
           "evidence": []
         },
-        "TWST": {
-          "status": "watch",
-          "details": [
-            "리밸런싱 이후 고점 대비 -28.26%.",
-            "당일 +1.67% · SPY 대비 +0.05%p · 섹터 ETF 대비 +1.39%p."
-          ],
-          "evidence": [
-            {
-              "date": "2026-11-12",
-              "message": "실적 발표 공시가 나왔습니다.",
-              "form": "8-K",
-              "url": "https://www.sec.gov/Archives/edgar/data/1581280/000158128026000053/0001581280-26-000053-index.htm",
-              "facts": [
-                "첨부 실적 자료에서 자동으로 검증할 수 있는 수치를 확보하지 못했습니다."
-              ],
-              "guidance": "실적 발표만으로 월중 매도로 판단하기는 어렵습니다. 자금 여력과 적자 흐름을 함께 보고, 다음 실적이나 자금 조달 공시에서 보유 근거가 달라지는지 확인하세요."
-            }
-          ]
-        },
         "KOD": {
-          "status": "observe",
+          "status": "unavailable",
           "details": [
-            "리밸런싱 이후 고점 대비 -2.76%.",
-            "당일 +1.02% · SPY 대비 -0.60%p · 섹터 ETF 대비 +0.74%p."
+            "고점 대비 하락률은 집계 대기 중입니다."
           ],
           "evidence": [
             {
@@ -318,18 +292,17 @@
             }
           ]
         },
-        "LITE": {
-          "status": "watch",
+        "TXG": {
+          "status": "unavailable",
           "details": [
-            "리밸런싱 이후 고점 대비 -35.88%.",
-            "당일 +7.98% · SPY 대비 +6.36%p · 섹터 ETF 대비 +5.18%p."
+            "고점 대비 하락률은 집계 대기 중입니다."
           ],
           "evidence": [
             {
-              "date": "2026-11-02",
+              "date": "2026-11-05",
               "message": "실적 발표 공시가 나왔습니다.",
               "form": "8-K",
-              "url": "https://www.sec.gov/Archives/edgar/data/1633978/000162828026068655/0001628280-26-068655-index.htm",
+              "url": "https://www.sec.gov/Archives/edgar/data/1770787/000162828026071025/0001628280-26-071025-index.htm",
               "facts": [
                 "첨부 실적 자료에서 자동으로 검증할 수 있는 수치를 확보하지 못했습니다."
               ],
@@ -338,105 +311,101 @@
           ]
         },
         "MU": {
-          "status": "watch",
+          "status": "unavailable",
           "details": [
-            "리밸런싱 이후 고점 대비 -27.35%.",
-            "당일 +7.60% · SPY 대비 +5.98%p · 섹터 ETF 대비 +4.80%p.",
-            "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다."
+            "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다.",
+            "고점 대비 하락률은 집계 대기 중입니다."
           ],
           "evidence": []
         },
         "CDNA": {
-          "status": "watch",
+          "status": "unavailable",
           "details": [
-            "리밸런싱 이후 고점 대비 -12.78%.",
-            "당일 +1.71% · SPY 대비 +0.09%p · 섹터 ETF 대비 +1.43%p."
+            "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다.",
+            "고점 대비 하락률은 집계 대기 중입니다."
           ],
-          "evidence": [
-            {
-              "date": "2026-10-29",
-              "message": "실적 발표 공시가 나왔습니다.",
-              "form": "8-K",
-              "url": "https://www.sec.gov/Archives/edgar/data/1217234/000121723426000059/0001217234-26-000059-index.htm",
-              "facts": [
-                "첨부 실적 자료에서 자동으로 검증할 수 있는 수치를 확보하지 못했습니다."
-              ],
-              "guidance": "실적 발표만으로 월중 매도로 판단하기는 어렵습니다. 자금 여력과 적자 흐름을 함께 보고, 다음 실적이나 자금 조달 공시에서 보유 근거가 달라지는지 확인하세요."
-            }
-          ]
+          "evidence": []
         }
       }
     }
   },
-  "monthly_ranking_quality": null,
-  "sector_reference_date": "2026-11-27",
+  "monthly_ranking_quality": {
+    "reference_date": "2026-11-30",
+    "total_count": 5557,
+    "missing_count": 509,
+    "eligible_count": 1587,
+    "min_coverage_pct": 75,
+    "status": "published"
+  },
+  "sector_reference_date": "2026-11-30",
   "sector_performance": [
     {
       "symbol": "XLB",
       "sector": "소재",
-      "change_pct": 1.84
+      "change_pct": -0.59
     },
     {
       "symbol": "XLC",
       "sector": "커뮤니케이션 서비스",
-      "change_pct": 1.99
+      "change_pct": 1.66
     },
     {
       "symbol": "XLE",
       "sector": "에너지",
-      "change_pct": 1.26
+      "change_pct": 0.89
     },
     {
       "symbol": "XLF",
       "sector": "금융",
-      "change_pct": 1.15
+      "change_pct": -0.51
     },
     {
       "symbol": "XLI",
       "sector": "산업재",
-      "change_pct": 1.6
+      "change_pct": 0.84
     },
     {
       "symbol": "XLK",
       "sector": "정보기술",
-      "change_pct": 2.8
+      "change_pct": 1.06
     },
     {
       "symbol": "XLP",
       "sector": "필수소비재",
-      "change_pct": 0.41
+      "change_pct": -1.59
     },
     {
       "symbol": "XLRE",
       "sector": "부동산",
-      "change_pct": 0.64
+      "change_pct": -1.02
     },
     {
       "symbol": "XLU",
       "sector": "유틸리티",
-      "change_pct": 0.28
+      "change_pct": -0.39
     },
     {
       "symbol": "XLV",
       "sector": "헬스케어",
-      "change_pct": 0.28
+      "change_pct": -0.49
     },
     {
       "symbol": "XLY",
       "sector": "임의소비재",
-      "change_pct": 2.11
+      "change_pct": 0.27
     }
   ],
   "stock_sectors": {
-    "AXTI": "XLK",
     "MRNA": "XLV",
-    "TXG": "XLV",
+    "SLS": "XLV",
+    "AXTI": "XLK",
+    "TWST": "XLV",
     "ERAS": "XLV",
     "MXL": "XLK",
-    "TWST": "XLV",
     "KOD": "XLV",
-    "LITE": "XLK",
+    "TXG": "XLV",
     "MU": "XLK",
-    "CDNA": "XLV"
+    "CDNA": "XLV",
+    "LITE": "XLK"
   }
 }
