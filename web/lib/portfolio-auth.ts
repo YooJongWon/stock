@@ -44,3 +44,16 @@ export function isValidPortfolioPassword(candidate: unknown) {
 export function portfolioAuthConfigured() {
   return Boolean(process.env.PORTFOLIO_ACCESS_PASSWORD && process.env.PORTFOLIO_SESSION_SECRET);
 }
+
+function allocationSignature(referenceDate: string, capitalCents: number, checkedAt: string) {
+  return createHmac("sha256", sessionSecret()).update(JSON.stringify(["monthly-allocation", referenceDate, capitalCents, checkedAt])).digest("hex");
+}
+
+export function createAllocationQuote(referenceDate: string, capitalCents: number, checkedAt: string) {
+  return { referenceDate, capitalCents, checkedAt, signature: allocationSignature(referenceDate, capitalCents, checkedAt) };
+}
+
+export function isValidAllocationSignature(referenceDate: string, capitalCents: number, checkedAt: string, supplied: unknown) {
+  if (typeof supplied !== "string" || !/^[a-f0-9]{64}$/.test(supplied)) return false;
+  return timingSafeEqual(Buffer.from(allocationSignature(referenceDate, capitalCents, checkedAt), "hex"), Buffer.from(supplied, "hex"));
+}

@@ -1,11 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { normalizeExitSettings } from "../../lib/swing-plan";
-import { DEFAULT_CALCULATOR_INPUTS, type CalculatorInputs } from "@/lib/calculator-plan";
 import { tradingViewChartUrl } from "@/lib/tradingview";
 import TossConnection from "./toss-connection";
 import Momentum from "./momentum";
+import MonthlyAllocationPanel from "./monthly-allocation";
 
 type MonthlyMomentumItem = { ticker: string; name: string | null; exchange: string | null; return_pct: number };
 type SectorPerformance = { symbol: string; sector: string; change_pct: number | null };
@@ -119,7 +118,7 @@ export default function Dashboard({ result, marketSession, batchReferenceDate, f
       {activeMenu === "monthly" && (
         <MonthlyStrategy result={result} marketSession={marketSession} batchReferenceDate={batchReferenceDate} failedSession={failedSession} dataLoadError={dataLoadError} />
       )}
-      {activeMenu === "toss" && <TossConnection momentum={result.monthly_momentum} positionWeight={monthlyPositionWeight} />}
+      {activeMenu === "toss" && <TossConnection momentum={result.monthly_momentum} />}
       {activeMenu === "momentum" && <Momentum />}
     </main>
   );
@@ -128,10 +127,6 @@ export default function Dashboard({ result, marketSession, batchReferenceDate, f
 const momentumPercent = new Intl.NumberFormat("ko-KR", {
   style: "percent", signDisplay: "exceptZero", maximumFractionDigits: 1,
 });
-
-const monthlyDollars = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
-const monthlyPositionWeight = 0.0625;
-const monthlyPositionCount = 10;
 
 const sectorPercent = new Intl.NumberFormat("ko-KR", {
   style: "percent", signDisplay: "exceptZero", minimumFractionDigits: 2, maximumFractionDigits: 2,
@@ -146,11 +141,6 @@ function MonthlyStrategy({ result, marketSession, batchReferenceDate, failedSess
 }) {
   const { monthly_momentum: momentum, spy_regime: marketRegime, data_date: marketDate, monthly_ranking_quality: rankingQuality,
     sector_reference_date: sectorDate, sector_performance: sectors = [], stock_sectors: stockSectors } = result;
-  const [capitalInput, setCapitalInput] = useState("10000");
-  const [settings, setSettings] = useState<CalculatorInputs | null>(null);
-  const [savedCapital, setSavedCapital] = useState<string | null>(null);
-  const [capitalStatus, setCapitalStatus] = useState("저장된 투자금 확인 중…");
-  const [saving, setSaving] = useState(false);
   const filingDialog = useRef<HTMLDialogElement>(null);
   const companyRiskDialog = useRef<HTMLDialogElement>(null);
   const filingTrigger = useRef<HTMLButtonElement>(null);
@@ -161,71 +151,6 @@ function MonthlyStrategy({ result, marketSession, batchReferenceDate, failedSess
     if (selectedFiling && dialog && !dialog.open) dialog.showModal();
   }, [selectedFiling]);
 
-  useEffect(() => {
-    const controller = new AbortController();
-    async function restore() {
-      try {
-        const response = await fetch("/api/portfolio", { cache: "no-store", signal: controller.signal });
-        if (controller.signal.aborted) return;
-        if (response.status === 401) {
-          setCapitalStatus("토스 탭에서 인증한 뒤 돌아오면 저장된 투자금을 불러옵니다.");
-          return;
-        }
-        if (!response.ok) throw new Error();
-        const data = await response.json() as { calculatorInputs?: Partial<CalculatorInputs> | null };
-        if (controller.signal.aborted) return;
-        let legacy: Partial<CalculatorInputs> = {};
-        if (!data.calculatorInputs?.total) {
-          try {
-            legacy = JSON.parse(window.localStorage.getItem("jong9-stock-swing-calculator-v1") ?? "{}") ?? {};
-          } catch {
-            // Browser storage is optional when restoring server settings.
-          }
-        }
-        const restored = { ...DEFAULT_CALCULATOR_INPUTS };
-        const stored = normalizeExitSettings({ ...legacy, ...data.calculatorInputs });
-        for (const key of Object.keys(restored) as (keyof CalculatorInputs)[]) {
-          const value = stored[key];
-          if (typeof value === "string" && value.trim() && Number.isFinite(Number(value))) restored[key] = value;
-        }
-        const serverTotal = data.calculatorInputs?.total;
-        const total = typeof stored.total === "string" && stored.total.trim() && Number.isFinite(Number(stored.total)) && Number(stored.total) >= 0 ? stored.total : "10000";
-        setSettings(restored);
-        setCapitalInput(total);
-        setSavedCapital(serverTotal === total ? total : null);
-        setCapitalStatus(serverTotal === total ? "저장된 투자금 불러옴" : total === stored.total ? "이 브라우저의 기존 투자금 불러옴 · 저장 가능" : "배정 계산용 투자금을 저장할 수 있습니다.");
-      } catch {
-        if (!controller.signal.aborted) setCapitalStatus("저장된 투자금을 불러오지 못했습니다. 탭을 다시 열어 주세요.");
-      }
-    }
-    void restore();
-    return () => controller.abort();
-  }, []);
-
-  async function saveCapital() {
-    if (!settings || !validCapital || saving) return;
-    setSaving(true);
-    setCapitalStatus("투자금 저장 중…");
-    try {
-      const response = await fetch("/api/portfolio", {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ calculatorInputs: { ...settings, total: capitalInput } }),
-      });
-      if (!response.ok) throw new Error();
-      setSavedCapital(capitalInput);
-      setCapitalStatus("투자금 저장됨");
-    } catch {
-      setCapitalStatus("투자금 저장 실패 · 다시 시도해 주세요.");
-    } finally {
-      setSaving(false);
-    }
-  }
-
-  const capital = Number(capitalInput);
-  const validCapital = capitalInput.trim() !== "" && Number.isFinite(capital) && capital >= 0;
-  const allocation = validCapital ? monthlyDollars.format(capital * monthlyPositionWeight) : "—";
-  const cashReserve = validCapital ? monthlyDollars.format(capital * (1 - monthlyPositionCount * monthlyPositionWeight)) : "—";
   const previousRank = new Map(momentum?.previous?.items.map(({ ticker }, index) => [ticker, index + 1]));
   const tickers = new Set(momentum?.items.map(({ ticker }) => ticker));
   const exits = momentum?.previous?.items.filter(({ ticker }) => !tickers.has(ticker)) ?? [];
@@ -300,16 +225,9 @@ function MonthlyStrategy({ result, marketSession, batchReferenceDate, failedSess
           {rankingQuality?.status === "held" && rankingQuality.reference_date === momentum?.next_rebalance?.ranking_date &&
             <small className="monthly-next-rebalance-held">순위 갱신 보류 · 위 날짜는 예정 시점</small>}
         </article>
-        <article>
-          <label htmlFor="monthly-capital">배정 계산용 자금 (USD)</label>
-          <div className="monthly-capital-control">
-            <input id="monthly-capital" type="number" min="0" step="0.01" value={capitalInput} disabled={saving || capitalStatus === "저장된 투자금 확인 중…"} onChange={(event) => setCapitalInput(event.target.value)} />
-            {settings && <button type="button" disabled={!validCapital || saving || capitalInput === savedCapital} onClick={saveCapital}>저장</button>}
-          </div>
-          <small role="status">{capitalStatus}</small>
-          <small>종목당 6.25% · {monthlyPositionCount}종목 편입 시 목표 현금 {cashReserve}</small>
-        </article>
       </div>
+
+      <MonthlyAllocationPanel key={momentum?.reference_date} ranking={momentum} />
 
       <section className="monthly-panel" aria-labelledby="monthly-current-title">
         <div className="monthly-panel-heading">
@@ -317,7 +235,6 @@ function MonthlyStrategy({ result, marketSession, batchReferenceDate, failedSess
             <h2 id="monthly-current-title">월간 모멘텀 관찰 목록</h2>
             {momentum && <p>{momentum.period_start}~{momentum.period_end} 수익률 · {count(momentum.eligible_count)}종목 중 상위 {momentum.items.length}개{momentum.source === "existing_momentum_price_cache" && " · 기존 가격 캐시 기준"}</p>}
           </div>
-          <strong>종목당 목표 {allocation}</strong>
         </div>
         {momentum ? (
           <>

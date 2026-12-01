@@ -4,6 +4,7 @@ import { useEffect, useEffectEvent, useRef, useState, type FormEvent } from "rea
 
 import type { MonthlyDashboardResult } from "./dashboard";
 import type { TossHolding, TossSnapshot } from "@/lib/toss";
+import { MONTHLY_WEIGHT, type AllocationSettings } from "@/lib/monthly-allocation";
 import { holdingChartUrl } from "@/lib/tradingview";
 
 const refreshMs = 30_000;
@@ -13,9 +14,8 @@ function tickerKey(symbol: string) {
   return symbol.trim().toUpperCase().replace(/\./g, "-");
 }
 
-export default function TossConnection({ momentum, positionWeight }: {
+export default function TossConnection({ momentum }: {
   momentum: MonthlyDashboardResult["monthly_momentum"];
-  positionWeight: number;
 }) {
   const [needsAuth, setNeedsAuth] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -23,8 +23,9 @@ export default function TossConnection({ momentum, positionWeight }: {
   const [error, setError] = useState("");
   const [snapshot, setSnapshot] = useState<TossSnapshot | null>(null);
   const [refreshing, setRefreshing] = useState(false);
-  const [capital, setCapital] = useState<number | null>(null);
-  const [defaultCapital, setDefaultCapital] = useState(false);
+  const [allocation, setAllocation] = useState<AllocationSettings | null>(null);
+  const confirmed = allocation?.confirmed;
+  const capital = confirmed && confirmed.referenceDate === momentum?.reference_date ? confirmed.capitalCents / 100 : null;
   const inFlight = useRef(false);
   const hasSnapshot = snapshot !== null;
   const ranked = new Map(momentum?.items.map(({ ticker }, index) => [tickerKey(ticker), index + 1]));
@@ -66,7 +67,7 @@ export default function TossConnection({ momentum, positionWeight }: {
         setNeedsAuth(true);
         setRefreshing(false);
         setSnapshot(null);
-        setCapital(null);
+        setAllocation(null);
         return;
       }
 
@@ -91,14 +92,10 @@ export default function TossConnection({ momentum, positionWeight }: {
     const controller = new AbortController();
     async function loadSettings() {
       try {
-        const response = await fetch("/api/portfolio", { cache: "no-store", signal: controller.signal });
+        const response = await fetch("/api/portfolio/allocation", { cache: "no-store", signal: controller.signal });
         if (!response.ok) return;
-        const data = await response.json();
-        if (controller.signal.aborted) return;
-        const stored = data.calculatorInputs?.total;
-        const total = stored == null ? 10000 : readNumber(stored);
-        setCapital(total !== null && total >= 0 ? total : null);
-        setDefaultCapital(stored == null);
+        const data = await response.json() as AllocationSettings;
+        if (!controller.signal.aborted) setAllocation(data);
       } catch {
         // Keep allocation unavailable when the saved capital cannot be read.
       }
@@ -200,14 +197,17 @@ export default function TossConnection({ momentum, positionWeight }: {
                   <dl className="toss-allocation-values">
                     <div>
                       <dt>종목당 목표</dt>
-                      <dd>{capital === null ? "—" : usd.format(capital * positionWeight)}</dd>
+                      <dd>{capital === null ? "—" : usd.format(capital * MONTHLY_WEIGHT)}</dd>
                     </div>
                     <div>
-                      <dt>{defaultCapital ? "기본 배정 자금" : "배정 자금"}</dt>
-                      <dd>{capital === null ? "확인 대기" : usd.format(capital)}</dd>
+                      <dt>이번 달 확정 배정</dt>
+                      <dd>{capital === null ? "확정 대기" : usd.format(capital)}</dd>
                     </div>
                   </dl>
-                  <p className="toss-overview-note">종목당 {positionWeight * 100}% · 목표 현금 37.5%</p>
+                  <p className="toss-overview-note">종목당 {MONTHLY_WEIGHT * 100}% · 목표 현금 37.5%</p>
+                  {capital === null && <p className="toss-overview-note">월간 모멘텀 탭에서 배정 자금을 확정해 주세요.</p>}
+                  {capital === null && (confirmed || allocation?.legacyCents != null) &&
+                    <p className="toss-overview-note">이전 배정 {usd.format((confirmed?.capitalCents ?? allocation?.legacyCents ?? 0) / 100)}</p>}
                   {missing && snapshot.accounts.length > 0 && (
                     <p className="toss-overview-note"><strong>미보유 상위 종목</strong> · {missing.length ? missing.map(({ ticker }) => ticker).join(" · ") : "모두 보유 중"}</p>
                   )}
@@ -267,7 +267,7 @@ export default function TossConnection({ momentum, positionWeight }: {
                               const ticker = tickerKey(symbol);
                               const rank = currency === "USD" ? ranked.get(ticker) : undefined;
                               const gap = rank && capital !== null && cost !== null
-                                ? Math.round(capital * positionWeight * 100) - Math.round(cost * 100)
+                                ? Math.round(capital * MONTHLY_WEIGHT * 100) - Math.round(cost * 100)
                                 : null;
                               return (
                                 <tr key={currency + ":" + symbol}>
@@ -283,7 +283,7 @@ export default function TossConnection({ momentum, positionWeight }: {
                                   </td>
                                   <td data-label="총 매수금액">
                                     <strong>{cost === null ? "—" : displayValue(cost, currency)}</strong>
-                                    {gap !== null && <small>{gap === 0 ? "목표액 도달" : gap > 0 ? `목표까지 ${usd.format(gap / 100)}` : `목표보다 ${usd.format(-gap / 100)} 초과`}</small>}
+                                    {gap !== null && <small>{gap === 0 ? "목표액 도달" : gap > 0 ? `매수원금 기준 ${usd.format(gap / 100)} 미달` : `매수원금 기준 ${usd.format(-gap / 100)} 초과`}</small>}
                                   </td>
                                   <td data-label="수익률" className={`toss-return ${profitLossClass(rate)}`}>
                                     <span>{rate === null ? "—" : percent.format(rate)}</span>
