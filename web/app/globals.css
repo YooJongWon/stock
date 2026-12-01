@@ -605,6 +605,19 @@ body,.portfolio-page{font-variant-numeric:tabular-nums lining-nums;font-feature-
 .toss-holdings .holding-chart-link:focus-visible { outline: 2px solid var(--mint); outline-offset: 2px; }
 .holding-rank { display: inline-block; margin-top: 5px; font-size: 11px; color: #a5b5c6; }
 .holding-rank.ranked { color: #c6b0f5; }
+.holding-outside-count { color: #f1c485; font-weight: 650; }
+.toss-holdings .holding-outside {
+  background: #231d19;
+  box-shadow: inset 3px 0 #ba8649;
+}
+.toss-holdings .holding-outside .holding-rank {
+  padding: 3px 7px;
+  border: 1px solid #684c32;
+  border-radius: 5px;
+  background: #392a20;
+  color: #f7d1a0;
+  font-weight: 700;
+}
 @media (max-width: 680px) {
   .toss-holdings .portfolio-table { display: block; min-width: 0; }
   .toss-holdings thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }

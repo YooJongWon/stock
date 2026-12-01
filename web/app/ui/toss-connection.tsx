@@ -4,15 +4,11 @@ import { useEffect, useEffectEvent, useRef, useState, type FormEvent } from "rea
 
 import type { MonthlyDashboardResult } from "./dashboard";
 import type { TossHolding, TossSnapshot } from "@/lib/toss";
-import { MONTHLY_WEIGHT, type AllocationSettings } from "@/lib/monthly-allocation";
+import { allocationTicker as tickerKey, MONTHLY_WEIGHT, type AllocationSettings } from "@/lib/monthly-allocation";
 import { holdingChartUrl } from "@/lib/tradingview";
 
 const refreshMs = 30_000;
 const koreaTime = new Intl.DateTimeFormat("ko-KR", { timeZone: "Asia/Seoul", dateStyle: "short", timeStyle: "medium" });
-
-function tickerKey(symbol: string) {
-  return symbol.trim().toUpperCase().replace(/\./g, "-");
-}
 
 export default function TossConnection({ momentum }: {
   momentum: MonthlyDashboardResult["monthly_momentum"];
@@ -219,6 +215,15 @@ export default function TossConnection({ momentum }: {
                 const krwValue = holdings.some(({ currency }) => currency === "KRW") ? sumHoldingValues(holdings, "KRW") : undefined;
                 const usdBuyingPower = readNumber(buyingPower?.find(({ currency }) => currency === "USD")?.amount);
                 const usdTotal = usdValue === null || usdBuyingPower === null ? null : usdValue + usdBuyingPower;
+                const holdingRows = holdings.map((holding) => {
+                  const ticker = tickerKey(holding.symbol);
+                  const isUsd = holding.currency === "USD";
+                  const rank = isUsd ? ranked.get(ticker) : undefined;
+                  const outside = isUsd && ranked.size === 10 && rank === undefined;
+                  const exited = outside && previous.has(ticker);
+                  return { holding, rank, outside, exited, order: exited ? 0 : outside ? 1 : 2 };
+                }).sort((a, b) => a.order - b.order);
+                const outsideCount = holdingRows.filter(({ outside }) => outside).length;
 
                 return (
                   <section key={index} className="portfolio-panel" aria-label={`토스증권 계좌 ${index + 1}`}>
@@ -244,7 +249,9 @@ export default function TossConnection({ momentum }: {
                     </div>
                     <div className="portfolio-panel-heading">
                       <h2>보유 종목</h2>
-                      <span className="portfolio-count">{holdings.length}개</span>
+                      <span className="portfolio-count">{holdings.length}개{outsideCount > 0 && (
+                        <span className="holding-outside-count"> · 월간 목록 밖 {outsideCount}개</span>
+                      )}</span>
                     </div>
                     {holdings.length === 0 ? (
                       <p className="toss-status">보유 종목이 없습니다.</p>
@@ -260,17 +267,18 @@ export default function TossConnection({ momentum }: {
                             </tr>
                           </thead>
                           <tbody>
-                            {holdings.map((holding) => {
+                            {holdingRows.map(({ holding, rank, outside, exited }) => {
                               const cost = holdingCost(holding);
                               const { symbol, name, currency, quantity, lastPrice, value, profitLoss } = holding;
                               const rate = readNumber(holding.returnRate) ?? (cost ? divide(profitLoss, cost) : null);
-                              const ticker = tickerKey(symbol);
-                              const rank = currency === "USD" ? ranked.get(ticker) : undefined;
+                              const status = rank ? `월간 ${rank}위` : outside
+                                ? exited ? "월간 목록 이탈" : "월간 목록 밖"
+                                : currency === "USD" ? "순위 확인 대기" : "대상 외";
                               const gap = rank && capital !== null && cost !== null
                                 ? Math.round(capital * MONTHLY_WEIGHT * 100) - Math.round(cost * 100)
                                 : null;
                               return (
-                                <tr key={currency + ":" + symbol}>
+                                <tr key={currency + ":" + symbol} className={outside ? "holding-outside" : undefined}>
                                   <td className="holding-identity">
                                     <a className="holding-chart-link"
                                       href={holdingChartUrl(symbol, currency)}
@@ -279,7 +287,7 @@ export default function TossConnection({ momentum }: {
                                       <strong>{symbol} <span aria-hidden="true">↗</span></strong>
                                       <small>{name}</small>
                                     </a>
-                                    <span className={rank ? "holding-rank ranked" : "holding-rank"}>{currency !== "USD" ? "대상 외" : !ranked.size ? "순위 확인 대기" : rank ? `월간 ${rank}위` : previous.has(ticker) ? "목록 이탈" : "목록 밖"}</span>
+                                    <span className={rank ? "holding-rank ranked" : "holding-rank"}>{status}</span>
                                   </td>
                                   <td data-label="총 매수금액">
                                     <strong>{cost === null ? "—" : displayValue(cost, currency)}</strong>
