@@ -1,7 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
-import { isValidPortfolioSession, PORTFOLIO_COOKIE_NAME, portfolioAuthConfigured } from "@/lib/portfolio-auth";
+import { createAllocationQuote, isValidPortfolioSession, PORTFOLIO_COOKIE_NAME, portfolioAuthConfigured } from "@/lib/portfolio-auth";
 
-import { fetchTossSnapshot, TossError } from "@/lib/toss";
+import { fetchTossSnapshot, TossError, type TossSnapshot } from "@/lib/toss";
+import { allocationBalance } from "@/lib/monthly-allocation";
 
 export const runtime = "nodejs";
 
@@ -15,6 +16,14 @@ export async function GET(request: NextRequest) {
   }
   if (!isValidPortfolioSession(request.cookies.get(PORTFOLIO_COOKIE_NAME)?.value)) {
     return reply({ error: "포트폴리오 인증이 필요합니다." }, 401);
+  }
+
+  const rankingDate = request.nextUrl.searchParams.get("allocation");
+  function snapshotReply(snapshot: TossSnapshot) {
+    if (!rankingDate || !/^\d{4}-\d{2}-\d{2}$/.test(rankingDate)) return reply(snapshot);
+    const balance = allocationBalance(snapshot);
+    if (!balance) return reply({ error: "달러 매수 가능 금액이나 보유 종목 평가액이 일부 누락됐습니다. 다시 조회해 주세요." }, 502);
+    return reply({ ...snapshot, quote: createAllocationQuote(rankingDate, balance.capitalCents, snapshot.checkedAt) });
   }
 
   const relayUrl = process.env.TOSS_RELAY_URL;
@@ -39,13 +48,13 @@ export async function GET(request: NextRequest) {
       }
       const data = await response.json();
       if (!response.ok) throw new TossError(data?.upstreamStatus ?? response.status);
-      return reply(data);
+      return snapshotReply(data);
     }
 
     if (!clientId || !clientSecret) {
       return reply({ error: "토스증권 API 키가 서버에 설정되지 않았습니다." }, 503);
     }
-    return reply(await fetchTossSnapshot(clientId, clientSecret));
+    return snapshotReply(await fetchTossSnapshot(clientId, clientSecret));
   } catch (error) {
     if (error instanceof TossError) {
       if (error.status === 403) {

@@ -246,11 +246,23 @@ export async function PATCH(request: NextRequest) {
   }
 
   try {
-    await supabaseRequest("private_portfolio_data?id=eq.owner", {
+    let path = "private_portfolio_data?id=eq.owner";
+    if (patch.calculator_settings) {
+      const current = await supabaseRequest(`${path}&select=calculator_settings,updated_at`);
+      const [row] = await current.json() as { calculator_settings: Record<string, unknown> | null; updated_at: string }[];
+      if (row) {
+        patch.calculator_settings = { ...row.calculator_settings, ...(patch.calculator_settings as object) };
+        path += `&updated_at=eq.${encodeURIComponent(row.updated_at)}`;
+      }
+    }
+    const response = await supabaseRequest(path, {
       method: "PATCH",
-      headers: { Prefer: "return=minimal" },
+      headers: { Prefer: patch.calculator_settings ? "return=representation" : "return=minimal" },
       body: JSON.stringify(patch),
     });
+    if (patch.calculator_settings && !(await response.json()).length) {
+      return NextResponse.json({ error: "설정이 변경됐습니다. 다시 조회해 주세요." }, { status: 409 });
+    }
     return NextResponse.json({ ok: true, updatedAt: patch.updated_at }, {
       headers: { "Cache-Control": "private, no-store, max-age=0" },
     });
