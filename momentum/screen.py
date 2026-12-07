@@ -9,6 +9,7 @@ from momentum.data import collect, write_json, shares_facts, asof_cap, current_u
 from momentum.features import features, FEATURES, session_windows
 from momentum.model import score
 from momentum.observations import build_observations
+from momentum.bollinger import VERSION as BOLLINGER_VERSION, build_bollinger_watchlist
 
 
 def build_candidates(prices, members, report, reference_date):
@@ -80,31 +81,38 @@ def main():
         current = json.loads(path.read_text())
         same_session = current.get('data_date') == str(reference) and current.get('research_generated_at') == report.get('generated_at')
         current_scope = current.get('universe_scope', {}).get('id') == US_UNIVERSE_SCOPE
-        completed = current.get('scan_complete') or current.get('observations', {}).get('status') in ('not_applicable', 'expired')
+        watchlist = current.get('bollinger', {})
+        completed = watchlist.get('version') == BOLLINGER_VERSION and watchlist.get('status') in ('success', 'degraded')
         if same_session and current_scope and completed:
             print('Already published this session and frozen model; skipped.')
             return
     payload = {'schema_version': 1, 'data_date': str(reference), 'generated_at': datetime.now(timezone.utc).isoformat(), 'research_generated_at': report.get('generated_at'), 'status': 'not_validated', 'candidates': [], 'diagnostics': [], 'universe_count': 0, 'universe_scope':{'id':US_UNIVERSE_SCOPE,'exchanges':list(US_EXCHANGES),'limited':False}, 'scan_complete':False}
+    members = current_us_universe()
+    payload['universe_scope']['exchange_counts'] = {exchange:sum(m['exchange']==exchange for m in members) for exchange in US_EXCHANGES}
+    payload['universe_scope']['listing_checked_at'] = datetime.now(timezone.utc).isoformat()
+    prices, errors = collect(members, reference, reference, args.cache)
+    watchlist = build_bollinger_watchlist(prices, members, reference, price_errors=bool(errors))
+    payload.update(
+        bollinger=watchlist, universe_count=len(members), diagnostics=list(errors),
+        scan_complete=watchlist['status'] in ('success', 'degraded'),
+    )
+    if not payload['scan_complete']:
+        payload['diagnostics'].insert(0, {'error': '볼린저밴드 계산에 필요한 기준일 가격 또는 연속 80거래일 이력 미확인'})
     if not report.get('adopted_model') and not report.get('selected_model'):
-        payload['diagnostics'] = [{'error':'선택된 학습 기술조건이 없어 현재 관찰 목록을 보류합니다.'}]
+        payload['diagnostics'].append({'error':'선택된 학습 기술조건이 없어 연구 관찰 목록을 보류합니다.'})
         payload['observations'] = {'version':1,'status':'not_applicable','reference_date':str(reference),'research_generated_at':report.get('generated_at'),'items':[],'stages':[]}
-        write_json(path,payload)
-        return
-    if (reference - date.fromisoformat(report['period']['end'])).days > 90:
-        payload['diagnostics'] = [{'error':'연구 종료 후 90일 초과: 수동 재검증 필요'}]
+    elif (reference - date.fromisoformat(report['period']['end'])).days > 90:
+        payload['diagnostics'].append({'error':'연구 종료 후 90일 초과: 수동 재검증 필요'})
         payload['observations'] = {'version':1,'status':'expired','items':[],'stages':[]}
     else:
-        members = current_us_universe()
-        payload['universe_scope']['exchange_counts'] = {exchange:sum(m['exchange']==exchange for m in members) for exchange in US_EXCHANGES}
-        payload['universe_scope']['listing_checked_at'] = datetime.now(timezone.utc).isoformat()
-        prices, errors = collect(members, reference, reference, args.cache)
-        observation = build_observations(prices,members,report,reference)
-        payload.update(observations=observation,universe_count=len(members),diagnostics=list(errors),scan_complete=observation['status'] in ('success','degraded') and any(stage['key']=='data' and stage['count']>0 for stage in observation['stages']))
+        observation = build_observations(prices, members, report, reference)
+        payload['observations'] = observation
         if report.get('status') != 'validated_exploratory' or not report.get('adopted_model'):
-            payload['diagnostics'].append({'error':'실제 연구의 검증 게이트 미충족: 관찰 종목은 추천이 아니며 추천·점수는 비활성'})
+            payload['diagnostics'].append({'error':'연구 검증 게이트 미충족: 모멘텀 추천·점수는 비활성'})
         else:
             rows, diagnostics = build_candidates(prices, members, report, reference)
-            payload.update(status='degraded' if errors or diagnostics else 'success', candidates=rows, diagnostics=errors + diagnostics)
+            payload.update(status='degraded' if errors or diagnostics else 'success', candidates=rows)
+            payload['diagnostics'].extend(diagnostics)
         if errors or observation['status'] != 'success':
             payload['status'] = 'degraded'
     write_json(path, payload)

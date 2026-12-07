@@ -99,16 +99,22 @@ def test_daily_shadow_run_keeps_gate_closed_and_deduplicates(monkeypatch, tmp_pa
     assert len(calls)==1
 
 
-def test_daily_without_selected_conditions_never_fetches_or_fabricates(monkeypatch,tmp_path):
+def test_daily_without_selected_conditions_still_checks_bollinger(monkeypatch,tmp_path):
     import json,sys
     import momentum.screen as screen
     source=tmp_path/'research.json'
     source.write_text(json.dumps({'generated_at':'frozen','adopted_model':None,'selected_model':None}))
     output=tmp_path/'snapshot.json'
     monkeypatch.setattr(sys,'argv',['screen','--research',str(source),'--output',str(output)])
-    monkeypatch.setattr(screen,'collect',lambda *args: (_ for _ in ()).throw(AssertionError('unnecessary fetch')))
+    from tests.test_momentum import bars
+    prices = bars(100)
+    monkeypatch.setattr(screen, 'latest_completed_session', lambda: prices.index[-1])
+    monkeypatch.setattr(screen, 'current_us_universe', lambda: [{'ticker': 'ABC', 'exchange': 'NASDAQ'}])
+    monkeypatch.setattr(screen, 'collect', lambda *args: ({'SPY': prices, 'ABC': prices}, []))
     screen.main()
     result=json.loads(output.read_text())
     assert result['candidates']==[]
     assert result['observations']['items']==[]
     assert result['observations']['status']=='not_applicable'
+    assert result['bollinger']['status'] == 'success'
+    assert result['bollinger']['checked'] == 1
