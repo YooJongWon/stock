@@ -785,3 +785,8 @@ body,.portfolio-page{font-variant-numeric:tabular-nums lining-nums;font-feature-
 .stock-identity:hover .stock-identity-ticker,
 .stock-identity:focus-visible .stock-identity-ticker{text-decoration:underline;text-underline-offset:3px}
 .stock-identity:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+
+.momentum-table .momentum-company-risk{min-width:180px;text-align:left;white-space:normal}
+.momentum-company-risk small{display:block;margin-top:4px;color:var(--muted)}
+.momentum-company-risk summary{cursor:pointer;margin-top:4px}
+.momentum-company-risk a,.momentum-muted details a{color:var(--mint)}

@@ -6,6 +6,7 @@ from pathlib import Path
 
 from market_calendar import latest_completed_session
 from momentum.bollinger import VERSION as BOLLINGER_VERSION, build_bollinger_watchlist
+from momentum.company_risk import RISK_VERSION, enrich_watchlist
 from momentum.data import US_EXCHANGES, US_UNIVERSE_SCOPE, collect, current_us_universe, write_json
 
 DEFAULT_OUTPUT = 'web/public/data/latest-momentum.json'
@@ -27,6 +28,7 @@ def main():
                 and current.get('data_date') == str(reference)
                 and current.get('universe_scope', {}).get('id') == US_UNIVERSE_SCOPE
                 and watchlist.get('version') == BOLLINGER_VERSION
+                and watchlist.get('risk_version') == RISK_VERSION
                 and watchlist.get('status') in ('success', 'degraded')):
             print('Already published the Bollinger Band watchlist for this session; skipped.')
             return
@@ -35,6 +37,8 @@ def main():
     listing_checked_at = datetime.now(timezone.utc).isoformat()
     prices, errors = collect(members, reference, args.cache)
     watchlist = build_bollinger_watchlist(prices, members, reference, price_errors=bool(errors))
+    enrich_watchlist(watchlist, reference, datetime.now(timezone.utc))
+    watchlist['risk_version'] = RISK_VERSION
     if watchlist['status'] == 'unavailable':
         errors.insert(0, {'error': '볼린저밴드 계산에 필요한 기준일 가격 또는 연속 80거래일 이력 미확인'})
     write_json(path, {
