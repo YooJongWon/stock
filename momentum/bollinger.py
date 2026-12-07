@@ -75,8 +75,12 @@ def build_bollinger_watchlist(prices, members, reference, *, price_errors=False)
             zones, _ = short_term_zones(history)
             resistance = next((zone for zone in zones if zone['upper'] > previous), None)
             if resistance and opened <= resistance['upper'] < price:
+                next_zone = next((zone for zone in zones if zone['upper'] > price), None)
+                target = min(high, max(price, next_zone['lower'])) if next_zone else high
                 result['inside_breakout'].append({
                     **item, 'crossed_zone': resistance, 'upper_room': high / price - 1,
+                    'next_resistance': next_zone, 'reference_target': target,
+                    'reward_risk': (target - price) / (price - resistance['upper']),
                 })
 
     result['rebound'].sort(key=lambda row: (

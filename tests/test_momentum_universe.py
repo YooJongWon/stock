@@ -60,6 +60,7 @@ def test_daily_scan_replaces_older_snapshot_and_deduplicates_completed_session(m
     monkeypatch.setattr(screen, 'latest_completed_session', lambda: end)
     monkeypatch.setattr(screen, 'current_us_universe', lambda: members)
     monkeypatch.setattr(screen, 'collect', collect)
+    monkeypatch.setattr(screen, 'enrich_watchlist', lambda *_: None)
     monkeypatch.setattr(sys, 'argv', ['screen', '--output', str(output), '--skip-unchanged'])
     screen.main()
     result = json.loads(output.read_text())
@@ -72,6 +73,7 @@ def test_daily_scan_replaces_older_snapshot_and_deduplicates_completed_session(m
     assert result['bollinger']['inside_breakout'] == []
     assert result['status'] == 'degraded'
     assert result['scan_complete'] is True
+    assert result['bollinger']['risk_version'] == 1
     screen.main()
     assert seen == [(301, end)]
 
