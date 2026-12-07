@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "status": "success",
-  "last_successful_run_at": "2026-12-04T22:01:10.136002+00:00",
+  "last_successful_run_at": "2026-12-07T00:53:42.206198+00:00",
   "data_date": "2026-12-04",
   "spy_regime": "RISK_OFF",
   "spy_reference_date": "2026-12-04",
@@ -199,7 +199,7 @@
       }
     },
     "company_risk": {
-      "checked_at": "2026-12-04T22:00:57.019332+00:00",
+      "checked_at": "2026-12-07T00:53:28.084837+00:00",
       "price_date": "2026-12-04",
       "price_context": {
         "MRNA": {
@@ -378,20 +378,10 @@
           "status": "observe",
           "details": [
             "리밸런싱 이후 고점 대비 -2.14%.",
-            "당일 +1.84% · SPY 대비 +3.34%p · 섹터 ETF 대비 +0.27%p."
+            "당일 +1.84% · SPY 대비 +3.34%p · 섹터 ETF 대비 +0.27%p.",
+            "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다."
           ],
-          "evidence": [
-            {
-              "date": "2026-11-05",
-              "message": "실적 발표 공시가 나왔습니다.",
-              "form": "8-K",
-              "url": "https://www.sec.gov/Archives/edgar/data/1770787/000162828026071025/0001628280-26-071025-index.htm",
-              "facts": [
-                "첨부 실적 자료에서 자동으로 검증할 수 있는 수치를 확보하지 못했습니다."
-              ],
-              "guidance": "실적 발표만으로 월중 매도로 판단하기는 어렵습니다. 자금 여력과 적자 흐름을 함께 보고, 다음 실적이나 자금 조달 공시에서 보유 근거가 달라지는지 확인하세요."
-            }
-          ]
+          "evidence": []
         },
         "MU": {
           "status": "observe",
