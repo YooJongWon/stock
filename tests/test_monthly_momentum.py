@@ -35,20 +35,28 @@ def test_monthly_ranking_skips_recent_returns_and_requires_confirmed_bars():
     scan.observe({"ticker": "NO_ANCHOR"}, frame.drop(scan.end))
     scan.observe({"ticker": "STALE"}, frame.drop(month_end))
     scan.observe({"ticker": "LOW_VOLUME"}, frame.assign(Volume=100))
+    previous_session = calendar.previous_session(month_end).date
+    at_boundary = frame.copy()
+    at_boundary.loc[previous_session, "Close"] = 200.0
+    at_boundary.loc[month_end, "Close"] = 190.0
+    scan.observe({"ticker": "AT_5_PERCENT"}, at_boundary)
+    beyond_boundary = at_boundary.copy()
+    beyond_boundary.loc[month_end, "Close"] = 189.0
+    scan.observe({"ticker": "OUTSIDE_5_PERCENT"}, beyond_boundary)
     downtrend = frame.assign(Close=170.0)
     downtrend.loc[scan.start, "Close"] = 50.0
     downtrend.loc[scan.end, "Close"] = 150.0
     downtrend.loc[month_end, "Close"] = 150.0
-    scan.observe({"ticker": "BELOW_200DMA"}, downtrend)
-    scan.observe({"ticker": "MISSING_200DMA"}, frame.drop(scan.sma_days[0]))
+    scan.observe({"ticker": "FAR_FROM_HIGH"}, downtrend)
+    scan.observe({"ticker": "MISSING_52W_HISTORY"}, frame.drop(scan.high_days[0]))
 
     result = scan.result()
-    assert result["eligible_count"] == 2
+    assert result["eligible_count"] == 3
     assert result["next_rebalance"] == {"ranking_date": "2026-11-30", "open_at": "2026-12-01T14:30:00+00:00"}
     assert result["period_end"] == scan.end.isoformat()
-    assert [item["ticker"] for item in result["items"]] == ["A", "B"]
-    assert [item["return_pct"] for item in result["items"]] == pytest.approx([50, 50])
-    assert all(item["sma200_gap_pct"] > 0 for item in result["items"])
+    assert [item["ticker"] for item in result["items"]] == ["A", "AT_5_PERCENT", "B"]
+    assert [item["return_pct"] for item in result["items"]] == pytest.approx([50, 50, 50])
+    assert [item["high52_distance_pct"] for item in result["items"]] == pytest.approx([0, 5, 0])
 
 def test_rotation_preserves_prior_month_across_daily_runs_and_cache_replacement():
     october = {"reference_date": "2026-10-30", "items": [{"ticker": "A"}]}
