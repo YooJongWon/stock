@@ -35,7 +35,7 @@ def test_old_200_snapshot_is_migrated_and_partial_full_scan_is_deduplicated(monk
     seen=[]
     def collect(rows,*args):
         seen.append(len(rows))
-        return {'SPY':prices},[{'ticker':'A000','error':'missing price'}]
+        return {'SPY':prices,'A001':prices},[{'ticker':'A000','error':'missing price'}]
     monkeypatch.setattr(screen,'latest_completed_session',lambda:end)
     monkeypatch.setattr(screen,'current_us_universe',lambda:members)
     monkeypatch.setattr(screen,'collect',collect)

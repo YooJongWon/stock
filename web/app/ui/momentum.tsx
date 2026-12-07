@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import MomentumBollinger, { type BollingerWatchlist } from "./momentum-bollinger";
 import MomentumObservations, { type Observation, type UniverseScope } from "./momentum-observations";
 
 type Metrics = { trades: number; target_rate: number | null; stop_rate: number | null; win_rate: number | null; mean_return: number | null; profit_factor: number | null; max_drawdown: number | null; expectancy: number | null };
@@ -9,7 +10,7 @@ type GroupStats = { n: number; mean: number | null; median: number | null; q25: 
 type FeatureStats = { horizon: number; lag: number; feature: string; success: GroupStats; failure: GroupStats; mean_difference: number | null };
 type Model = { score_threshold: number; rules: { feature: string; threshold: number; direction: number; weight: number }[] };
 type Research = { train_observations?: number; validation_observations?: number; training_metrics?: Metrics; selected_model?: Model; status: string; generated_at?: string; period?: { start: string; end: string; split: string }; universe_count?: number; requested_count?: number; downloaded_count?: number; analyzed_count?: number; observations?: number; cap_known_observations?: number; validation?: { metrics: Metrics }; baselines?: { simple_momentum: { metrics: Metrics }; spy_same_exits: { metrics: Metrics }; spy_buy_hold_return: number }; limitations?: string[]; validation_gates?: Record<string, boolean>; adopted_model?: Model | null };
-type Snapshot = { universe_scope?: UniverseScope; observations?: Observation; status: string; data_date?: string; generated_at?: string; research_generated_at?: string; candidates?: Candidate[]; diagnostics?: { ticker?: string; error: string }[]; universe_count?: number };
+type Snapshot = { bollinger?: BollingerWatchlist; universe_scope?: UniverseScope; observations?: Observation; status: string; data_date?: string; generated_at?: string; research_generated_at?: string; candidates?: Candidate[]; diagnostics?: { ticker?: string; error: string }[]; universe_count?: number };
 const pct = (v: number | null | undefined) => v == null ? "—" : `${(v * 100).toFixed(2)}%`;
 const num = (v: number | null | undefined) => v == null ? "—" : v.toLocaleString("ko-KR", { maximumFractionDigits: 2 });
 const kst = (v?: string) => v ? new Date(v).toLocaleString("ko-KR", { timeZone: "Asia/Seoul" }) : "—";
@@ -38,15 +39,19 @@ export default function Momentum() {
   if (!data) return <section className="hero" aria-live="polite"><h1>급등 모멘텀</h1><p>분석 결과를 불러오는 중입니다.</p></section>;
   const { research: r, snapshot: s } = data;
   const active = r.status === "validated_exploratory" && !!r.adopted_model && s.research_generated_at === r.generated_at;
-  const stale = !s.generated_at || Date.now() - Date.parse(s.generated_at) > 96 * 3600 * 1000;
+  const age = s.generated_at ? Date.now() - Date.parse(s.generated_at) : NaN;
+  const stale = !Number.isFinite(age) || age > 96 * 3600 * 1000;
   const failed = s.status === "failed";
   const rows = active && !stale && ["success", "degraded"].includes(s.status) ? s.candidates ?? [] : [];
   const early = rows.filter(c => c.stage === "early").slice(0, 20);
   const surged = rows.filter(c => c.stage === "already_surged").slice(0, 20);
   const metrics = [{ label: "MOMENTUM 10+", value: r.validation?.metrics }, { label: "단순 모멘텀", value: r.baselines?.simple_momentum.metrics }, { label: "SPY · 동일 청산", value: r.baselines?.spy_same_exits.metrics }];
   return <section className="momentum-panel">
-    <div className="hero"><div className="eyebrow">MOMENTUM 10+ · DATA-DRIVEN RESEARCH</div><h1>급등 모멘텀</h1><p>다음 거래일 시가 진입 · 목표 +10% · 손절 -5% · 최대 20거래일</p></div>
+    <div className="hero"><h1>급등 모멘텀</h1><p>장중에 확인할 미국 주식 후보를 볼린저밴드로 미리 추립니다.</p></div>
     <div className="run-meta"><div><span>분석 기준 미국장</span><strong>{s.data_date ?? "—"}</strong></div><div><span>데이터 갱신 · 한국 시간</span><strong>{kst(s.generated_at)}</strong></div><div><span>연구 갱신 · 한국 시간</span><strong>{kst(r.generated_at)}</strong></div></div>
+    <MomentumBollinger watchlist={s.bollinger} stale={stale} failed={failed} />
+    <details className="momentum-section">
+    <summary>기존 MOMENTUM 10+ 연구 및 백테스트</summary>
     <div className="momentum-notice" role="status">{failed ? "모멘텀 스크리닝 실행 실패 · 진단을 확인하세요." : active ? "탐색적 검증 통과 · 통계적 유의성과 미래 수익을 보장하지 않습니다." : "검증 게이트 미충족 · 최종 채택 조건 없음 · 추천과 모멘텀 점수는 비활성입니다."}{stale && " 데이터가 오래되었거나 갱신 시간이 없습니다."}</div>
     <p className="momentum-muted">연구 {r.period?.start ?? "—"} ~ {r.period?.end ?? "—"} · 검증 시작 {r.period?.split ?? "—"} · 유니버스 {num(r.universe_count)} / 요청 {num(r.requested_count)} / 가격 확보 {num(r.downloaded_count)} / 실제 분석 {num(r.analyzed_count)}종목 · {num(r.observations)}관측 · 시총 확인 {num(r.cap_known_observations)}관측</p>
     <section className="momentum-section"><h2>실제 분석 요약</h2><div className="momentum-summary-grid">
@@ -63,5 +68,6 @@ export default function Momentum() {
     {r.selected_model && !r.adopted_model && <section className="momentum-section"><h2>학습에서 선택했지만 채택하지 않은 조건</h2><p className="momentum-muted">학습 구간에서만 방향·중앙값·가중치를 도출한 탐색 모델입니다. 아래 조건은 검증에 실패했으며 현재 추천에 사용하지 않습니다. 가중 합산 점수 {r.selected_model.score_threshold} 이상으로 평가했습니다.</p><ul>{r.selected_model.rules.map(rule => <li key={rule.feature}>{featureLabels[rule.feature] ?? rule.feature} {rule.direction > 0 ? "≥" : "≤"} {featureValue(rule.feature,rule.threshold)} · 점수 비중 {pct(rule.weight / r.selected_model!.rules.reduce((sum, r) => sum + r.weight, 0))}</li>)}</ul><p className="momentum-muted">학습 거래당 기대수익 {pct(r.training_metrics?.expectancy)} → 검증 거래당 기대수익 {pct(r.validation?.metrics.expectancy)}. 검증 결과로 다른 조건을 다시 고르지 않았습니다.</p></section>}
     {r.adopted_model && <section className="momentum-section"><h2>최종 채택 조건</h2><p>점수 {r.adopted_model.score_threshold}점 이상</p><ul>{r.adopted_model.rules.map(rule => <li key={rule.feature}>{rule.feature} {rule.direction > 0 ? "≥" : "≤"} {num(rule.threshold)} · 가중치 {num(rule.weight)}</li>)}</ul></section>}
     <section className="momentum-section"><h2>검증 및 데이터 진단</h2>{r.validation_gates && <ul>{Object.entries(r.validation_gates).map(([name, ok]) => <li key={name}>{gateLabels[name] ?? name}: {ok ? "충족" : "미충족"}</li>)}</ul>}<ul>{s.diagnostics?.slice(0, 20).map((d, i) => <li key={i}>{d.ticker ? `${d.ticker}: ` : ""}{d.error}</li>)}</ul><details><summary>분석 한계와 주의사항</summary><ul>{r.limitations?.map(l => <li key={l}>{l}</li>)}</ul></details><p><a href="/data/momentum-research.json" download>연구 결과 JSON</a> · <a href="/data/latest-momentum.json" download>현재 스크리닝 JSON</a> · <a href="/data/momentum-feature-statistics.json" download>지표별 성공·실패 통계</a> · <a href="/data/momentum-group-statistics.json" download>섹터·시총 그룹 통계</a> · <a href="/data/momentum-backtest-trades.csv" download>실제 거래 내역</a> · <a href="/data/momentum-backtest-equity.csv" download>일별 평가금액</a></p></section>
+    </details>
   </section>;
 }
