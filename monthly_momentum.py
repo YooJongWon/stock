@@ -7,8 +7,8 @@ from config import SETTINGS
 from indicators import normalize_ohlcv
 
 LIST_SIZE = 10
-SMA_TREND_LENGTH = 200
-RANKING_RULE_VERSION = 2
+TRAILING_HIGH_LENGTH = 252
+RANKING_RULE_VERSION = 3
 MIN_PRICE_COVERAGE_PERCENT = 75
 BOOTSTRAP_SOURCE = "existing_momentum_price_cache"
 
@@ -136,7 +136,7 @@ class MonthlyMomentum:
         cal = xc.get_calendar("XNYS")
         sessions = cal.sessions_in_range(reference_date - timedelta(days=400), reference_date)
         self.start, self.end = sessions[-253].date(), sessions[-22].date()
-        self.sma_days = list(sessions[-SMA_TREND_LENGTH:].date)
+        self.high_days = list(sessions[-TRAILING_HIGH_LENGTH:].date)
         self.liquidity_days = list(sessions[-30:].date)
         self.ranked = []
         self.complete_count = 0
@@ -154,14 +154,15 @@ class MonthlyMomentum:
         dollar_volume = (recent.Close * recent.Volume).mean()
         if recent.Close.iloc[-1] < SETTINGS.price_min or dollar_volume < SETTINGS.avg_dollar_volume_min:
             return
-        # Require a complete 200-session history and a month-end close above its
-        # long-term trend. A shortened average would give newer listings a different rule.
-        sma_closes = bars.reindex(self.sma_days).Close
-        if sma_closes.isna().any():
+        # Require a complete 252-session closing-price history. The month-end
+        # close must be no more than 5% below the trailing 52-week closing high.
+        high_closes = bars.reindex(self.high_days).Close
+        if high_closes.isna().any():
             return
-        sma_200 = float(sma_closes.mean())
         latest_close = float(required.Close.iloc[-1])
-        if latest_close <= sma_200:
+        high_52w = float(high_closes.max())
+        distance_from_high_pct = (high_52w - latest_close) / high_52w * 100
+        if distance_from_high_pct > 5:
             return
         change = float((last / first - 1) * 100)
         if isfinite(change):
@@ -170,7 +171,7 @@ class MonthlyMomentum:
                 "name": member.get("name"),
                 "exchange": member.get("exchange"),
                 "return_pct": change,
-                "sma200_gap_pct": round((latest_close / sma_200 - 1) * 100, 4),
+                "high52_distance_pct": round(distance_from_high_pct, 4),
             })
 
     def result(self):

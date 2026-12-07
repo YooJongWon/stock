@@ -8,7 +8,7 @@ import MonthlyAllocationPanel from "./monthly-allocation";
 import TabHeader from "./tab-header";
 import StockIdentity from "./stock-identity";
 
-type MonthlyMomentumItem = { ticker: string; name: string | null; exchange: string | null; return_pct: number; sma200_gap_pct?: number };
+type MonthlyMomentumItem = { ticker: string; name: string | null; exchange: string | null; return_pct: number; high52_distance_pct?: number };
 type SectorPerformance = { symbol: string; sector: string; change_pct: number | null };
 
 type FilingEvidence = { date: string; form: string; message: string; facts?: string[]; guidance?: string };
@@ -194,7 +194,7 @@ function MonthlyStrategy({ result, marketSession, batchReferenceDate, failedSess
   return (
     <section className="monthly-dashboard" aria-label="월간 모멘텀 스크리너">
       <TabHeader title="월간 모멘텀"
-        description="최근 한 달을 제외한 상승률과 200일선 위 추세를 확인해 상위 10종목을 고르고, 월말 순위에 맞춰 비중을 조정합니다."
+        description="최근 한 달을 제외한 상승률 상위 종목 중 월말 종가가 52주 최고 종가의 5% 이내인 종목을 추려 상위 10종목을 고릅니다."
         details={[
           { label: "기준 미국장", date: marketDate, note: "일일 점검 종가" },
           { label: "데이터 갱신 (한국 시간)", timestamp: updatedAt },
@@ -285,7 +285,7 @@ function MonthlyStrategy({ result, marketSession, batchReferenceDate, failedSess
             </p>}
             <div className="monthly-table-wrap">
               <table className="monthly-strategy-table">
-                <thead><tr><th scope="col">순위</th><th scope="col">종목</th><th scope="col">12−1 수익률</th><th scope="col">200일선 이격</th><th scope="col">섹터</th><th scope="col">지난달 대비</th><th scope="col">
+                <thead><tr><th scope="col">순위</th><th scope="col">종목</th><th scope="col">12−1 수익률</th><th scope="col">52주 고점까지</th><th scope="col">섹터</th><th scope="col">지난달 대비</th><th scope="col">
                   월중 매도 검토
                   <button className="monthly-risk-help" type="button" aria-haspopup="dialog" aria-label="월중 매도 검토 상태 안내 열기"
                     onClick={() => companyRiskDialog.current?.showModal()}>
@@ -293,7 +293,7 @@ function MonthlyStrategy({ result, marketSession, batchReferenceDate, failedSess
                   </button>
                 </th></tr></thead>
                 <tbody>
-                  {momentum.items.map(({ ticker, name, exchange, return_pct, sma200_gap_pct }, index) => {
+                  {momentum.items.map(({ ticker, name, exchange, return_pct, high52_distance_pct }, index) => {
                     const prior = previousRank.get(ticker);
                     const risk = momentum.company_risk?.items[ticker];
                     const sector = sectorsBySymbol.get(stockSectors?.[ticker] ?? "");
@@ -302,8 +302,8 @@ function MonthlyStrategy({ result, marketSession, batchReferenceDate, failedSess
                         <td>{index + 1}</td>
                         <td><StockIdentity ticker={ticker} name={name} chartUrl={tradingViewUrl({ Ticker: ticker, Exchange: exchange ?? undefined })} /></td>
                         <td className={return_pct >= 0 ? "monthly-profit" : "monthly-loss"}>{momentumPercent.format(return_pct / 100)}</td>
-                        <td className={typeof sma200_gap_pct === "number" ? "monthly-profit" : undefined}>
-                          {typeof sma200_gap_pct === "number" ? momentumPercent.format(sma200_gap_pct / 100) : "—"}
+                        <td className={typeof high52_distance_pct === "number" ? "monthly-profit" : undefined}>
+                          {typeof high52_distance_pct === "number" ? momentumPercent.format(high52_distance_pct / 100) : "—"}
                         </td>
                         <td>{sector?.sector ?? "미확인"}</td>
                         <td>{momentum.previous ? <span className={prior ? "monthly-badge" : "monthly-badge monthly-badge-new"}>{prior ? `유지 · 이전 ${prior}위` : "신규 편입"}</span> : "—"}</td>
@@ -367,8 +367,8 @@ function MonthlyStrategy({ result, marketSession, batchReferenceDate, failedSess
               <dd>월말을 기준으로 <strong>252거래일 전 종가부터 21거래일 전 종가까지</strong>의 가격 수익률을 계산합니다. 월말까지 최근 21거래일의 가격 변화는 이 순위에 반영하지 않습니다.</dd>
             </div>
             <div>
-              <dt>3. 장기 추세 확인</dt>
-              <dd>월말 종가가 200거래일 단순이동평균보다 높은 종목만 남깁니다. 계산에 필요한 200개 거래일 종가가 모두 있어야 합니다. 표의 이격률은 종가와 200일선의 차이를 200일선 대비 비율로 표시합니다.</dd>
+              <dt>3. 52주 고점 근접 확인</dt>
+              <dd>월말 종가가 직전 252거래일 최고 종가의 <strong>95% 이상</strong>(고점 대비 5% 이내)인 종목만 남깁니다. 계산에 필요한 252개 거래일 종가가 모두 있어야 합니다. 표에는 월말 종가와 52주 최고 종가 사이의 거리를 최고 종가 대비 비율로 표시합니다.</dd>
             </div>
             <div>
               <dt>4. 수익률 상위 10종목 선정</dt>
