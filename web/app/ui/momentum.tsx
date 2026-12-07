@@ -26,9 +26,8 @@ export default function Momentum() {
     return () => controller.abort();
   }, []);
 
-  const failed = snapshot?.status === "failed";
-  const unavailable = snapshot?.bollinger?.status === "unavailable";
-  const failedScan = failed || unavailable;
+  const failedScan = snapshot?.status === "failed" || snapshot?.status === "unavailable"
+    || snapshot?.bollinger?.status === "unavailable";
   const age = snapshot?.generated_at ? Date.now() - Date.parse(snapshot.generated_at) : NaN;
   const stale = !Number.isFinite(age) || age > 96 * 3600 * 1000;
   return <section className="momentum-panel">
@@ -36,13 +35,13 @@ export default function Momentum() {
       title="급등 모멘텀"
       description="장중에 확인할 미국 주식 후보를 볼린저밴드로 미리 추립니다."
       details={[
-        { label: "기준 미국장", date: snapshot?.data_date, note: failedScan ? "조회 시도 기준" : undefined },
+        { label: "기준 미국장", date: snapshot?.data_date, note: failedScan ? "조회 시도 기준" : "일일 점검 종가" },
         { label: "데이터 갱신 (한국 시간)", timestamp: failedScan ? undefined : snapshot?.generated_at,
           value: failedScan ? "갱신 실패" : undefined, tone: failedScan ? "warning" : undefined },
       ]}
     />
     {error ? <p role="alert">볼린저밴드 관찰 목록을 불러오지 못했습니다.</p>
-      : snapshot ? <MomentumBollinger watchlist={snapshot.bollinger} stale={stale} failed={failed} />
+      : snapshot ? <MomentumBollinger watchlist={snapshot.bollinger} stale={stale} failed={failedScan} />
         : <p role="status">볼린저밴드 관찰 목록을 불러오는 중입니다.</p>}
   </section>;
 }

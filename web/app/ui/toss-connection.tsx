@@ -4,6 +4,7 @@ import { useEffect, useEffectEvent, useRef, useState, type FormEvent } from "rea
 
 import type { MonthlyDashboardResult } from "./dashboard";
 import TabHeader from "./tab-header";
+import StockIdentity from "./stock-identity";
 import type { TossHolding, TossSnapshot } from "@/lib/toss";
 import { allocationTicker as tickerKey, MONTHLY_WEIGHT, type AllocationSettings } from "@/lib/monthly-allocation";
 import { holdingChartUrl } from "@/lib/tradingview";
@@ -125,7 +126,7 @@ export default function TossConnection({ momentum }: {
           { label: "계좌 연결", value: needsAuth ? "인증 필요" : snapshot ? `${snapshot.accountCount}개 계좌` : error ? "조회 실패" : "조회 대기",
             tone: error ? "warning" : undefined },
           { label: "데이터 갱신 (한국 시간)", timestamp: snapshot?.checkedAt,
-            note: refreshing ? "화면을 보는 동안 30초마다 조회" : undefined },
+            note: refreshing ? "30초마다 자동 조회" : undefined },
         ]}
         action={!needsAuth && (
           <button className="portfolio-primary toss-refresh" type="button" disabled={busy} onClick={() => void checkConnection()}>
@@ -282,13 +283,7 @@ export default function TossConnection({ momentum }: {
                               return (
                                 <tr key={currency + ":" + symbol} className={outside ? "holding-outside" : undefined}>
                                   <td className="holding-identity">
-                                    <a className="holding-chart-link"
-                                      href={holdingChartUrl(symbol, currency)}
-                                      target="_blank" rel="noopener noreferrer"
-                                      aria-label={`${name} (${symbol}) TradingView 차트 새 탭`}>
-                                      <strong>{symbol} <span aria-hidden="true">↗</span></strong>
-                                      <small>{name}</small>
-                                    </a>
+                                    <StockIdentity ticker={symbol} name={name} chartUrl={holdingChartUrl(symbol, currency)} />
                                     <span className={rank ? "holding-rank ranked" : "holding-rank"}>{status}</span>
                                   </td>
                                   <td data-label="총 매수금액">

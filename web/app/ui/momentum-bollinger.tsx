@@ -1,4 +1,5 @@
 import { tradingViewChartUrl } from "@/lib/tradingview";
+import StockIdentity from "./stock-identity";
 
 type Setup = {
   ticker: string;
@@ -43,7 +44,7 @@ function SetupRow({ item }: { item: Rebound | Breakout }) {
   const exchange = item.exchange === "NYSE American" ? "AMEX" : item.exchange;
   const symbol = `${exchange ? exchange + ":" : ""}${item.ticker.replace(/-/g, ".")}`;
   return <tr>
-    <th scope="row"><a href={tradingViewChartUrl(symbol)} target="_blank" rel="noreferrer">{item.ticker} ↗</a><div>{item.name}</div></th>
+    <th scope="row"><StockIdentity ticker={item.ticker} name={item.name} chartUrl={tradingViewChartUrl(symbol)} /></th>
     <td>{usd(item.close)}</td>
     <td>{usd(item.lower)} / {usd(item.middle)} / {usd(item.upper)}</td>
     <td>{item.rvol.toFixed(2)}배</td>
