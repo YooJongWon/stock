@@ -174,6 +174,8 @@ function MonthlyStrategy({ result, marketSession, batchReferenceDate, failedSess
     sector_reference_date: sectorDate, sector_performance: sectors = [], stock_sectors: stockSectors } = result;
   const filingDialog = useRef<HTMLDialogElement>(null);
   const companyRiskDialog = useRef<HTMLDialogElement>(null);
+  const selectionDialog = useRef<HTMLDialogElement>(null);
+  const selectionHelp = useRef<HTMLButtonElement>(null);
   const filingTrigger = useRef<HTMLButtonElement>(null);
   const [selectedFiling, setSelectedFiling] = useState<{ ticker: string; item: FilingEvidence } | null>(null);
 
@@ -257,7 +259,14 @@ function MonthlyStrategy({ result, marketSession, batchReferenceDate, failedSess
       <section className="monthly-panel" aria-labelledby="monthly-current-title">
         <div className="monthly-panel-heading">
           <div>
-            <h2 id="monthly-current-title">월간 모멘텀 관찰 목록</h2>
+            <div className="monthly-heading-with-help">
+              <h2 id="monthly-current-title">월간 모멘텀 관찰 목록</h2>
+              <button ref={selectionHelp} className="monthly-risk-help" type="button" aria-haspopup="dialog"
+                aria-label="월간 모멘텀 종목 선정 기준 열기" aria-controls="monthly-selection-dialog"
+                onClick={() => selectionDialog.current?.showModal()}>
+                <span aria-hidden="true">ⓘ</span>
+              </button>
+            </div>
             {momentum && <p>{momentum.period_start}~{momentum.period_end} 수익률 · {count(momentum.eligible_count)}종목 중 상위 {momentum.items.length}개{momentum.source === "existing_momentum_price_cache" && " · 기존 가격 캐시 기준"}</p>}
           </div>
         </div>
@@ -337,6 +346,38 @@ function MonthlyStrategy({ result, marketSession, batchReferenceDate, failedSess
           </>
         ) : <p className="monthly-panel-note">첫 월말 순위가 게시되면 이곳에 표시됩니다.</p>}
       </section>
+
+      <dialog ref={selectionDialog} id="monthly-selection-dialog" className="monthly-filing-dialog"
+        aria-labelledby="monthly-selection-title" onClose={() => selectionHelp.current?.focus({ preventScroll: true })}>
+        <header className="monthly-filing-header">
+          <h2 id="monthly-selection-title">월간 모멘텀 종목 선정 기준</h2>
+          <form method="dialog"><button type="submit" autoFocus>닫기</button></form>
+        </header>
+        <div className="monthly-filing-body">
+          <dl className="monthly-risk-help-list">
+            <div>
+              <dt>1. 월말 시세와 거래대금 확인</dt>
+              <dd>미국 상장 종목 목록에서 월말 마지막 거래일 종가가 <strong>$10 이상</strong>이고, 최근 30거래일 평균 거래대금이 <strong>$3,000만 이상</strong>인 종목을 남깁니다. 거래대금은 일별 종가 × 거래량의 평균이며, 계산에 필요한 가격과 거래량이 모두 있어야 합니다.</dd>
+            </div>
+            <div>
+              <dt>2. 최근 한 달을 제외한 수익률 계산</dt>
+              <dd>월말을 기준으로 <strong>252거래일 전 종가부터 21거래일 전 종가까지</strong>의 가격 수익률을 계산합니다. 월말까지 최근 21거래일의 가격 변화는 이 순위에 반영하지 않습니다.</dd>
+            </div>
+            <div>
+              <dt>3. 수익률 상위 10종목 선정</dt>
+              <dd>수익률이 높은 순으로 <strong>상위 10종목</strong>을 선정합니다. 수익률이 같으면 티커 알파벳순입니다. 새로 편입된 종목은 다음 미국 거래일 개장에 매수를 검토합니다.</dd>
+            </div>
+            <div>
+              <dt>새 목록을 게시하는 조건</dt>
+              <dd>전체 조회 대상의 <strong>75% 이상</strong>에서 필수 시세를 확보하고, 위 조건을 통과한 종목이 <strong>10개 이상</strong>이어야 합니다. 기준에 못 미치면 새 순위 게시를 보류하고 기존 목록이 있으면 유지합니다.</dd>
+            </div>
+            <div>
+              <dt>선정 후 회사 위험 점검</dt>
+              <dd>시가총액·실적·재무는 월말 순위 산식에 포함되지 않습니다. 편입 후에는 공시·재무·가격 위험을 별도로 점검해 표의 ‘월중 매도 검토’에 표시합니다.</dd>
+            </div>
+          </dl>
+        </div>
+      </dialog>
 
       <dialog ref={companyRiskDialog} className="monthly-filing-dialog" aria-labelledby="monthly-risk-help-title">
         <header className="monthly-filing-header">
