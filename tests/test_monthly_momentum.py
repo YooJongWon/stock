@@ -35,7 +35,7 @@ def test_monthly_ranking_skips_recent_returns_and_requires_confirmed_bars():
     scan.observe({"ticker": "NO_ANCHOR"}, frame.drop(scan.end))
     scan.observe({"ticker": "STALE"}, frame.drop(month_end))
     scan.observe({"ticker": "LOW_VOLUME"}, frame.assign(Volume=100))
-    previous_session = calendar.previous_session(month_end).date
+    previous_session = calendar.previous_session(month_end).date()
     at_boundary = frame.copy()
     at_boundary.loc[previous_session, "Close"] = 200.0
     at_boundary.loc[month_end, "Close"] = 190.0
