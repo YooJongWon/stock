@@ -3,8 +3,9 @@ from math import isfinite
 
 from momentum.volume_profile import PROFILE_DAYS, short_term_profile, short_term_zones
 
-VERSION = 3
+VERSION = 4
 LOOKBACK = 80  # Match the completed-session history used in the research.
+MA_LOOKBACK = 200
 MAX_PER_SETUP = 20
 
 
@@ -12,6 +13,7 @@ def build_bollinger_watchlist(prices, members, reference, *, price_errors=False)
     result = {
         'version': VERSION, 'status': 'unavailable', 'checked': 0,
         'missing': 0, 'universe': len(members),
+        'alignment_history_missing': 0,
         'rebound': [], 'inside_breakout': [],
     }
     spy = prices.get('SPY')
@@ -22,16 +24,22 @@ def build_bollinger_watchlist(prices, members, reference, *, price_errors=False)
         return result
 
     expected_sessions = spy.index[-LOOKBACK:]
+    expected_ma_sessions = spy.index[-MA_LOOKBACK:]
     for member in members:
         ticker = member['ticker']
         bars = prices.get(ticker)
         if bars is None:
             result['missing'] += 1
             continue
-        bars = bars.loc[bars.index <= reference].tail(LOOKBACK)
+        bars = bars.loc[bars.index <= reference]
+        ma_history = bars.tail(MA_LOOKBACK)
+        bars = bars.tail(LOOKBACK)
         if len(bars) < LOOKBACK or not bars.index.equals(expected_sessions):
             result['missing'] += 1
             continue
+        ma_ready = len(ma_history) == MA_LOOKBACK and ma_history.index.equals(expected_ma_sessions)
+        if not ma_ready:
+            result['alignment_history_missing'] += 1
 
         close, volume = bars.Close, bars.Volume
         price = float(close.iloc[-1])
@@ -70,8 +78,18 @@ def build_bollinger_watchlist(prices, members, reference, *, price_errors=False)
 
         # The completed body must cross the nearest prior resistance. A gap
         # open above the zone, or a wick alone, is not a qualifying breakout.
+        # Require the 5/20/200-day simple moving averages to be bullishly aligned.
         opened = float(bars.Open.iloc[-1])
-        if opened < price and previous < price:
+        if ma_ready:
+            ma_close = ma_history.Close
+            sma5 = float(ma_close.rolling(5).mean().iloc[-1])
+            sma20 = float(ma_close.rolling(20).mean().iloc[-1])
+            sma200 = float(ma_close.rolling(MA_LOOKBACK).mean().iloc[-1])
+            aligned = sma5 > sma20 > sma200
+        else:
+            sma5 = sma20 = sma200 = float('nan')
+            aligned = False
+        if aligned and opened < price and previous < price:
             zones, _ = short_term_zones(history)
             resistance = next((zone for zone in zones if zone['upper'] > previous), None)
             if resistance and opened <= resistance['upper'] < price:
@@ -81,6 +99,7 @@ def build_bollinger_watchlist(prices, members, reference, *, price_errors=False)
                     **item, 'crossed_zone': resistance, 'upper_room': high / price - 1,
                     'next_resistance': next_zone, 'reference_target': target,
                     'reward_risk': (target - price) / (price - resistance['upper']),
+                    'sma5': sma5, 'sma20': sma20, 'sma200': sma200,
                 })
 
     result['rebound'].sort(key=lambda row: (
