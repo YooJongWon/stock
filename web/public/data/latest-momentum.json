@@ -1,8 +1,472 @@
 {
   "schema_version": 2,
   "data_date": "2026-12-04",
-  "generated_at": "2026-12-07T00:53:44.302705+00:00",
+  "generated_at": "2026-12-07T01:45:49.422552+00:00",
   "status": "degraded",
+  "universe_count": 5403,
+  "universe_scope": {
+    "id": "us-common-nasdaq-nyse-american-v1",
+    "exchanges": [
+      "NASDAQ",
+      "NYSE",
+      "NYSE American"
+    ],
+    "limited": false,
+    "exchange_counts": {
+      "NASDAQ": 3214,
+      "NYSE": 1939,
+      "NYSE American": 250
+    },
+    "listing_checked_at": "2026-12-07T01:45:23.762804+00:00"
+  },
+  "scan_complete": true,
+  "bollinger": {
+    "version": 3,
+    "status": "degraded",
+    "checked": 4195,
+    "missing": 1208,
+    "universe": 5403,
+    "rebound": [
+      {
+        "ticker": "PII",
+        "name": "Polaris Inc. Common Stock",
+        "exchange": "NYSE",
+        "close": 62.290000915527344,
+        "lower": 61.34352271608394,
+        "middle": 65.34050025939942,
+        "upper": 69.3374778027149,
+        "rvol": 1.1240920026946395,
+        "dollar_volume30": 55783480.89511236,
+        "support": 61.09000015258789,
+        "reward_risk": 2.5420811703483817,
+        "volume_profile": {
+          "support": null,
+          "resistance": {
+            "lower": 63.90666707356771,
+            "upper": 66.01916726430257,
+            "volume_share": 0.4570772057808028
+          },
+          "target": 63.90666707356771,
+          "reward_risk": 1.3472209418269654,
+          "priority": false
+        }
+      },
+      {
+        "ticker": "ICUI",
+        "name": "ICU Medical, Inc. - Common Stock",
+        "exchange": "NASDAQ",
+        "close": 168.8000030517578,
+        "lower": 168.0633764196204,
+        "middle": 175.80650100708007,
+        "upper": 183.54962559453975,
+        "rvol": 1.1050806933652122,
+        "dollar_volume30": 48171538.48240764,
+        "support": 165.0500030517578,
+        "reward_risk": 1.8683994547526026,
+        "volume_profile": {
+          "support": null,
+          "resistance": {
+            "lower": 174.09000396728516,
+            "upper": 178.98500442504883,
+            "volume_share": 0.4266534262715671
+          },
+          "target": 174.09000396728516,
+          "reward_risk": 1.4106669108072916,
+          "priority": false
+        }
+      },
+      {
+        "ticker": "ROL",
+        "name": "Rollins, Inc. Common Stock",
+        "exchange": "NYSE",
+        "close": 37.15999984741211,
+        "lower": 36.95224045929018,
+        "middle": 38.0495002746582,
+        "upper": 39.14676009002622,
+        "rvol": 0.6781408182285673,
+        "dollar_volume30": 210247418.06440252,
+        "support": 36.65999984741211,
+        "reward_risk": 1.7790008544921818,
+        "volume_profile": {
+          "support": null,
+          "resistance": {
+            "lower": 37.84166685740153,
+            "upper": 38.5566660563151,
+            "volume_share": 0.44866453611718154
+          },
+          "target": 37.84166685740153,
+          "reward_risk": 1.3633340199788364,
+          "priority": false
+        }
+      },
+      {
+        "ticker": "SKT",
+        "name": "Tanger Inc. Common Stock",
+        "exchange": "NYSE",
+        "close": 38.27000045776367,
+        "lower": 37.993072662330604,
+        "middle": 39.02699966430664,
+        "upper": 40.06092666628268,
+        "rvol": 0.7750467593981603,
+        "dollar_volume30": 31403125.421780523,
+        "support": 37.810001373291016,
+        "reward_risk": 1.6456537243129448,
+        "volume_profile": {
+          "support": null,
+          "resistance": {
+            "lower": 38.52666727701823,
+            "upper": 39.094167391459145,
+            "volume_share": 0.3829729976716024
+          },
+          "target": 38.52666727701823,
+          "reward_risk": 0.5579724567252089,
+          "priority": false
+        }
+      }
+    ],
+    "inside_breakout": [
+      {
+        "ticker": "LLY",
+        "name": "Eli Lilly and Company Common Stock",
+        "exchange": "NYSE",
+        "close": 1424.0699462890625,
+        "lower": 1341.4128259616732,
+        "middle": 1399.406494140625,
+        "upper": 1457.4001623195768,
+        "rvol": 0.9205188262329856,
+        "dollar_volume30": 4362640329.2205,
+        "crossed_zone": {
+          "lower": 1380.5633138020833,
+          "upper": 1416.070821126302,
+          "volume_share": 0.452757853297979
+        },
+        "upper_room": 0.023404900944204554
+      },
+      {
+        "ticker": "TMO",
+        "name": "Thermo Fisher Scientific Inc Common Stock",
+        "exchange": "NYSE",
+        "close": 705.9199829101562,
+        "lower": 668.9194468889276,
+        "middle": 695.0580017089844,
+        "upper": 721.1965565290412,
+        "rvol": 0.8063714871917557,
+        "dollar_volume30": 1318390725.6442199,
+        "crossed_zone": {
+          "lower": 683.5866495768229,
+          "upper": 700.0766550699869,
+          "volume_share": 0.5389001890190728
+        },
+        "upper_room": 0.02164065898220824
+      },
+      {
+        "ticker": "DE",
+        "name": "Deere & Company Common Stock",
+        "exchange": "NYSE",
+        "close": 670.1599731445312,
+        "lower": 608.9593712145893,
+        "middle": 655.6185028076172,
+        "upper": 702.2776344006452,
+        "rvol": 0.5820203156764816,
+        "dollar_volume30": 850972379.536611,
+        "crossed_zone": {
+          "lower": 649.5766550699869,
+          "upper": 669.3099822998047,
+          "volume_share": 0.31768505452934814
+        },
+        "upper_room": 0.04792536490266808
+      },
+      {
+        "ticker": "NEM",
+        "name": "Newmont Corporation",
+        "exchange": "NYSE",
+        "close": 114.43000030517578,
+        "lower": 93.60071325209148,
+        "middle": 109.25000076293945,
+        "upper": 124.89928827378742,
+        "rvol": 0.9937515551605941,
+        "dollar_volume30": 828867870.6172407,
+        "crossed_zone": {
+          "lower": 110.59000015258789,
+          "upper": 113.37166659037271,
+          "volume_share": 0.12372529278038148
+        },
+        "upper_room": 0.09149076239352327
+      },
+      {
+        "ticker": "BSX",
+        "name": "Boston Scientific Corporation Common Stock",
+        "exchange": "NYSE",
+        "close": 44.970001220703125,
+        "lower": 42.131750401825876,
+        "middle": 43.9795000076294,
+        "upper": 45.82724961343292,
+        "rvol": 1.01097258583665,
+        "dollar_volume30": 788672463.0940007,
+        "crossed_zone": {
+          "lower": 43.416666666666664,
+          "upper": 44.704166094462074,
+          "volume_share": 0.46363820286670765
+        },
+        "upper_room": 0.019062672213918885
+      },
+      {
+        "ticker": "DHR",
+        "name": "Danaher Corporation Common Stock",
+        "exchange": "NYSE",
+        "close": 232.6000061035156,
+        "lower": 221.87748649411185,
+        "middle": 229.42850036621093,
+        "upper": 236.97951423831,
+        "rvol": 0.8274760558158194,
+        "dollar_volume30": 740611508.4469066,
+        "crossed_zone": {
+          "lower": 226.09666442871094,
+          "upper": 230.72916412353516,
+          "volume_share": 0.49064488019909835
+        },
+        "upper_room": 0.018828495356295827
+      },
+      {
+        "ticker": "F",
+        "name": "Ford Motor Company Common Stock",
+        "exchange": "NYSE",
+        "close": 11.979999542236328,
+        "lower": 10.987344730972604,
+        "middle": 11.869999885559082,
+        "upper": 12.75265504014556,
+        "rvol": 1.5513355201903383,
+        "dollar_volume30": 599256887.54997,
+        "crossed_zone": {
+          "lower": 11.502500057220459,
+          "upper": 11.65333334604899,
+          "volume_share": 0.10680969442106221
+        },
+        "upper_room": 0.06449545304114412
+      },
+      {
+        "ticker": "AMT",
+        "name": "American Tower Corporation (REIT) Common Stock",
+        "exchange": "NYSE",
+        "close": 187.77999877929688,
+        "lower": 178.49317774264145,
+        "middle": 185.7389991760254,
+        "upper": 192.98482060940935,
+        "rvol": 0.9733624184298991,
+        "dollar_volume30": 539284417.7303314,
+        "crossed_zone": {
+          "lower": 182.91000366210938,
+          "upper": 186.0433349609375,
+          "volume_share": 0.3267625282257541
+        },
+        "upper_room": 0.027717658238084475
+      },
+      {
+        "ticker": "RBLX",
+        "name": "Roblox Corporation Class A Common Stock",
+        "exchange": "NYSE",
+        "close": 59.7400016784668,
+        "lower": 43.08076411795861,
+        "middle": 52.211499977111814,
+        "upper": 61.34223583626502,
+        "rvol": 1.147374534708359,
+        "dollar_volume30": 512973510.9373685,
+        "crossed_zone": {
+          "lower": 56.455001195271805,
+          "upper": 57.75750128428141,
+          "volume_share": 0.11581909420113486
+        },
+        "upper_room": 0.026820122410136094
+      },
+      {
+        "ticker": "EXPE",
+        "name": "Expedia Group, Inc. - Common Stock",
+        "exchange": "NASDAQ",
+        "close": 258.2300109863281,
+        "lower": 233.73828801542078,
+        "middle": 249.81800079345703,
+        "upper": 265.8977135714933,
+        "rvol": 0.6419830213207159,
+        "dollar_volume30": 486534832.0543386,
+        "crossed_zone": {
+          "lower": 241.07500457763675,
+          "upper": 255.4525032043457,
+          "volume_share": 0.4273743864452434
+        },
+        "upper_room": 0.029693305421309546
+      },
+      {
+        "ticker": "EW",
+        "name": "Edwards Lifesciences Corporation Common Stock",
+        "exchange": "NYSE",
+        "close": 107.66999816894533,
+        "lower": 102.24555006560597,
+        "middle": 105.16250038146973,
+        "upper": 108.07945069733348,
+        "rvol": 1.2607209999639581,
+        "dollar_volume30": 472589389.46250916,
+        "crossed_zone": {
+          "lower": 104.04166666666667,
+          "upper": 106.41666666666667,
+          "volume_share": 0.508739635690078
+        },
+        "upper_room": 0.0038028469894249017
+      },
+      {
+        "ticker": "VEEV",
+        "name": "Veeva Systems Inc. Class A Common Stock",
+        "exchange": "NYSE",
+        "close": 274.7300109863281,
+        "lower": 249.93642431610476,
+        "middle": 282.4585021972656,
+        "upper": 314.98058007842644,
+        "rvol": 1.8527303016807692,
+        "dollar_volume30": 442232845.9930023,
+        "crossed_zone": {
+          "lower": 263.83166758219403,
+          "upper": 272.99500274658203,
+          "volume_share": 0.38920437533770474
+        },
+        "upper_room": 0.14650954567210128
+      },
+      {
+        "ticker": "HL",
+        "name": "Hecla Mining Company Common Stock",
+        "exchange": "NYSE",
+        "close": 13.0,
+        "lower": 10.018290980199623,
+        "middle": 12.590499973297119,
+        "upper": 15.162708966394614,
+        "rvol": 1.7223884969136294,
+        "dollar_volume30": 425950612.2763813,
+        "crossed_zone": {
+          "lower": 12.523333311080933,
+          "upper": 12.980000019073486,
+          "volume_share": 0.14172427762922665
+        },
+        "upper_room": 0.1663622281842012
+      },
+      {
+        "ticker": "CCI",
+        "name": "Crown Castle Inc. Common Stock",
+        "exchange": "NYSE",
+        "close": 85.9000015258789,
+        "lower": 79.61519761920057,
+        "middle": 85.51949996948242,
+        "upper": 91.42380231976428,
+        "rvol": 0.7863051327678248,
+        "dollar_volume30": 376694922.80984753,
+        "crossed_zone": {
+          "lower": 82.56666437784831,
+          "upper": 84.75333150227864,
+          "volume_share": 0.3431639623360776
+        },
+        "upper_room": 0.06430501392041577
+      },
+      {
+        "ticker": "DG",
+        "name": "Dollar General Corporation Common Stock",
+        "exchange": "NYSE",
+        "close": 138.1699981689453,
+        "lower": 130.86818759691974,
+        "middle": 135.5194984436035,
+        "upper": 140.17080929028728,
+        "rvol": 1.3726145808217978,
+        "dollar_volume30": 339665967.43599445,
+        "crossed_zone": {
+          "lower": 132.67666625976562,
+          "upper": 135.6599998474121,
+          "volume_share": 0.35374797852026196
+        },
+        "upper_room": 0.01448079284835413
+      },
+      {
+        "ticker": "ULTA",
+        "name": "Ulta Beauty, Inc. - Common Stock",
+        "exchange": "NASDAQ",
+        "close": 673.8900146484375,
+        "lower": 619.4065305748096,
+        "middle": 646.8200012207031,
+        "upper": 674.2334718665967,
+        "rvol": 2.3422158717576997,
+        "dollar_volume30": 323694485.14868164,
+        "crossed_zone": {
+          "lower": 638.6083170572916,
+          "upper": 653.7933146158854,
+          "volume_share": 0.4944032535326227
+        },
+        "upper_room": 0.0005096636108168351
+      },
+      {
+        "ticker": "RVTY",
+        "name": "Revvity, Inc. Common Stock",
+        "exchange": "NYSE",
+        "close": 157.52999877929688,
+        "lower": 145.89640375756886,
+        "middle": 153.64700012207032,
+        "upper": 161.39759648657179,
+        "rvol": 0.7413540772360007,
+        "dollar_volume30": 237074020.72647196,
+        "crossed_zone": {
+          "lower": 151.80999755859375,
+          "upper": 156.72999572753906,
+          "volume_share": 0.4436700616209465
+        },
+        "upper_room": 0.024551499633371332
+      },
+      {
+        "ticker": "STLD",
+        "name": "Steel Dynamics, Inc. - Common Stock",
+        "exchange": "NASDAQ",
+        "close": 232.91000366210935,
+        "lower": 208.32223393073377,
+        "middle": 224.28399887084962,
+        "upper": 240.24576381096546,
+        "rvol": 0.7684850754198566,
+        "dollar_volume30": 229393124.29444885,
+        "crossed_zone": {
+          "lower": 219.90166854858396,
+          "upper": 229.64666748046875,
+          "volume_share": 0.5305511777917654
+        },
+        "upper_room": 0.03149611452283674
+      },
+      {
+        "ticker": "ZBRA",
+        "name": "Zebra Technologies Corporation - Class A Common Stock",
+        "exchange": "NASDAQ",
+        "close": 332.1499938964844,
+        "lower": 306.66033845442877,
+        "middle": 322.0759994506836,
+        "upper": 337.4916604469384,
+        "rvol": 0.6904617492501901,
+        "dollar_volume30": 224074949.69881287,
+        "crossed_zone": {
+          "lower": 319.6000010172526,
+          "upper": 328.99000040690106,
+          "volume_share": 0.45294279706713864
+        },
+        "upper_room": 0.016082091370198226
+      },
+      {
+        "ticker": "HALO",
+        "name": "Halozyme Therapeutics, Inc. - Common Stock",
+        "exchange": "NASDAQ",
+        "close": 99.05999755859376,
+        "lower": 90.06635689988914,
+        "middle": 97.19899940490723,
+        "upper": 104.33164190992531,
+        "rvol": 0.6150418653358726,
+        "dollar_volume30": 216539824.95571798,
+        "crossed_zone": {
+          "lower": 90.79000091552734,
+          "upper": 97.5650011698405,
+          "volume_share": 0.4836630275026128
+        },
+        "upper_room": 0.05321668161977677
+      }
+    ]
+  },
   "diagnostics": [
     {
       "ticker": "AAC",
@@ -4816,413 +5280,5 @@
       "ticker": "ZYN",
       "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
     }
-  ],
-  "universe_count": 5403,
-  "universe_scope": {
-    "id": "us-common-nasdaq-nyse-american-v1",
-    "exchanges": [
-      "NASDAQ",
-      "NYSE",
-      "NYSE American"
-    ],
-    "limited": false,
-    "exchange_counts": {
-      "NASDAQ": 3214,
-      "NYSE": 1939,
-      "NYSE American": 250
-    },
-    "listing_checked_at": "2026-12-07T00:53:44.860299+00:00"
-  },
-  "scan_complete": true,
-  "bollinger": {
-    "version": 2,
-    "status": "degraded",
-    "checked": 4195,
-    "missing": 1208,
-    "universe": 5403,
-    "rebound": [
-      {
-        "ticker": "PII",
-        "name": "Polaris Inc. Common Stock",
-        "exchange": "NYSE",
-        "close": 62.290000915527344,
-        "lower": 61.34352271608394,
-        "middle": 65.34050025939942,
-        "upper": 69.3374778027149,
-        "rvol": 1.1240920026946395,
-        "bandwidth": 0.12234303464000504,
-        "dollar_volume30": 55783480.89511236,
-        "support": 61.09000015258789,
-        "reward_risk": 2.5420811703483817,
-        "volume_profile": {
-          "support": null,
-          "resistance": {
-            "lower": 63.90666707356771,
-            "upper": 66.01916726430257,
-            "volume_share": 0.4570772057808028
-          },
-          "target": 63.90666707356771,
-          "reward_risk": 1.3472209418269654,
-          "priority": false
-        }
-      },
-      {
-        "ticker": "ICUI",
-        "name": "ICU Medical, Inc. - Common Stock",
-        "exchange": "NASDAQ",
-        "close": 168.8000030517578,
-        "lower": 168.0633764196204,
-        "middle": 175.80650100708007,
-        "upper": 183.54962559453975,
-        "rvol": 1.1050806933652122,
-        "bandwidth": 0.08808689716369299,
-        "dollar_volume30": 48171538.48240764,
-        "support": 165.0500030517578,
-        "reward_risk": 1.8683994547526026,
-        "volume_profile": {
-          "support": null,
-          "resistance": {
-            "lower": 174.09000396728516,
-            "upper": 178.98500442504883,
-            "volume_share": 0.4266534262715671
-          },
-          "target": 174.09000396728516,
-          "reward_risk": 1.4106669108072916,
-          "priority": false
-        }
-      },
-      {
-        "ticker": "ROL",
-        "name": "Rollins, Inc. Common Stock",
-        "exchange": "NYSE",
-        "close": 37.15999984741211,
-        "lower": 36.95224045929018,
-        "middle": 38.0495002746582,
-        "upper": 39.14676009002622,
-        "rvol": 0.6781408182285673,
-        "bandwidth": 0.05767538640179296,
-        "dollar_volume30": 210247418.06440252,
-        "support": 36.65999984741211,
-        "reward_risk": 1.7790008544921818,
-        "volume_profile": {
-          "support": null,
-          "resistance": {
-            "lower": 37.84166685740153,
-            "upper": 38.5566660563151,
-            "volume_share": 0.44866453611718154
-          },
-          "target": 37.84166685740153,
-          "reward_risk": 1.3633340199788364,
-          "priority": false
-        }
-      },
-      {
-        "ticker": "SKT",
-        "name": "Tanger Inc. Common Stock",
-        "exchange": "NYSE",
-        "close": 38.27000045776367,
-        "lower": 37.993072662330604,
-        "middle": 39.02699966430664,
-        "upper": 40.06092666628268,
-        "rvol": 0.7750467593981603,
-        "bandwidth": 0.05298521592074367,
-        "dollar_volume30": 31403125.421780523,
-        "support": 37.810001373291016,
-        "reward_risk": 1.6456537243129448,
-        "volume_profile": {
-          "support": null,
-          "resistance": {
-            "lower": 38.52666727701823,
-            "upper": 39.094167391459145,
-            "volume_share": 0.3829729976716024
-          },
-          "target": 38.52666727701823,
-          "reward_risk": 0.5579724567252089,
-          "priority": false
-        }
-      }
-    ],
-    "breakout": [
-      {
-        "ticker": "CASY",
-        "name": "Caseys General Stores, Inc. - Common Stock",
-        "exchange": "NASDAQ",
-        "close": 722.52001953125,
-        "lower": 677.6580613468994,
-        "middle": 700.2510040283203,
-        "upper": 722.8439467097411,
-        "rvol": 1.0863775120834394,
-        "bandwidth": 0.06452812649021805,
-        "dollar_volume30": 288755928.6870117,
-        "trigger": 722.9600219726562,
-        "distance": 0.0006089830447766342
-      },
-      {
-        "ticker": "OGN",
-        "name": "Organon & Co. Common Stock",
-        "exchange": "NYSE",
-        "close": 13.9399995803833,
-        "lower": 13.848840346672816,
-        "middle": 13.898999977111817,
-        "upper": 13.949159607550818,
-        "rvol": 1.742581362622685,
-        "bandwidth": 0.007217732286006429,
-        "dollar_volume30": 43189189.55908848,
-        "trigger": 13.949159607550818,
-        "distance": 0.0006571038338054613
-      },
-      {
-        "ticker": "INTA",
-        "name": "Intapp, Inc. - Common Stock",
-        "exchange": "NASDAQ",
-        "close": 47.68999862670898,
-        "lower": 42.81416504268951,
-        "middle": 45.26825008392334,
-        "upper": 47.72233512515717,
-        "rvol": 1.492920449632512,
-        "bandwidth": 0.10842411786115763,
-        "dollar_volume30": 32623935.66432317,
-        "trigger": 47.72233512515717,
-        "distance": 0.0006780561832535614
-      },
-      {
-        "ticker": "MKTX",
-        "name": "MarketAxess Holdings, Inc. - Common Stock",
-        "exchange": "NASDAQ",
-        "close": 165.77999877929688,
-        "lower": 165.0717264072479,
-        "middle": 165.4395004272461,
-        "upper": 165.80727444724428,
-        "rvol": 2.6126930041026504,
-        "bandwidth": 0.004446024305542761,
-        "dollar_volume30": 121580856.39069621,
-        "trigger": 166.0,
-        "distance": 0.0013270673321454929
-      },
-      {
-        "ticker": "SJM",
-        "name": "The J.M. Smucker Company Common Stock",
-        "exchange": "NYSE",
-        "close": 136.16000366210938,
-        "lower": 127.94174019848906,
-        "middle": 132.16300048828126,
-        "upper": 136.38426077807347,
-        "rvol": 1.0126079099210512,
-        "bandwidth": 0.06387960736660939,
-        "dollar_volume30": 182509125.22575682,
-        "trigger": 136.38426077807347,
-        "distance": 0.0016470116769429222
-      },
-      {
-        "ticker": "EW",
-        "name": "Edwards Lifesciences Corporation Common Stock",
-        "exchange": "NYSE",
-        "close": 107.66999816894533,
-        "lower": 102.24555006560597,
-        "middle": 105.16250038146973,
-        "upper": 108.07945069733348,
-        "rvol": 1.2607209999639581,
-        "bandwidth": 0.05547510386844592,
-        "dollar_volume30": 472589389.46250916,
-        "trigger": 108.07945069733348,
-        "distance": 0.0038028469894249017
-      },
-      {
-        "ticker": "SARO",
-        "name": "StandardAero, Inc. Common Stock",
-        "exchange": "NYSE",
-        "close": 29.549999237060547,
-        "lower": 26.25846620671556,
-        "middle": 27.947499752044678,
-        "upper": 29.636533297373795,
-        "rvol": 1.4202424050496254,
-        "bandwidth": 0.12087188910024377,
-        "dollar_volume30": 110263173.58417957,
-        "trigger": 29.709999084472656,
-        "distance": 0.005414546583522251
-      },
-      {
-        "ticker": "APLE",
-        "name": "Apple Hospitality REIT, Inc. Common Shares",
-        "exchange": "NYSE",
-        "close": 20.1299991607666,
-        "lower": 18.91255557830327,
-        "middle": 19.595999908447265,
-        "upper": 20.27944423859126,
-        "rvol": 1.8837388041829648,
-        "bandwidth": 0.0697534530860436,
-        "dollar_volume30": 58186224.97678013,
-        "trigger": 20.27944423859126,
-        "distance": 0.0074239982143629035
-      },
-      {
-        "ticker": "XEL",
-        "name": "Xcel Energy Inc. - Common Stock",
-        "exchange": "NASDAQ",
-        "close": 81.76000213623047,
-        "lower": 79.24852178679676,
-        "middle": 80.87550048828125,
-        "upper": 82.50247918976574,
-        "rvol": 1.1161825147634,
-        "bandwidth": 0.0402341547603835,
-        "dollar_volume30": 688745075.992788,
-        "trigger": 82.61000061035156,
-        "distance": 0.01039626286585471
-      },
-      {
-        "ticker": "PEG",
-        "name": "Public Service Enterprise Group Incorporated Common Stock",
-        "exchange": "NYSE",
-        "close": 76.26000213623047,
-        "lower": 73.07134911433617,
-        "middle": 74.99650039672852,
-        "upper": 76.92165167912087,
-        "rvol": 1.320079198407554,
-        "bandwidth": 0.05133976311450201,
-        "dollar_volume30": 230026436.39347485,
-        "trigger": 77.20999908447266,
-        "distance": 0.012457342271576577
-      },
-      {
-        "ticker": "SUI",
-        "name": "Sun Communities, Inc. Common Stock",
-        "exchange": "NYSE",
-        "close": 121.95999908447266,
-        "lower": 114.26246087849843,
-        "middle": 118.49000053405761,
-        "upper": 122.7175401896168,
-        "rvol": 1.0141054760573938,
-        "bandwidth": 0.07135690162047152,
-        "dollar_volume30": 183057180.30834046,
-        "trigger": 123.61000061035156,
-        "distance": 0.013529038523000247
-      },
-      {
-        "ticker": "RDY",
-        "name": "Dr. Reddy's Laboratories Ltd Common Stock",
-        "exchange": "NYSE",
-        "close": 15.260000228881836,
-        "lower": 14.590006409226909,
-        "middle": 14.966999959945678,
-        "upper": 15.343993510664447,
-        "rvol": 1.397541260632006,
-        "bandwidth": 0.050376635495111906,
-        "dollar_volume30": 39405732.365553856,
-        "trigger": 15.510000228881836,
-        "distance": 0.016382699623217478
-      },
-      {
-        "ticker": "CWT",
-        "name": "Watermark Utilities Common Stock",
-        "exchange": "NYSE",
-        "close": 50.7599983215332,
-        "lower": 48.47214034766845,
-        "middle": 49.79899959564209,
-        "upper": 51.125858843615724,
-        "rvol": 1.2012440067383698,
-        "bandwidth": 0.05328859048364299,
-        "dollar_volume30": 20355020.241190594,
-        "trigger": 51.59999847412109,
-        "distance": 0.01654846691024292
-      },
-      {
-        "ticker": "RYAN",
-        "name": "Ryan Specialty Holdings, Inc. Class A Common Stock",
-        "exchange": "NYSE",
-        "close": 49.72999954223633,
-        "lower": 45.58238767092175,
-        "middle": 48.117499923706056,
-        "upper": 50.652612176490365,
-        "rvol": 1.4133441804607816,
-        "bandwidth": 0.10537173613774288,
-        "dollar_volume30": 94948705.25360031,
-        "trigger": 50.68999862670898,
-        "distance": 0.01930422467945747
-      },
-      {
-        "ticker": "BRX",
-        "name": "Brixmor Property Group Inc. Common Stock",
-        "exchange": "NYSE",
-        "close": 30.75,
-        "lower": 29.849951922161825,
-        "middle": 30.458499908447266,
-        "upper": 31.067047894732706,
-        "rvol": 1.3660272081451867,
-        "bandwidth": 0.039959156761798884,
-        "dollar_volume30": 107939920.1827647,
-        "trigger": 31.350000381469727,
-        "distance": 0.019512207527470737
-      },
-      {
-        "ticker": "VIRT",
-        "name": "Virtu Financial, Inc. Class A Common Stock",
-        "exchange": "NYSE",
-        "close": 60.97999954223633,
-        "lower": 54.307526163716396,
-        "middle": 57.86049938201904,
-        "upper": 61.41347260032169,
-        "rvol": 1.3088014716286969,
-        "bandwidth": 0.12281170249998855,
-        "dollar_volume30": 70796085.57827593,
-        "trigger": 62.63999938964844,
-        "distance": 0.027222037715207703
-      },
-      {
-        "ticker": "PVH",
-        "name": "PVH Corp. Common Stock",
-        "exchange": "NYSE",
-        "close": 97.80999755859376,
-        "lower": 89.1239983851179,
-        "middle": 94.70999946594239,
-        "upper": 100.29600054676688,
-        "rvol": 1.9091982736307327,
-        "bandwidth": 0.11796011218083066,
-        "dollar_volume30": 81098611.28161927,
-        "trigger": 100.5500030517578,
-        "distance": 0.028013552413418852
-      },
-      {
-        "ticker": "XENE",
-        "name": "Xenon Pharmaceuticals Inc. - Common Shares",
-        "exchange": "NASDAQ",
-        "close": 41.4900016784668,
-        "lower": 37.183663698185526,
-        "middle": 40.044249534606934,
-        "upper": 42.90483537102834,
-        "rvol": 1.0219902403327397,
-        "bandwidth": 0.14287124217170005,
-        "dollar_volume30": 53058656.08822759,
-        "trigger": 42.90483537102834,
-        "distance": 0.03410059376536112
-      },
-      {
-        "ticker": "BAX",
-        "name": "Baxter International Inc. Common Stock",
-        "exchange": "NYSE",
-        "close": 26.56999969482422,
-        "lower": 25.11357730191037,
-        "middle": 26.159999942779542,
-        "upper": 27.206422583648713,
-        "rvol": 1.0170132057655834,
-        "bandwidth": 0.08000173112829041,
-        "dollar_volume30": 170452382.44527408,
-        "trigger": 27.59000015258789,
-        "distance": 0.038389178377084
-      },
-      {
-        "ticker": "HOG",
-        "name": "Harley-Davidson, Inc. Common Stock",
-        "exchange": "NYSE",
-        "close": 34.060001373291016,
-        "lower": 32.12841189854727,
-        "middle": 33.52650032043457,
-        "upper": 34.92458874232187,
-        "rvol": 1.0025916686784153,
-        "bandwidth": 0.08340198997956011,
-        "dollar_volume30": 71460473.87148857,
-        "trigger": 35.380001068115234,
-        "distance": 0.03875512746923526
-      }
-    ]
-  }
+  ]
 }
