@@ -43,7 +43,10 @@ export type BollingerWatchlist = {
   excluded?: { ticker: string; reason: RiskAlert }[];
 };
 
-const usd = (amount: number) => amount.toLocaleString("en-US", { style: "currency", currency: "USD" });
+const usd = (amount: number | null | undefined) =>
+  typeof amount === "number" && Number.isFinite(amount)
+    ? amount.toLocaleString("en-US", { style: "currency", currency: "USD" })
+    : "—";
 const percent = (ratio: number) => `${(ratio * 100).toFixed(2)}%`;
 
 function formatZone(zone?: Zone | null) {
