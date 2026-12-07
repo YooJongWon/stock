@@ -6,6 +6,7 @@ import TossConnection from "./toss-connection";
 import Momentum from "./momentum";
 import MonthlyAllocationPanel from "./monthly-allocation";
 import TabHeader from "./tab-header";
+import StockIdentity from "./stock-identity";
 
 type MonthlyMomentumItem = { ticker: string; name: string | null; exchange: string | null; return_pct: number };
 type SectorPerformance = { symbol: string; sector: string; change_pct: number | null };
@@ -198,9 +199,11 @@ function MonthlyStrategy({ result, marketSession, batchReferenceDate, failedSess
         ]}
         context={<>
           <span>SPY 시장 환경 <strong>{marketLabel}</strong></span>
-          {marketSession && <span>배치일 미국장 일정 <strong>{marketSession.date} · {sessionLabels[marketSession.kind]}</strong>
+          {marketSession && marketSession.kind !== "regular" && <span>배치일 미국장 일정 <strong>{sessionLabels[marketSession.kind]}</strong>
+            {marketSession.date !== marketDate && <span> · {marketSession.date}</span>}
             {marketSession.kind === "early_close" && marketSession.close_et && ` · ${marketSession.close_et} ET`}</span>}
-          {batchReferenceDate && batchReferenceDate !== marketDate && <span>최근 배치 기준 <strong>{batchReferenceDate}</strong></span>}
+          {batchReferenceDate && batchReferenceDate !== marketDate && batchReferenceDate !== failedSession &&
+            (marketSession?.kind === "regular" || batchReferenceDate !== marketSession?.date) && <span>최근 배치 기준 <strong>{batchReferenceDate}</strong></span>}
         </>}
       />
 
@@ -212,7 +215,7 @@ function MonthlyStrategy({ result, marketSession, batchReferenceDate, failedSess
       <section className="sector-overview monthly-sector-overview" aria-labelledby="monthly-sector-title">
         <div className="sector-overview-heading">
           <div><h2 id="monthly-sector-title">섹터별 일일 등락률</h2><p>미국 11개 섹터 ETF · 직전 거래일 종가 대비</p></div>
-          {sectorDate && <span>미국장 {sectorDate}</span>}
+          {sectorDate && sectorDate !== marketDate && <span>기준 미국장 <time dateTime={sectorDate}>{sectorDate.replaceAll("-", ".")}</time></span>}
         </div>
         {orderedSectors.length ? (
           <div className="sector-grid">
@@ -228,7 +231,7 @@ function MonthlyStrategy({ result, marketSession, batchReferenceDate, failedSess
       </section>
 
       {rankingQuality && <p className="monthly-panel-note" role="status">
-        {rankingQuality.reference_date} 월말 집계 · 전체 {count(rankingQuality.total_count)}종목 · 필수 시세 누락 {count(rankingQuality.missing_count)}종목 · 조건 통과 {count(rankingQuality.eligible_count)}종목
+        {rankingQuality.reference_date !== momentum?.reference_date && `${rankingQuality.reference_date} `}월말 집계 · 전체 {count(rankingQuality.total_count)}종목 · 필수 시세 누락 {count(rankingQuality.missing_count)}종목 · 조건 통과 {count(rankingQuality.eligible_count)}종목
         {rankingQuality.status === "held" && (
           <> · 순위 갱신 보류 (필수 시세 확보율 {rankingQuality.min_coverage_pct}% 이상 및 조건 통과 10종목 필요).
             {momentum ? " 직전 순위를 표시합니다." : " 아직 게시된 순위가 없습니다."}</>
@@ -267,7 +270,8 @@ function MonthlyStrategy({ result, marketSession, batchReferenceDate, failedSess
             </p>
             {momentum.company_risk && <p className="monthly-panel-note">
               SEC 점검 {localDate(momentum.company_risk.checked_at)} (한국 시간)
-              {momentum.company_risk.price_date && ` · 가격 기준 미국장 ${momentum.company_risk.price_date}`}
+              {momentum.company_risk.price_date && momentum.company_risk.price_date !== marketDate &&
+                ` · 기준 미국장 ${momentum.company_risk.price_date}`}
               {" · 최근 30일 주요 공시와 최신 재무 수치 기준"}
             </p>}
             <div className="monthly-table-wrap">
@@ -287,7 +291,7 @@ function MonthlyStrategy({ result, marketSession, batchReferenceDate, failedSess
                     return (
                       <tr key={ticker}>
                         <td>{index + 1}</td>
-                        <td><a href={tradingViewUrl({ Ticker: ticker, Exchange: exchange ?? undefined })} target="_blank" rel="noreferrer">{ticker} ↗</a>{name && <small>{name}</small>}</td>
+                        <td><StockIdentity ticker={ticker} name={name} chartUrl={tradingViewUrl({ Ticker: ticker, Exchange: exchange ?? undefined })} /></td>
                         <td className={return_pct >= 0 ? "monthly-profit" : "monthly-loss"}>{momentumPercent.format(return_pct / 100)}</td>
                         <td>{sector?.sector ?? "미확인"}</td>
                         <td>{momentum.previous ? <span className={prior ? "monthly-badge" : "monthly-badge monthly-badge-new"}>{prior ? `유지 · 이전 ${prior}위` : "신규 편입"}</span> : "—"}</td>
