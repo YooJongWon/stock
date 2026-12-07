@@ -5,7 +5,7 @@ from momentum.bollinger import build_bollinger_watchlist
 
 
 def test_bollinger_identifies_completed_session_setups_and_excludes_missing_sessions():
-    dates = pd.bdate_range('2025-01-01', periods=81).date
+    dates = pd.bdate_range('2025-01-01', periods=281).date
     reference = dates[-2]
     x = np.arange(len(dates))
 
@@ -17,7 +17,7 @@ def test_bollinger_identifies_completed_session_setups_and_excludes_missing_sess
     rebound = bars(100 + .04 * x + np.cos(x / 2) * 2)
     rebound.loc[dates[-3], ['Close', 'Low', 'High']] = [98.5, 98.0, 106.0]
     rebound.loc[reference, ['Close', 'Low', 'High']] = [99.0, 98.98, 106.0]
-    breakout = bars(100 + np.cos(x) * 2)
+    breakout = bars(88 + .04 * x + np.cos(x) * 2)
     # Prior volume is concentrated between $100 and $101.
     profile_dates = dates[-21:-3]
     breakout.loc[profile_dates, ['Low', 'High']] = [99.9, 101.1]
@@ -40,7 +40,7 @@ def test_bollinger_identifies_completed_session_setups_and_excludes_missing_sess
         'WICK': wick,
         'GAP': gap,
         'OUTSIDE': outside,
-        'MISSING': breakout.drop(index=dates[5]),
+        'MISSING': breakout.drop(index=dates[-40]),
         'ILLIQUID': breakout.assign(Volume=100),
     }
     members = [{'ticker': ticker} for ticker in ('BOUNCE', 'CROSS', 'WICK', 'GAP', 'OUTSIDE', 'MISSING', 'ILLIQUID')]
@@ -49,12 +49,11 @@ def test_bollinger_identifies_completed_session_setups_and_excludes_missing_sess
 
     assert result['status'] == 'degraded'
     assert (result['checked'], result['missing']) == (6, 1)
-    assert [row['ticker'] for row in result['rebound']] == ['BOUNCE']
     assert [row['ticker'] for row in result['inside_breakout']] == ['CROSS']
-    assert result['rebound'][0]['close'] == 99.0
-    assert result['rebound'][0]['reward_risk'] >= 1.5
+    assert 'rebound' not in result
     crossed = result['inside_breakout'][0]
     assert 100.3 <= crossed['crossed_zone']['upper'] < crossed['close'] < crossed['upper']
+    assert crossed['sma5'] > crossed['sma20'] > crossed['sma200']
     assert crossed['upper_room'] > 0
 
 
