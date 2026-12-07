@@ -4,13 +4,16 @@ import exchange_calendars as xc
 import pandas as pd
 import pytest
 
-from monthly_momentum import BOOTSTRAP_SOURCE, MonthlyMomentum, MonthlyRiskMonitor, next_rebalance, pending_month_end, publish_monthly, rebalance_open
+from monthly_momentum import BOOTSTRAP_SOURCE, RANKING_RULE_VERSION, MonthlyMomentum, MonthlyRiskMonitor, next_rebalance, pending_month_end, publish_monthly, rebalance_open
 
 
 def test_month_end_bootstrap_and_rollover_use_us_exchange_sessions():
     october = {"reference_date": "2026-10-30"}
     assert pending_month_end(date(2026, 11, 23), None) == date(2026, 10, 30)
-    assert pending_month_end(date(2026, 11, 23), october) is None
+    assert pending_month_end(date(2026, 11, 23), october) == date(2026, 10, 30)
+    current_rules = {**october, "ranking_rule_version": RANKING_RULE_VERSION}
+    assert pending_month_end(date(2026, 11, 23), current_rules) is None
+    assert pending_month_end(date(2026, 11, 23), current_rules, refresh_bootstrap=False) is None
     assert pending_month_end(date(2026, 11, 23), {**october, "source": BOOTSTRAP_SOURCE}) == date(2026, 10, 30)
     assert pending_month_end(date(2026, 11, 30), october) == date(2026, 11, 30)
     assert pending_month_end(date(2026, 12, 1), october) == date(2026, 11, 30)
@@ -32,6 +35,12 @@ def test_monthly_ranking_skips_recent_returns_and_requires_confirmed_bars():
     scan.observe({"ticker": "NO_ANCHOR"}, frame.drop(scan.end))
     scan.observe({"ticker": "STALE"}, frame.drop(month_end))
     scan.observe({"ticker": "LOW_VOLUME"}, frame.assign(Volume=100))
+    downtrend = frame.assign(Close=170.0)
+    downtrend.loc[scan.start, "Close"] = 50.0
+    downtrend.loc[scan.end, "Close"] = 150.0
+    downtrend.loc[month_end, "Close"] = 150.0
+    scan.observe({"ticker": "BELOW_200DMA"}, downtrend)
+    scan.observe({"ticker": "MISSING_200DMA"}, frame.drop(scan.sma_days[0]))
 
     result = scan.result()
     assert result["eligible_count"] == 2
@@ -39,6 +48,7 @@ def test_monthly_ranking_skips_recent_returns_and_requires_confirmed_bars():
     assert result["period_end"] == scan.end.isoformat()
     assert [item["ticker"] for item in result["items"]] == ["A", "B"]
     assert [item["return_pct"] for item in result["items"]] == pytest.approx([50, 50])
+    assert all(item["sma200_gap_pct"] > 0 for item in result["items"])
 
 def test_rotation_preserves_prior_month_across_daily_runs_and_cache_replacement():
     october = {"reference_date": "2026-10-30", "items": [{"ticker": "A"}]}

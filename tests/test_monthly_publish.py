@@ -4,7 +4,7 @@ from datetime import date
 import exchange_calendars as xc
 import pandas as pd
 
-from monthly_momentum import MonthlyMomentum
+from monthly_momentum import RANKING_RULE_VERSION, MonthlyMomentum
 from providers.fallback_provider import PriceResult
 from scripts import run_monthly
 from sector_performance import SECTOR_ETFS, YFinanceProvider
@@ -48,7 +48,7 @@ def test_daily_batch_fetches_spy_published_tickers_and_sector_etfs(tmp_path, mon
     data = tmp_path / "web" / "public" / "data"
     initial = {
         "reference_date": "2026-10-30", "items": [{"ticker": "A"}, {"ticker": "MISSING"}],
-        "source": "existing_momentum_price_cache",
+        "source": "existing_momentum_price_cache", "ranking_rule_version": RANKING_RULE_VERSION,
     }
     data.mkdir(parents=True)
     snapshot = data / "latest-results.json"
@@ -112,8 +112,9 @@ def test_month_end_rebuilds_rankings_and_waits_for_first_close(tmp_path, monkeyp
     missing = set(tickers[-4:])
     scan = MonthlyMomentum(month_end)
     sessions = xc.get_calendar("XNYS").sessions_in_range(scan.start, month_end).date
-    complete_quote = quote(dict.fromkeys(sessions, 100))
-    stale_quote = quote(dict.fromkeys(sessions[:-1], 100))
+    rising_closes = {day: 100 + 0.1 * index for index, day in enumerate(sessions)}
+    complete_quote = quote(rising_closes)
+    stale_quote = quote({day: value for day, value in list(rising_closes.items())[:-1]})
 
     class Prices:
         def history(self, ticker, reference_date):
