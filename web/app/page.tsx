@@ -26,10 +26,10 @@ export default async function Home() {
     readData<{ status: string; reference_date: string | null; market_session?: MarketSession }>(
       "latest-run-status.json", "status"),
   ]);
-  const { data_date, spy_regime, monthly_momentum, monthly_ranking_quality, sector_reference_date, sector_performance, stock_sectors } =
+  const { data_date, last_successful_run_at, spy_regime, monthly_momentum, monthly_ranking_quality, sector_reference_date, sector_performance, stock_sectors } =
     result.value ?? { data_date: null };
   const run = status.value;
-  return <Dashboard result={{ data_date, spy_regime, monthly_momentum, monthly_ranking_quality, sector_reference_date, sector_performance, stock_sectors }}
+  return <Dashboard result={{ data_date, last_successful_run_at, spy_regime, monthly_momentum, monthly_ranking_quality, sector_reference_date, sector_performance, stock_sectors }}
     marketSession={run?.market_session ?? null} batchReferenceDate={run?.reference_date ?? null}
     failedSession={run?.status === "failed" ? run.reference_date : null}
     dataLoadError={result.state === "error" ? "results" : status.state === "error" ? "status" : undefined} />;
