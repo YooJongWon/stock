@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "data_date": "2026-12-04",
-  "generated_at": "2026-12-07T01:45:49.422552+00:00",
+  "generated_at": "2026-12-07T02:07:08.048964+00:00",
   "status": "degraded",
   "universe_count": 5403,
   "universe_scope": {
@@ -17,7 +17,7 @@
       "NYSE": 1939,
       "NYSE American": 250
     },
-    "listing_checked_at": "2026-12-07T01:45:23.762804+00:00"
+    "listing_checked_at": "2026-12-07T02:06:24.301797+00:00"
   },
   "scan_complete": true,
   "bollinger": {
@@ -49,6 +49,19 @@
           "target": 63.90666707356771,
           "reward_risk": 1.3472209418269654,
           "priority": false
+        },
+        "company_risk": {
+          "blocked": false,
+          "blocking_reason": null,
+          "alerts": [],
+          "market_cap": 3545918536.5472794,
+          "filings_checked": true,
+          "fundamentals_checked": true,
+          "earnings": {
+            "date": "2027-01-25",
+            "through": "2027-01-25",
+            "soon": false
+          }
         }
       },
       {
@@ -73,6 +86,19 @@
           "target": 174.09000396728516,
           "reward_risk": 1.4106669108072916,
           "priority": false
+        },
+        "company_risk": {
+          "blocked": false,
+          "blocking_reason": null,
+          "alerts": [],
+          "market_cap": 4221704787.524765,
+          "filings_checked": true,
+          "fundamentals_checked": true,
+          "earnings": {
+            "date": "2027-02-18",
+            "through": "2027-02-18",
+            "soon": false
+          }
         }
       },
       {
@@ -97,6 +123,27 @@
           "target": 37.84166685740153,
           "reward_risk": 1.3633340199788364,
           "priority": false
+        },
+        "company_risk": {
+          "blocked": false,
+          "blocking_reason": null,
+          "alerts": [
+            {
+              "date": "2026-10-22",
+              "message": "1년 안에 현금화할 자산이 단기부채의 0.62배입니다.",
+              "form": "10-Q",
+              "url": "https://www.sec.gov/Archives/edgar/data/84839/000008483926000045/0000084839-26-000045-index.htm",
+              "guidance": "가까운 만기에 갚을 돈이 더 많습니다. 현금이 계속 들어오는 사업인지와 신규 차입이 가능한지를 확인할 사안입니다."
+            }
+          ],
+          "market_cap": 17764162531.85608,
+          "filings_checked": true,
+          "fundamentals_checked": true,
+          "earnings": {
+            "date": "2027-02-10",
+            "through": "2027-02-10",
+            "soon": false
+          }
         }
       },
       {
@@ -121,6 +168,19 @@
           "target": 38.52666727701823,
           "reward_risk": 0.5579724567252089,
           "priority": false
+        },
+        "company_risk": {
+          "blocked": false,
+          "blocking_reason": null,
+          "alerts": [],
+          "market_cap": 4396280347.67577,
+          "filings_checked": true,
+          "fundamentals_checked": false,
+          "earnings": {
+            "date": "2027-02-23",
+            "through": "2027-02-23",
+            "soon": false
+          }
         }
       }
     ],
@@ -140,7 +200,23 @@
           "upper": 1416.070821126302,
           "volume_share": 0.452757853297979
         },
-        "upper_room": 0.023404900944204554
+        "upper_room": 0.023404900944204554,
+        "next_resistance": null,
+        "reference_target": 1457.4001623195768,
+        "reward_risk": 4.166732655426041,
+        "company_risk": {
+          "blocked": false,
+          "blocking_reason": null,
+          "alerts": [],
+          "market_cap": 1339686725767.8726,
+          "filings_checked": true,
+          "fundamentals_checked": true,
+          "earnings": {
+            "date": "2027-02-03",
+            "through": "2027-02-03",
+            "soon": false
+          }
+        }
       },
       {
         "ticker": "TMO",
@@ -155,9 +231,25 @@
         "crossed_zone": {
           "lower": 683.5866495768229,
           "upper": 700.0766550699869,
-          "volume_share": 0.5389001890190728
+          "volume_share": 0.5389001890190727
         },
-        "upper_room": 0.02164065898220824
+        "upper_room": 0.02164065898220824,
+        "next_resistance": null,
+        "reference_target": 721.1965565290412,
+        "reward_risk": 2.6143618904741013,
+        "company_risk": {
+          "blocked": false,
+          "blocking_reason": null,
+          "alerts": [],
+          "market_cap": 261554555206.5017,
+          "filings_checked": true,
+          "fundamentals_checked": true,
+          "earnings": {
+            "date": "2027-01-28",
+            "through": "2027-01-28",
+            "soon": false
+          }
+        }
       },
       {
         "ticker": "DE",
@@ -174,7 +266,27 @@
           "upper": 669.3099822998047,
           "volume_share": 0.31768505452934814
         },
-        "upper_room": 0.04792536490266808
+        "upper_room": 0.04792536490266808,
+        "next_resistance": {
+          "lower": 679.1766459147135,
+          "upper": 689.0433095296224,
+          "volume_share": 0.1096740436755788
+        },
+        "reference_target": 679.1766459147135,
+        "reward_risk": 10.607964575292419,
+        "company_risk": {
+          "blocked": false,
+          "blocking_reason": null,
+          "alerts": [],
+          "market_cap": 180692158865.00317,
+          "filings_checked": true,
+          "fundamentals_checked": false,
+          "earnings": {
+            "date": "2027-02-11",
+            "through": "2027-02-11",
+            "soon": false
+          }
+        }
       },
       {
         "ticker": "NEM",
@@ -191,7 +303,23 @@
           "upper": 113.37166659037271,
           "volume_share": 0.12372529278038148
         },
-        "upper_room": 0.09149076239352327
+        "upper_room": 0.09149076239352327,
+        "next_resistance": null,
+        "reference_target": 124.89928827378742,
+        "reward_risk": 9.892237034667012,
+        "company_risk": {
+          "blocked": false,
+          "blocking_reason": null,
+          "alerts": [],
+          "market_cap": 118914876476.68658,
+          "filings_checked": true,
+          "fundamentals_checked": true,
+          "earnings": {
+            "date": "2027-02-18",
+            "through": "2027-02-18",
+            "soon": false
+          }
+        }
       },
       {
         "ticker": "BSX",
@@ -208,7 +336,36 @@
           "upper": 44.704166094462074,
           "volume_share": 0.46363820286670765
         },
-        "upper_room": 0.019062672213918885
+        "upper_room": 0.019062672213918885,
+        "next_resistance": null,
+        "reference_target": 45.82724961343292,
+        "reward_risk": 3.224737094948352,
+        "company_risk": {
+          "blocked": false,
+          "blocking_reason": null,
+          "alerts": [
+            {
+              "date": "2026-11-19",
+              "message": "투자설명서 보충 공시 · 자금조달 조건 확인",
+              "form": "424B5",
+              "url": "https://www.sec.gov/Archives/edgar/data/885725/000110465926129952/0001104659-26-129952-index.htm"
+            },
+            {
+              "date": "2026-11-19",
+              "message": "투자설명서 보충 공시 · 자금조달 조건 확인",
+              "form": "424B5",
+              "url": "https://www.sec.gov/Archives/edgar/data/885725/000110465926129899/0001104659-26-129899-index.htm"
+            }
+          ],
+          "market_cap": 65182812562.71649,
+          "filings_checked": true,
+          "fundamentals_checked": true,
+          "earnings": {
+            "date": "2027-02-10",
+            "through": "2027-02-10",
+            "soon": false
+          }
+        }
       },
       {
         "ticker": "DHR",
@@ -225,7 +382,23 @@
           "upper": 230.72916412353516,
           "volume_share": 0.49064488019909835
         },
-        "upper_room": 0.018828495356295827
+        "upper_room": 0.018828495356295827,
+        "next_resistance": null,
+        "reference_target": 236.97951423831,
+        "reward_risk": 2.3409289409040275,
+        "company_risk": {
+          "blocked": false,
+          "blocking_reason": null,
+          "alerts": [],
+          "market_cap": 163641271863.0113,
+          "filings_checked": true,
+          "fundamentals_checked": true,
+          "earnings": {
+            "date": "2027-01-27",
+            "through": "2027-01-27",
+            "soon": false
+          }
+        }
       },
       {
         "ticker": "F",
@@ -242,7 +415,27 @@
           "upper": 11.65333334604899,
           "volume_share": 0.10680969442106221
         },
-        "upper_room": 0.06449545304114412
+        "upper_room": 0.06449545304114412,
+        "next_resistance": {
+          "lower": 12.105833212534586,
+          "upper": 12.40749979019165,
+          "volume_share": 0.27573280910809594
+        },
+        "reference_target": 12.105833212534586,
+        "reward_risk": 0.3852056679476388,
+        "company_risk": {
+          "blocked": false,
+          "blocking_reason": null,
+          "alerts": [],
+          "market_cap": null,
+          "filings_checked": true,
+          "fundamentals_checked": true,
+          "earnings": {
+            "date": "2027-02-10",
+            "through": "2027-02-10",
+            "soon": false
+          }
+        }
       },
       {
         "ticker": "AMT",
@@ -259,7 +452,47 @@
           "upper": 186.0433349609375,
           "volume_share": 0.3267625282257541
         },
-        "upper_room": 0.027717658238084475
+        "upper_room": 0.027717658238084475,
+        "next_resistance": {
+          "lower": 189.17666625976565,
+          "upper": 190.74333190917972,
+          "volume_share": 0.13096198678035773
+        },
+        "reference_target": 189.17666625976565,
+        "reward_risk": 0.8042244363610968,
+        "company_risk": {
+          "blocked": false,
+          "blocking_reason": null,
+          "alerts": [
+            {
+              "date": "2026-11-16",
+              "message": "투자설명서 보충 공시 · 자금조달 조건 확인",
+              "form": "424B5",
+              "url": "https://www.sec.gov/Archives/edgar/data/1053507/000119312526461795/0001193125-26-461795-index.htm"
+            },
+            {
+              "date": "2026-11-09",
+              "message": "투자설명서 보충 공시 · 자금조달 조건 확인",
+              "form": "424B5",
+              "url": "https://www.sec.gov/Archives/edgar/data/1053507/000119312526452770/0001193125-26-452770-index.htm"
+            },
+            {
+              "date": "2026-10-27",
+              "message": "1년 안에 현금화할 자산이 단기부채의 0.35배입니다.",
+              "form": "10-Q",
+              "url": "https://www.sec.gov/Archives/edgar/data/1053507/000105350726000157/0001053507-26-000157-index.htm",
+              "guidance": "가까운 만기에 갚을 돈이 더 많습니다. 현금이 계속 들어오는 사업인지와 신규 차입이 가능한지를 확인할 사안입니다."
+            }
+          ],
+          "market_cap": 87085519791.78238,
+          "filings_checked": true,
+          "fundamentals_checked": true,
+          "earnings": {
+            "date": "2027-02-23",
+            "through": "2027-02-23",
+            "soon": false
+          }
+        }
       },
       {
         "ticker": "RBLX",
@@ -274,9 +507,40 @@
         "crossed_zone": {
           "lower": 56.455001195271805,
           "upper": 57.75750128428141,
-          "volume_share": 0.11581909420113486
+          "volume_share": 0.11581909420113487
         },
-        "upper_room": 0.026820122410136094
+        "upper_room": 0.026820122410136094,
+        "next_resistance": null,
+        "reference_target": 61.34223583626502,
+        "reward_risk": 0.8081885695950054,
+        "company_risk": {
+          "blocked": false,
+          "blocking_reason": null,
+          "alerts": [
+            {
+              "date": "2026-10-29",
+              "message": "최신 보고서의 주주 몫 자산(자기자본)이 마이너스입니다.",
+              "form": "10-Q",
+              "url": "https://www.sec.gov/Archives/edgar/data/1315098/000162828026068253/0001628280-26-068253-index.htm",
+              "guidance": "부채 대비 완충 여력이 낮을 수 있습니다. 최근 자금 조달과 부채 만기를 함께 확인할 사안입니다."
+            },
+            {
+              "date": "2026-10-29",
+              "message": "1년 안에 현금화할 자산이 단기부채의 0.80배입니다.",
+              "form": "10-Q",
+              "url": "https://www.sec.gov/Archives/edgar/data/1315098/000162828026068253/0001628280-26-068253-index.htm",
+              "guidance": "가까운 만기에 갚을 돈이 더 많습니다. 현금이 계속 들어오는 사업인지와 신규 차입이 가능한지를 확인할 사안입니다."
+            }
+          ],
+          "market_cap": null,
+          "filings_checked": true,
+          "fundamentals_checked": true,
+          "earnings": {
+            "date": "2027-02-04",
+            "through": "2027-02-04",
+            "soon": false
+          }
+        }
       },
       {
         "ticker": "EXPE",
@@ -291,9 +555,33 @@
         "crossed_zone": {
           "lower": 241.07500457763675,
           "upper": 255.4525032043457,
-          "volume_share": 0.4273743864452434
+          "volume_share": 0.42737438644524334
         },
-        "upper_room": 0.029693305421309546
+        "upper_room": 0.029693305421309546,
+        "next_resistance": null,
+        "reference_target": 265.8977135714933,
+        "reward_risk": 2.7606412608113033,
+        "company_risk": {
+          "blocked": false,
+          "blocking_reason": null,
+          "alerts": [
+            {
+              "date": "2026-11-05",
+              "message": "1년 안에 현금화할 자산이 단기부채의 0.77배입니다.",
+              "form": "10-Q",
+              "url": "https://www.sec.gov/Archives/edgar/data/1324424/000132442426000062/0001324424-26-000062-index.htm",
+              "guidance": "가까운 만기에 갚을 돈이 더 많습니다. 현금이 계속 들어오는 사업인지와 신규 차입이 가능한지를 확인할 사안입니다."
+            }
+          ],
+          "market_cap": null,
+          "filings_checked": true,
+          "fundamentals_checked": true,
+          "earnings": {
+            "date": "2027-02-11",
+            "through": "2027-02-11",
+            "soon": false
+          }
+        }
       },
       {
         "ticker": "EW",
@@ -310,7 +598,23 @@
           "upper": 106.41666666666667,
           "volume_share": 0.508739635690078
         },
-        "upper_room": 0.0038028469894249017
+        "upper_room": 0.0038028469894249017,
+        "next_resistance": null,
+        "reference_target": 108.07945069733348,
+        "reward_risk": 0.32669132439720944,
+        "company_risk": {
+          "blocked": false,
+          "blocking_reason": null,
+          "alerts": [],
+          "market_cap": 61910248947.14356,
+          "filings_checked": true,
+          "fundamentals_checked": true,
+          "earnings": {
+            "date": "2027-02-09",
+            "through": "2027-02-09",
+            "soon": false
+          }
+        }
       },
       {
         "ticker": "VEEV",
@@ -325,9 +629,29 @@
         "crossed_zone": {
           "lower": 263.83166758219403,
           "upper": 272.99500274658203,
-          "volume_share": 0.38920437533770474
+          "volume_share": 0.3892043753377048
         },
-        "upper_room": 0.14650954567210128
+        "upper_room": 0.14650954567210128,
+        "next_resistance": {
+          "lower": 300.4850082397461,
+          "upper": 305.0666758219401,
+          "volume_share": 0.12782071190689304
+        },
+        "reference_target": 300.4850082397461,
+        "reward_risk": 14.8443083228164,
+        "company_risk": {
+          "blocked": false,
+          "blocking_reason": null,
+          "alerts": [],
+          "market_cap": 44992261092.33005,
+          "filings_checked": true,
+          "fundamentals_checked": true,
+          "earnings": {
+            "date": "2027-03-10",
+            "through": "2027-03-10",
+            "soon": false
+          }
+        }
       },
       {
         "ticker": "HL",
@@ -342,9 +666,32 @@
         "crossed_zone": {
           "lower": 12.523333311080933,
           "upper": 12.980000019073486,
-          "volume_share": 0.14172427762922665
+          "volume_share": 0.14172427762922668
         },
-        "upper_room": 0.1663622281842012
+        "upper_room": 0.1663622281842012,
+        "next_resistance": null,
+        "reference_target": 15.162708966394614,
+        "reward_risk": 108.13555144582882,
+        "company_risk": {
+          "blocked": false,
+          "blocking_reason": null,
+          "alerts": [
+            {
+              "date": "2026-11-10",
+              "message": "투자설명서 보충 공시 · 자금조달 조건 확인",
+              "form": "424B5",
+              "url": "https://www.sec.gov/Archives/edgar/data/719413/000119312526455739/0001193125-26-455739-index.htm"
+            }
+          ],
+          "market_cap": 8733105238.0,
+          "filings_checked": true,
+          "fundamentals_checked": true,
+          "earnings": {
+            "date": "2027-02-16",
+            "through": "2027-02-16",
+            "soon": false
+          }
+        }
       },
       {
         "ticker": "CCI",
@@ -359,9 +706,37 @@
         "crossed_zone": {
           "lower": 82.56666437784831,
           "upper": 84.75333150227864,
-          "volume_share": 0.3431639623360776
+          "volume_share": 0.34316396233607765
         },
-        "upper_room": 0.06430501392041577
+        "upper_room": 0.06430501392041577,
+        "next_resistance": {
+          "lower": 88.03333218892415,
+          "upper": 89.12666575113933,
+          "volume_share": 0.1378316202809888
+        },
+        "reference_target": 88.03333218892415,
+        "reward_risk": 1.8604573409419938,
+        "company_risk": {
+          "blocked": false,
+          "blocking_reason": null,
+          "alerts": [
+            {
+              "date": "2026-11-04",
+              "message": "1년 안에 현금화할 자산이 단기부채의 0.23배입니다.",
+              "form": "10-Q",
+              "url": "https://www.sec.gov/Archives/edgar/data/1051470/000105147026000090/0001051470-26-000090-index.htm",
+              "guidance": "가까운 만기에 갚을 돈이 더 많습니다. 현금이 계속 들어오는 사업인지와 신규 차입이 가능한지를 확인할 사안입니다."
+            }
+          ],
+          "market_cap": 36548834784.33277,
+          "filings_checked": true,
+          "fundamentals_checked": false,
+          "earnings": {
+            "date": "2027-02-03",
+            "through": "2027-02-03",
+            "soon": false
+          }
+        }
       },
       {
         "ticker": "DG",
@@ -376,9 +751,29 @@
         "crossed_zone": {
           "lower": 132.67666625976562,
           "upper": 135.6599998474121,
-          "volume_share": 0.35374797852026196
+          "volume_share": 0.35374797852026185
         },
-        "upper_room": 0.01448079284835413
+        "upper_room": 0.01448079284835413,
+        "next_resistance": {
+          "lower": 137.15166664123535,
+          "upper": 138.6433334350586,
+          "volume_share": 0.15128150557911987
+        },
+        "reference_target": 138.1699981689453,
+        "reward_risk": 0.0,
+        "company_risk": {
+          "blocked": false,
+          "blocking_reason": null,
+          "alerts": [],
+          "market_cap": 30174779957.948166,
+          "filings_checked": true,
+          "fundamentals_checked": true,
+          "earnings": {
+            "date": "2027-03-11",
+            "through": "2027-03-11",
+            "soon": false
+          }
+        }
       },
       {
         "ticker": "ULTA",
@@ -395,7 +790,23 @@
           "upper": 653.7933146158854,
           "volume_share": 0.4944032535326227
         },
-        "upper_room": 0.0005096636108168351
+        "upper_room": 0.0005096636108168351,
+        "next_resistance": null,
+        "reference_target": 674.2334718665967,
+        "reward_risk": 0.017090229619930848,
+        "company_risk": {
+          "blocked": false,
+          "blocking_reason": null,
+          "alerts": [],
+          "market_cap": 28294055325.21167,
+          "filings_checked": true,
+          "fundamentals_checked": true,
+          "earnings": {
+            "date": "2027-03-11",
+            "through": "2027-03-11",
+            "soon": false
+          }
+        }
       },
       {
         "ticker": "RVTY",
@@ -412,7 +823,23 @@
           "upper": 156.72999572753906,
           "volume_share": 0.4436700616209465
         },
-        "upper_room": 0.024551499633371332
+        "upper_room": 0.024551499633371332,
+        "next_resistance": null,
+        "reference_target": 161.39759648657179,
+        "reward_risk": 4.8344786920209915,
+        "company_risk": {
+          "blocked": false,
+          "blocking_reason": null,
+          "alerts": [],
+          "market_cap": 17586453253.93222,
+          "filings_checked": true,
+          "fundamentals_checked": true,
+          "earnings": {
+            "date": "2027-02-01",
+            "through": "2027-02-01",
+            "soon": false
+          }
+        }
       },
       {
         "ticker": "STLD",
@@ -427,9 +854,25 @@
         "crossed_zone": {
           "lower": 219.90166854858396,
           "upper": 229.64666748046875,
-          "volume_share": 0.5305511777917654
+          "volume_share": 0.5305511777917655
         },
-        "upper_room": 0.03149611452283674
+        "upper_room": 0.03149611452283674,
+        "next_resistance": null,
+        "reference_target": 240.24576381096546,
+        "reward_risk": 2.247932710741484,
+        "company_risk": {
+          "blocked": false,
+          "blocking_reason": null,
+          "alerts": [],
+          "market_cap": 33123875417.98599,
+          "filings_checked": true,
+          "fundamentals_checked": true,
+          "earnings": {
+            "date": "2027-01-25",
+            "through": "2027-01-25",
+            "soon": false
+          }
+        }
       },
       {
         "ticker": "ZBRA",
@@ -446,7 +889,31 @@
           "upper": 328.99000040690106,
           "volume_share": 0.45294279706713864
         },
-        "upper_room": 0.016082091370198226
+        "upper_room": 0.016082091370198226,
+        "next_resistance": null,
+        "reference_target": 337.4916604469384,
+        "reward_risk": 1.6904042897754163,
+        "company_risk": {
+          "blocked": false,
+          "blocking_reason": null,
+          "alerts": [
+            {
+              "date": "2026-11-03",
+              "message": "1년 안에 현금화할 자산이 단기부채의 0.57배입니다.",
+              "form": "10-Q",
+              "url": "https://www.sec.gov/Archives/edgar/data/877212/000162828026069444/0001628280-26-069444-index.htm",
+              "guidance": "가까운 만기에 갚을 돈이 더 많습니다. 현금이 계속 들어오는 사업인지와 신규 차입이 가능한지를 확인할 사안입니다."
+            }
+          ],
+          "market_cap": 15640097558.700989,
+          "filings_checked": true,
+          "fundamentals_checked": true,
+          "earnings": {
+            "date": "2027-02-09",
+            "through": "2027-02-09",
+            "soon": false
+          }
+        }
       },
       {
         "ticker": "HALO",
@@ -463,9 +930,41 @@
           "upper": 97.5650011698405,
           "volume_share": 0.4836630275026128
         },
-        "upper_room": 0.05321668161977677
+        "upper_room": 0.05321668161977677,
+        "next_resistance": {
+          "lower": 100.95250129699707,
+          "upper": 104.34000142415364,
+          "volume_share": 0.16759349274619265
+        },
+        "reference_target": 100.95250129699707,
+        "reward_risk": 1.2658918460542492,
+        "company_risk": {
+          "blocked": false,
+          "blocking_reason": null,
+          "alerts": [
+            {
+              "date": "2026-11-05",
+              "message": "최신 보고서의 주주 몫 자산(자기자본)이 마이너스입니다.",
+              "form": "10-Q",
+              "url": "https://www.sec.gov/Archives/edgar/data/1159036/000115903626000145/0001159036-26-000145-index.htm",
+              "guidance": "부채 대비 완충 여력이 낮을 수 있습니다. 최근 자금 조달과 부채 만기를 함께 확인할 사안입니다."
+            }
+          ],
+          "market_cap": 11293830321.655275,
+          "filings_checked": true,
+          "fundamentals_checked": true,
+          "earnings": {
+            "date": "2027-02-16",
+            "through": "2027-02-16",
+            "soon": false
+          }
+        }
       }
-    ]
+    ],
+    "risk_checked_at": "2026-12-07T02:06:57.833150+00:00",
+    "halts_checked": true,
+    "excluded": [],
+    "risk_version": 1
   },
   "diagnostics": [
     {
@@ -490,7 +989,7 @@
     },
     {
       "ticker": "ABTC",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "ACAA",
@@ -506,7 +1005,7 @@
     },
     {
       "ticker": "ACET",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "ACGC",
@@ -514,7 +1013,7 @@
     },
     {
       "ticker": "ACXP",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "ADAC",
@@ -526,7 +1025,7 @@
     },
     {
       "ticker": "ADGM",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "ADIG",
@@ -538,11 +1037,11 @@
     },
     {
       "ticker": "ADV",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "ADVB",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "AEAQ",
@@ -554,23 +1053,23 @@
     },
     {
       "ticker": "AEC",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "AEHL",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "AEI",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "AEMD",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "AERT",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "AESP",
@@ -590,11 +1089,11 @@
     },
     {
       "ticker": "AGIG",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "AGL",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "AGLT",
@@ -606,15 +1105,15 @@
     },
     {
       "ticker": "AGMH",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "AGPU",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "AGRZ",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "AHMA",
@@ -638,11 +1137,11 @@
     },
     {
       "ticker": "AIFA",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "AIFU",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "AIIA",
@@ -650,15 +1149,15 @@
     },
     {
       "ticker": "AIIO",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "AIM",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "AIMD",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "AIOK",
@@ -666,15 +1165,15 @@
     },
     {
       "ticker": "AIOS",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "AIRE",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "AKAN",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "AKTS",
@@ -690,11 +1189,11 @@
     },
     {
       "ticker": "ALIT",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "ALM",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "ALMR",
@@ -706,11 +1205,11 @@
     },
     {
       "ticker": "ALP",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "ALPS",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "ALPX",
@@ -734,15 +1233,15 @@
     },
     {
       "ticker": "AMCR",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "AMIX",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "AMOD",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "AMRO",
@@ -754,7 +1253,7 @@
     },
     {
       "ticker": "ANAB",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "ANDG",
@@ -762,7 +1261,7 @@
     },
     {
       "ticker": "ANGH",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "ANGX",
@@ -786,11 +1285,11 @@
     },
     {
       "ticker": "APG",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "APH",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "APMC",
@@ -806,11 +1305,11 @@
     },
     {
       "ticker": "APUS",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "APVO",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "APXT",
@@ -818,19 +1317,19 @@
     },
     {
       "ticker": "AQMS",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "ARAI",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "ARAY",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "ARBB",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "ARCI",
@@ -846,7 +1345,7 @@
     },
     {
       "ticker": "ARTL",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "ARX",
@@ -862,7 +1361,7 @@
     },
     {
       "ticker": "ASBP",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "ASPE",
@@ -870,7 +1369,7 @@
     },
     {
       "ticker": "ASST",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "ATCX",
@@ -882,15 +1381,15 @@
     },
     {
       "ticker": "ATOS",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "ATPC",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "ATRO",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "ATTO",
@@ -898,19 +1397,19 @@
     },
     {
       "ticker": "ATTT",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "ATXG",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "ATYR",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "AUC",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "AUGO",
@@ -918,11 +1417,11 @@
     },
     {
       "ticker": "AURE",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "AUUD",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "AUXX",
@@ -942,15 +1441,15 @@
     },
     {
       "ticker": "AVX",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "AVZO",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "AXG",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "AXIN",
@@ -958,27 +1457,27 @@
     },
     {
       "ticker": "AXNX",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "AZI",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "AZIO",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "AZN",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "AZR",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "AZTR",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "BACC",
@@ -986,11 +1485,11 @@
     },
     {
       "ticker": "BANL",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "BARK",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "BBCI",
@@ -998,7 +1497,7 @@
     },
     {
       "ticker": "BBLG",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "BBTX",
@@ -1010,7 +1509,7 @@
     },
     {
       "ticker": "BCHT",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "BCSS",
@@ -1018,11 +1517,11 @@
     },
     {
       "ticker": "BCTX",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "BDAI",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "BDCI",
@@ -1030,11 +1529,11 @@
     },
     {
       "ticker": "BDSX",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "BDX",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "BEBE",
@@ -1042,7 +1541,7 @@
     },
     {
       "ticker": "BENF",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "BETA",
@@ -1050,11 +1549,11 @@
     },
     {
       "ticker": "BFRG",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "BGDE",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "BGIN",
@@ -1062,11 +1561,11 @@
     },
     {
       "ticker": "BGM",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "BGMS",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "BGSI",
@@ -1078,7 +1577,7 @@
     },
     {
       "ticker": "BIAF",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "BID",
@@ -1094,7 +1593,7 @@
     },
     {
       "ticker": "BIVI",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "BIXI",
@@ -1102,23 +1601,23 @@
     },
     {
       "ticker": "BIYA",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "BJDX",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "BKNG",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "BKT",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "BKYI",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "BLLN",
@@ -1146,7 +1645,7 @@
     },
     {
       "ticker": "BMGL",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "BMHL",
@@ -1162,15 +1661,15 @@
     },
     {
       "ticker": "BN",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "BNAI",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "BNKK",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "BOBS",
@@ -1178,7 +1677,7 @@
     },
     {
       "ticker": "BOLT",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "BOT",
@@ -1186,7 +1685,7 @@
     },
     {
       "ticker": "BOXL",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "BPAC",
@@ -1194,7 +1693,7 @@
     },
     {
       "ticker": "BRAI",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "BRBI",
@@ -1206,7 +1705,7 @@
     },
     {
       "ticker": "BRCC",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "BREZ",
@@ -1218,7 +1717,7 @@
     },
     {
       "ticker": "BRNX",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "BRRK",
@@ -1230,7 +1729,7 @@
     },
     {
       "ticker": "BRTX",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "BRVE",
@@ -1250,11 +1749,11 @@
     },
     {
       "ticker": "BTLN",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "BTOC",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "BTQ",
@@ -1270,15 +1769,15 @@
     },
     {
       "ticker": "BURU",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "BUUU",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "BVC",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "BWIV",
@@ -1290,11 +1789,11 @@
     },
     {
       "ticker": "BYAH",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "BYND",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "CABR",
@@ -1310,15 +1809,15 @@
     },
     {
       "ticker": "CALC",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "CANG",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "CAPS",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "CAQ",
@@ -1342,7 +1841,7 @@
     },
     {
       "ticker": "CBIO",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "CBK",
@@ -1354,7 +1853,7 @@
     },
     {
       "ticker": "CBSH",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "CCCT",
@@ -1366,11 +1865,11 @@
     },
     {
       "ticker": "CCTG",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "CDLX",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "CDNL",
@@ -1378,15 +1877,15 @@
     },
     {
       "ticker": "CDT",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "CDTG",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "CENN",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "CEPF",
@@ -1406,11 +1905,11 @@
     },
     {
       "ticker": "CETX",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "CETY",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "CFND",
@@ -1422,11 +1921,11 @@
     },
     {
       "ticker": "CGTL",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "CHAI",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "CHEC",
@@ -1434,31 +1933,31 @@
     },
     {
       "ticker": "CHGA",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "CHNR",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "CHOW",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "CHPT",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "CHR",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "CHRN",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "CHSN",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "CHWM",
@@ -1470,11 +1969,11 @@
     },
     {
       "ticker": "CIIT",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "CISS",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "CITR",
@@ -1482,7 +1981,7 @@
     },
     {
       "ticker": "CLBK",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "CLBR",
@@ -1490,27 +1989,27 @@
     },
     {
       "ticker": "CLDI",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "CLIK",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "CLIR",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "CLMB",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "CLRB",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "CLRO",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "CLYD",
@@ -1518,23 +2017,23 @@
     },
     {
       "ticker": "CMCSA",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "CMCT",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "CMND",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "CNSP",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "CNSY",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "CNXU",
@@ -1546,15 +2045,15 @@
     },
     {
       "ticker": "COCH",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "CODX",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "COOK",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "COPR",
@@ -1562,11 +2061,11 @@
     },
     {
       "ticker": "COSM",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "CPOP",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "CRAC",
@@ -1578,19 +2077,19 @@
     },
     {
       "ticker": "CRE",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "CRIS",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "CRWD",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "CSAI",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "CSHR",
@@ -1606,15 +2105,15 @@
     },
     {
       "ticker": "CTNT",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "CTSO",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "CTVA",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "CTW",
@@ -1626,15 +2125,15 @@
     },
     {
       "ticker": "CUE",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "CUPR",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "CURX",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "CV",
@@ -1642,11 +2141,11 @@
     },
     {
       "ticker": "CVNA",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "CXAI",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "CXII",
@@ -1654,11 +2153,11 @@
     },
     {
       "ticker": "CYAB",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "CYCU",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "CZZL",
@@ -1666,7 +2165,7 @@
     },
     {
       "ticker": "DAIC",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "DAVI",
@@ -1678,23 +2177,23 @@
     },
     {
       "ticker": "DBGI",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "DCOY",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "DCX",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "DD",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "DDC",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "DETX",
@@ -1702,15 +2201,15 @@
     },
     {
       "ticker": "DFLI",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "DFNS",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "DFSC",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "DGAC",
@@ -1718,23 +2217,23 @@
     },
     {
       "ticker": "DGNX",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "DHY",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "DIT",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "DKI",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "DLXY",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "DMII",
@@ -1750,19 +2249,19 @@
     },
     {
       "ticker": "DPU",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "DRIO",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "DRK",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "DRMA",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "DSAC",
@@ -1770,15 +2269,15 @@
     },
     {
       "ticker": "DSY",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "DUO",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "DXST",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "DYOR",
@@ -1786,7 +2285,7 @@
     },
     {
       "ticker": "EAF",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "EAI",
@@ -1794,19 +2293,19 @@
     },
     {
       "ticker": "EDBL",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "EDHL",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "EDVA",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "EEIQ",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "EFTY",
@@ -1814,7 +2313,7 @@
     },
     {
       "ticker": "EHGO",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "EIKN",
@@ -1822,15 +2321,15 @@
     },
     {
       "ticker": "EJH",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "ELAB",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "ELE",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "ELMT",
@@ -1846,7 +2345,7 @@
     },
     {
       "ticker": "ELPW",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "ELRY",
@@ -1866,7 +2365,7 @@
     },
     {
       "ticker": "EMBJ",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "EMIS",
@@ -1878,27 +2377,27 @@
     },
     {
       "ticker": "EMPD",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "ENHA",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "ENLV",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "ENVB",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "EOCN",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "EPOW",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "EQPT",
@@ -1906,7 +2405,7 @@
     },
     {
       "ticker": "ERNA",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "EROC",
@@ -1930,7 +2429,7 @@
     },
     {
       "ticker": "EUDA",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "EVAC",
@@ -1954,11 +2453,11 @@
     },
     {
       "ticker": "EZGO",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "FABC",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "FBDT",
@@ -1966,11 +2465,11 @@
     },
     {
       "ticker": "FBGL",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "FBLG",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "FCBM",
@@ -1978,11 +2477,11 @@
     },
     {
       "ticker": "FCDH",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "FCHL",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "FCRS",
@@ -1990,7 +2489,7 @@
     },
     {
       "ticker": "FCUV",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "FDGX",
@@ -2002,11 +2501,11 @@
     },
     {
       "ticker": "FDVS",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "FDX",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "FDXF",
@@ -2014,23 +2513,23 @@
     },
     {
       "ticker": "FEMY",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "FFAI",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "FFTT",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "FGC",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "FGI",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "FGII",
@@ -2038,7 +2537,7 @@
     },
     {
       "ticker": "FGL",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "FIG",
@@ -2074,7 +2573,7 @@
     },
     {
       "ticker": "FLYE",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "FMAC",
@@ -2082,19 +2581,19 @@
     },
     {
       "ticker": "FMFC",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "FNF",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "FNRN",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "FNUC",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "FOFO",
@@ -2110,7 +2609,7 @@
     },
     {
       "ticker": "FRGT",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "FRMI",
@@ -2118,7 +2617,7 @@
     },
     {
       "ticker": "FRMM",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "FRTT",
@@ -2130,11 +2629,11 @@
     },
     {
       "ticker": "FTFT",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "FTH",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "FTHA",
@@ -2146,11 +2645,11 @@
     },
     {
       "ticker": "FTV",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "FUBO",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "FVAV",
@@ -2166,19 +2665,19 @@
     },
     {
       "ticker": "FXHO",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "GAB",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "GAME",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "GAUZ",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "GBC",
@@ -2190,11 +2689,11 @@
     },
     {
       "ticker": "GDC",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "GDHG",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "GEMI",
@@ -2206,7 +2705,7 @@
     },
     {
       "ticker": "GFAI",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "GFUZ",
@@ -2214,7 +2713,7 @@
     },
     {
       "ticker": "GGR",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "GHXI",
@@ -2222,11 +2721,11 @@
     },
     {
       "ticker": "GIBO",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "GIPR",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "GIW",
@@ -2242,7 +2741,7 @@
     },
     {
       "ticker": "GLE",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "GLED",
@@ -2266,15 +2765,15 @@
     },
     {
       "ticker": "GLXG",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "GMEX",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "GMM",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "GMRS",
@@ -2286,11 +2785,11 @@
     },
     {
       "ticker": "GNLN",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "GNPX",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "GOAI",
@@ -2298,19 +2797,19 @@
     },
     {
       "ticker": "GORO",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "GOSS",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "GOVX",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "GP",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "GPAC",
@@ -2318,7 +2817,7 @@
     },
     {
       "ticker": "GPUS",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "GRAN",
@@ -2326,23 +2825,23 @@
     },
     {
       "ticker": "GRDX",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "GRI",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "GRML",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "GRNQ",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "GSIW",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "GSRF",
@@ -2354,7 +2853,7 @@
     },
     {
       "ticker": "GTBP",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "GTERA",
@@ -2366,19 +2865,19 @@
     },
     {
       "ticker": "GURE",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "GUTS",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "GVH",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "GWAV",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "GYGY",
@@ -2390,7 +2889,7 @@
     },
     {
       "ticker": "HAO",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "HAVA",
@@ -2402,7 +2901,7 @@
     },
     {
       "ticker": "HBIO",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "HCAC",
@@ -2410,7 +2909,7 @@
     },
     {
       "ticker": "HCAI",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "HCIC",
@@ -2422,19 +2921,19 @@
     },
     {
       "ticker": "HCWB",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "HDB",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "HIND",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "HKPD",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "HLXC",
@@ -2446,7 +2945,7 @@
     },
     {
       "ticker": "HON",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "HONA",
@@ -2454,11 +2953,11 @@
     },
     {
       "ticker": "HOST",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "HPP",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "HQ",
@@ -2466,7 +2965,7 @@
     },
     {
       "ticker": "HSDT",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "HSLV",
@@ -2474,11 +2973,11 @@
     },
     {
       "ticker": "HTCO",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "HTCR",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "HTFL",
@@ -2486,15 +2985,15 @@
     },
     {
       "ticker": "HTOO",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "HUBC",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "HUDI",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "HVMC",
@@ -2502,7 +3001,7 @@
     },
     {
       "ticker": "HXHX",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "HYAC",
@@ -2522,7 +3021,7 @@
     },
     {
       "ticker": "IAF",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "IAM",
@@ -2530,23 +3029,23 @@
     },
     {
       "ticker": "IBG",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "IBKR",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "ICCM",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "ICON",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "ICU",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "IDAC",
@@ -2558,7 +3057,7 @@
     },
     {
       "ticker": "IESC",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "IGAC",
@@ -2566,7 +3065,7 @@
     },
     {
       "ticker": "ILAG",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "ILLU",
@@ -2574,7 +3073,7 @@
     },
     {
       "ticker": "IMA",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "IMC",
@@ -2582,19 +3081,19 @@
     },
     {
       "ticker": "IMCC",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "IMNN",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "IMUX",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "INAB",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "INAC",
@@ -2602,19 +3101,19 @@
     },
     {
       "ticker": "INBS",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "INCR",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "INDP",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "INEO",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "INFQ",
@@ -2622,7 +3121,7 @@
     },
     {
       "ticker": "INHD",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "INIO",
@@ -2630,23 +3129,23 @@
     },
     {
       "ticker": "INLF",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "INTJ",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "INTS",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "INUV",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "INVZ",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "IOND",
@@ -2654,11 +3153,11 @@
     },
     {
       "ticker": "IOTR",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "IPDN",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "IPHX",
@@ -2666,7 +3165,7 @@
     },
     {
       "ticker": "IPST",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "IPVV",
@@ -2674,11 +3173,11 @@
     },
     {
       "ticker": "IPW",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "IQST",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "IRAB",
@@ -2690,7 +3189,7 @@
     },
     {
       "ticker": "IRLA",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "ISNR",
@@ -2698,7 +3197,7 @@
     },
     {
       "ticker": "ISPC",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "ITG",
@@ -2710,11 +3209,11 @@
     },
     {
       "ticker": "ITOC",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "ITP",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "IVAI",
@@ -2722,15 +3221,15 @@
     },
     {
       "ticker": "IVF",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "IXHL",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "IZM",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "JAGU",
@@ -2738,7 +3237,7 @@
     },
     {
       "ticker": "JAGX",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "JAN",
@@ -2750,15 +3249,15 @@
     },
     {
       "ticker": "JBDI",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "JDZG",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "JEM",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "JENA",
@@ -2770,7 +3269,7 @@
     },
     {
       "ticker": "JOB",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "JONE",
@@ -2778,11 +3277,11 @@
     },
     {
       "ticker": "JSPR",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "JTAI",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "JTTT",
@@ -2790,27 +3289,27 @@
     },
     {
       "ticker": "JUNS",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "JXG",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "JYD",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "JZXN",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "KALA",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "KAPA",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "KARD",
@@ -2834,15 +3333,15 @@
     },
     {
       "ticker": "KIDZ",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "KITT",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "KLAC",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "KLAR",
@@ -2858,7 +3357,7 @@
     },
     {
       "ticker": "KNDI",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "KPET",
@@ -2870,7 +3369,7 @@
     },
     {
       "ticker": "KRSA",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "KRSP",
@@ -2882,23 +3381,23 @@
     },
     {
       "ticker": "KULR",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "KUST",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "KXIN",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "KYNB",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "LAB",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "LABT",
@@ -2910,7 +3409,7 @@
     },
     {
       "ticker": "LARK",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "LATA",
@@ -2922,7 +3421,7 @@
     },
     {
       "ticker": "LBGJ",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "LBRX",
@@ -2930,7 +3429,7 @@
     },
     {
       "ticker": "LCID",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "LCLN",
@@ -2938,7 +3437,7 @@
     },
     {
       "ticker": "LCU",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "LEDR",
@@ -2950,7 +3449,7 @@
     },
     {
       "ticker": "LEXX",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "LFAC",
@@ -2958,7 +3457,7 @@
     },
     {
       "ticker": "LFT",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "LFTO",
@@ -2966,11 +3465,11 @@
     },
     {
       "ticker": "LFWD",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "LGCL",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "LGN",
@@ -2978,7 +3477,7 @@
     },
     {
       "ticker": "LGVN",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "LHAI",
@@ -2986,11 +3485,11 @@
     },
     {
       "ticker": "LHSW",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "LICN",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "LIFE",
@@ -2998,11 +3497,11 @@
     },
     {
       "ticker": "LILA",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "LILAK",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "LILAP",
@@ -3014,11 +3513,11 @@
     },
     {
       "ticker": "LIMN",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "LINK",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "LKSP",
@@ -3030,19 +3529,19 @@
     },
     {
       "ticker": "LNKS",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "LNZA",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "LOBO",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "LONA",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "LOVI",
@@ -3054,11 +3553,11 @@
     },
     {
       "ticker": "LSBK",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "LSTA",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "LTGO",
@@ -3070,11 +3569,11 @@
     },
     {
       "ticker": "LVLU",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "LVO",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "LWAC",
@@ -3086,7 +3585,7 @@
     },
     {
       "ticker": "LYEL",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "LYNX",
@@ -3094,7 +3593,7 @@
     },
     {
       "ticker": "LZMH",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "MAGH",
@@ -3110,11 +3609,11 @@
     },
     {
       "ticker": "MASK",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "MBAI",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "MBGL",
@@ -3122,7 +3621,7 @@
     },
     {
       "ticker": "MBRX",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "MBVI",
@@ -3142,7 +3641,7 @@
     },
     {
       "ticker": "MDCX",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "MDLN",
@@ -3154,11 +3653,11 @@
     },
     {
       "ticker": "MDXH",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "MEDS",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "MESH",
@@ -3166,7 +3665,7 @@
     },
     {
       "ticker": "METCB",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "MEVO",
@@ -3174,11 +3673,11 @@
     },
     {
       "ticker": "MF",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "MFI",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "MFP",
@@ -3186,7 +3685,7 @@
     },
     {
       "ticker": "MGN",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "MGRT",
@@ -3210,7 +3709,7 @@
     },
     {
       "ticker": "MIDD",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "MINE",
@@ -3218,7 +3717,7 @@
     },
     {
       "ticker": "MKDW",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "MKLY",
@@ -3226,7 +3725,7 @@
     },
     {
       "ticker": "MKZR",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "MLAA",
@@ -3234,11 +3733,11 @@
     },
     {
       "ticker": "MLGO",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "MLI",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "MMED",
@@ -3250,15 +3749,15 @@
     },
     {
       "ticker": "MNDR",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "MNST",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "MNTS",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "MOBI",
@@ -3266,19 +3765,19 @@
     },
     {
       "ticker": "MOBX",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "MOD",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "MODD",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "MOVE",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "MPLT",
@@ -3286,11 +3785,11 @@
     },
     {
       "ticker": "MPU",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "MQ",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "MRCO",
@@ -3298,15 +3797,15 @@
     },
     {
       "ticker": "MRDN",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "MSAI",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "MSGK",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "MSGR",
@@ -3314,11 +3813,11 @@
     },
     {
       "ticker": "MSLE",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "MSS",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "MTAK",
@@ -3330,11 +3829,11 @@
     },
     {
       "ticker": "MTEN",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "MTNB",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "MTNE",
@@ -3342,11 +3841,11 @@
     },
     {
       "ticker": "MTRI",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "MTVA",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "MUZE",
@@ -3354,11 +3853,11 @@
     },
     {
       "ticker": "MVIS",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "MWG",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "MWH",
@@ -3366,11 +3865,11 @@
     },
     {
       "ticker": "MYPS",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "MYSZ",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "MYX",
@@ -3382,7 +3881,7 @@
     },
     {
       "ticker": "NAKA",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "NARA",
@@ -3398,15 +3897,15 @@
     },
     {
       "ticker": "NCEL",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "NCEW",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "NCI",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "NCO",
@@ -3414,31 +3913,31 @@
     },
     {
       "ticker": "NCRA",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "NCT",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "NDLS",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "NEXM",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "NEXR",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "NFE",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "NFLX",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "NHIV",
@@ -3450,7 +3949,7 @@
     },
     {
       "ticker": "NIKI",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "NINE",
@@ -3462,11 +3961,11 @@
     },
     {
       "ticker": "NIVF",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "NIXX",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "NKLR",
@@ -3474,7 +3973,7 @@
     },
     {
       "ticker": "NKTR",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "NMP",
@@ -3482,7 +3981,7 @@
     },
     {
       "ticker": "NMTC",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "NOMA",
@@ -3490,7 +3989,7 @@
     },
     {
       "ticker": "NOW",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "NP",
@@ -3502,15 +4001,15 @@
     },
     {
       "ticker": "NRDY",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "NRIM",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "NRSN",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "NSAI",
@@ -3526,7 +4025,7 @@
     },
     {
       "ticker": "NTCL",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "NTH",
@@ -3546,19 +4045,19 @@
     },
     {
       "ticker": "NUWE",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "NVA",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "NVNO",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "NVX",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "NWAX",
@@ -3566,7 +4065,7 @@
     },
     {
       "ticker": "NXAT",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "NXB",
@@ -3574,27 +4073,27 @@
     },
     {
       "ticker": "NXGL",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "NXL",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "NXPL",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "NXTC",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "NXTS",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "NXTT",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "OBA",
@@ -3602,7 +4101,7 @@
     },
     {
       "ticker": "OBAI",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "OBX",
@@ -3614,7 +4113,7 @@
     },
     {
       "ticker": "OCG",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "OCLT",
@@ -3630,11 +4129,11 @@
     },
     {
       "ticker": "OESX",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "OFAL",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "OFRM",
@@ -3642,7 +4141,7 @@
     },
     {
       "ticker": "OGC",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "OGEN",
@@ -3662,19 +4161,19 @@
     },
     {
       "ticker": "OIO",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "OLOX",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "OMEX",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "OMH",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "ONCH",
@@ -3682,27 +4181,27 @@
     },
     {
       "ticker": "ONCO",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "ONFO",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "ONMD",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "OPAD",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "OPHI",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "OPNW",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "OPTH",
@@ -3710,7 +4209,7 @@
     },
     {
       "ticker": "OPTT",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "ORIQ",
@@ -3718,11 +4217,11 @@
     },
     {
       "ticker": "ORKT",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "ORLY",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "OSPR",
@@ -3730,7 +4229,7 @@
     },
     {
       "ticker": "OST",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "OTAI",
@@ -3766,7 +4265,7 @@
     },
     {
       "ticker": "PARA",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "PARK",
@@ -3774,15 +4273,15 @@
     },
     {
       "ticker": "PASW",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "PAVM",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "PAVS",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "PAXG",
@@ -3798,11 +4297,11 @@
     },
     {
       "ticker": "PBM",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "PC",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "PCAP",
@@ -3810,7 +4309,7 @@
     },
     {
       "ticker": "PCSA",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "PECE",
@@ -3818,15 +4317,15 @@
     },
     {
       "ticker": "PED",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "PEGA",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "PFSA",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "PICS",
@@ -3834,7 +4333,7 @@
     },
     {
       "ticker": "PIPR",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "PLBL",
@@ -3846,7 +4345,7 @@
     },
     {
       "ticker": "PLRZ",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "PLSM",
@@ -3862,23 +4361,23 @@
     },
     {
       "ticker": "PMAX",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "PMCB",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "PMI",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "PMN",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "PN",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "PNAQ",
@@ -3886,11 +4385,11 @@
     },
     {
       "ticker": "POAS",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "POM",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "PONO",
@@ -3902,15 +4401,15 @@
     },
     {
       "ticker": "POWB",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "POWL",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "PPCB",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "PPHC",
@@ -3918,19 +4417,19 @@
     },
     {
       "ticker": "PRFX",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "PRHI",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "PRPL",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "PRTS",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "PS",
@@ -3938,15 +4437,15 @@
     },
     {
       "ticker": "PSIG",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "PSNY",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "PSNYW",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "PSQL",
@@ -3962,15 +4461,15 @@
     },
     {
       "ticker": "PTHS",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "PTIV",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "PTN",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "PTOR",
@@ -3986,11 +4485,11 @@
     },
     {
       "ticker": "PW",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "PWCM",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "PWRL",
@@ -4002,7 +4501,7 @@
     },
     {
       "ticker": "PXLW",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "Q",
@@ -4014,11 +4513,11 @@
     },
     {
       "ticker": "QCLS",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "QH",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "QLEP",
@@ -4046,7 +4545,7 @@
     },
     {
       "ticker": "QTI",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "QUMS",
@@ -4070,31 +4569,31 @@
     },
     {
       "ticker": "RAYA",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "RBKB",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "RBNE",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "RCBC",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "RCON",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "RCT",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "RDGT",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "REA",
@@ -4102,11 +4601,11 @@
     },
     {
       "ticker": "REAX",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "REED",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "REF",
@@ -4114,23 +4613,23 @@
     },
     {
       "ticker": "RENX",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "RETO",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "REVB",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "REX",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "REZI",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "RFAM",
@@ -4138,7 +4637,7 @@
     },
     {
       "ticker": "RGC",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "RGNT",
@@ -4146,19 +4645,19 @@
     },
     {
       "ticker": "RGR",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "RIME",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "RIV",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "RJET",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "RMIX",
@@ -4166,11 +4665,11 @@
     },
     {
       "ticker": "RMTI",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "RMTX",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "RNA",
@@ -4186,7 +4685,7 @@
     },
     {
       "ticker": "RNTZ",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "ROC",
@@ -4194,11 +4693,11 @@
     },
     {
       "ticker": "RPGL",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "RPT",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "RREV",
@@ -4206,11 +4705,11 @@
     },
     {
       "ticker": "RSF",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "RTB",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "RTSN",
@@ -4218,19 +4717,19 @@
     },
     {
       "ticker": "RUBI",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "RUSHA",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "RUSHB",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "RVSN",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "RYOJ",
@@ -4258,7 +4757,7 @@
     },
     {
       "ticker": "SBFM",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "SBMT",
@@ -4274,7 +4773,7 @@
     },
     {
       "ticker": "SCCO",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "SCII",
@@ -4282,11 +4781,11 @@
     },
     {
       "ticker": "SCLX",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "SCNX",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "SCPQ",
@@ -4302,27 +4801,27 @@
     },
     {
       "ticker": "SCWO",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "SCYX",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "SCZM",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "SDEV",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "SDOT",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "SEAT",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "SECZ",
@@ -4330,19 +4829,19 @@
     },
     {
       "ticker": "SEGG",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "SENEA",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "SENEB",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "SENS",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "SEV",
@@ -4350,19 +4849,19 @@
     },
     {
       "ticker": "SF",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "SFBS",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "SFHG",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "SFWL",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "SGLD",
@@ -4370,7 +4869,7 @@
     },
     {
       "ticker": "SGLY",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "SGP",
@@ -4378,7 +4877,7 @@
     },
     {
       "ticker": "SGRX",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "SHAZ",
@@ -4390,7 +4889,7 @@
     },
     {
       "ticker": "SHPH",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "SI",
@@ -4398,7 +4897,7 @@
     },
     {
       "ticker": "SILO",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "SIND",
@@ -4406,15 +4905,15 @@
     },
     {
       "ticker": "SKIN",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "SKYE",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "SKYQ",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "SLGB",
@@ -4422,15 +4921,15 @@
     },
     {
       "ticker": "SLMT",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "SLQT",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "SLXN",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "SMJF",
@@ -4438,31 +4937,31 @@
     },
     {
       "ticker": "SMSI",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "SMTK",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "SMX",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "SMXT",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "SNAL",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "SNEX",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "SNFCA",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "SNSC",
@@ -4470,11 +4969,11 @@
     },
     {
       "ticker": "SNTI",
-      "error": "too many missing OHLCV values"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "SOAR",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "SOCA",
@@ -4486,7 +4985,7 @@
     },
     {
       "ticker": "SONM",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "SORN",
@@ -4494,11 +4993,11 @@
     },
     {
       "ticker": "SOS",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "SOWG",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "SPCX",
@@ -4510,19 +5009,19 @@
     },
     {
       "ticker": "SPGI",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "SPHL",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "SPRB",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "SPRC",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "SPTX",
@@ -4530,15 +5029,15 @@
     },
     {
       "ticker": "SPWR",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "SRTM",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "SRXH",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "SSAC",
@@ -4554,7 +5053,7 @@
     },
     {
       "ticker": "SSP",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "STDN",
@@ -4562,19 +5061,19 @@
     },
     {
       "ticker": "STEM",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "STFS",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "STKE",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "STRO",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "STUB",
@@ -4582,7 +5081,7 @@
     },
     {
       "ticker": "SUGP",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "SUJA",
@@ -4598,7 +5097,7 @@
     },
     {
       "ticker": "SUPA",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "SVA",
@@ -4614,7 +5113,7 @@
     },
     {
       "ticker": "SVRN",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "SWMR",
@@ -4626,15 +5125,15 @@
     },
     {
       "ticker": "SXTC",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "SXTP",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "TANH",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "TBCV",
@@ -4650,11 +5149,11 @@
     },
     {
       "ticker": "TDIC",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "TDTH",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "TDWD",
@@ -4662,11 +5161,11 @@
     },
     {
       "ticker": "TGHL",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "TGL",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "THEO",
@@ -4674,15 +5173,15 @@
     },
     {
       "ticker": "THH",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "TII",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "TJGC",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "TLAC",
@@ -4690,7 +5189,7 @@
     },
     {
       "ticker": "TLIH",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "TLNC",
@@ -4698,7 +5197,7 @@
     },
     {
       "ticker": "TLRY",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "TMCR",
@@ -4710,31 +5209,31 @@
     },
     {
       "ticker": "TNMG",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "TNON",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "TOMZ",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "TOP",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "TOPP",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "TOPS",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "TOVX",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "TP",
@@ -4742,15 +5241,15 @@
     },
     {
       "ticker": "TPET",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "TPL",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "TR",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "TRAD",
@@ -4774,15 +5273,15 @@
     },
     {
       "ticker": "TRNR",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "TRT",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "TRUG",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "TRXB",
@@ -4798,7 +5297,7 @@
     },
     {
       "ticker": "TVGN",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "TVIV",
@@ -4806,43 +5305,43 @@
     },
     {
       "ticker": "TWG",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "UCAR",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "UFG",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "UK",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "UNCY",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "UONE",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "UONEK",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "UP",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "UPLD",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "USAS",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "USDE",
@@ -4850,23 +5349,23 @@
     },
     {
       "ticker": "UTF",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "UZX",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "VAI",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "VBIO",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "VCIG",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "VCX",
@@ -4878,19 +5377,19 @@
     },
     {
       "ticker": "VEEA",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "VEEE",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "VELO",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "VERU",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "VGNT",
@@ -4918,15 +5417,15 @@
     },
     {
       "ticker": "VIVK",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "VJET",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "VMAR",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "VMET",
@@ -4938,7 +5437,7 @@
     },
     {
       "ticker": "VNRX",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "VOGX",
@@ -4946,15 +5445,15 @@
     },
     {
       "ticker": "VOR",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "VRAX",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "VRCA",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "VSNT",
@@ -4978,7 +5477,7 @@
     },
     {
       "ticker": "WATT",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "WBI",
@@ -4986,7 +5485,7 @@
     },
     {
       "ticker": "WCT",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "WENC",
@@ -4998,11 +5497,11 @@
     },
     {
       "ticker": "WETO",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "WFF",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "WHK",
@@ -5010,11 +5509,11 @@
     },
     {
       "ticker": "WHLR",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "WKHS",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "WLCO",
@@ -5022,11 +5521,11 @@
     },
     {
       "ticker": "WLDS",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "WLFC",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "WLII",
@@ -5038,11 +5537,11 @@
     },
     {
       "ticker": "WNW",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "WOK",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "WOLF",
@@ -5050,7 +5549,7 @@
     },
     {
       "ticker": "WORX",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "WPAC",
@@ -5082,7 +5581,7 @@
     },
     {
       "ticker": "WXM",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "WYFI",
@@ -5090,11 +5589,11 @@
     },
     {
       "ticker": "XAIR",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "XBP",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "XCBE",
@@ -5102,7 +5601,7 @@
     },
     {
       "ticker": "XCH",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "XE",
@@ -5118,11 +5617,11 @@
     },
     {
       "ticker": "XGPU",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "XHLD",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "XIII",
@@ -5134,7 +5633,7 @@
     },
     {
       "ticker": "XLO",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "XNDU",
@@ -5142,15 +5641,15 @@
     },
     {
       "ticker": "XPON",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "XRN",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "XRTX",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "XSLL",
@@ -5166,7 +5665,7 @@
     },
     {
       "ticker": "XXII",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "XZO",
@@ -5174,11 +5673,11 @@
     },
     {
       "ticker": "YAAS",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "YARW",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "YCY",
@@ -5194,7 +5693,7 @@
     },
     {
       "ticker": "YDKG",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "YFOR",
@@ -5202,11 +5701,11 @@
     },
     {
       "ticker": "YHC",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "YHGJ",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "YICC",
@@ -5226,27 +5725,27 @@
     },
     {
       "ticker": "YXT",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "YYAI",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "ZBAO",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "ZCMD",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "ZDAI",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "ZJYL",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "ZKP",
@@ -5254,7 +5753,7 @@
     },
     {
       "ticker": "ZNB",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "ZOAR",
@@ -5262,15 +5761,15 @@
     },
     {
       "ticker": "ZONE",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "ZOOZ",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "ZSTK",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "ZTG",
@@ -5278,7 +5777,7 @@
     },
     {
       "ticker": "ZYN",
-      "error": "split in observation/warmup period; excluded, corporate-action coverage limitation"
+      "error": "stock split in price history; excluded from scan"
     }
   ]
 }
