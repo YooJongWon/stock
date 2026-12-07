@@ -37,3 +37,24 @@ def test_bollinger_identifies_completed_session_setups_and_excludes_missing_sess
     assert result['rebound'][0]['close'] == 99.0
     assert result['rebound'][0]['reward_risk'] >= 1.5
     assert result['breakout'][0]['trigger'] >= result['breakout'][0]['upper']
+
+
+def test_short_term_volume_profile_uses_price_ranges_and_caps_upside_at_resistance():
+    from momentum.volume_profile import short_term_profile
+
+    # High-volume concentrations around both the swing low and the next resistance.
+    prices = pd.DataFrame({
+        'Low': [10, 11, 14, 22] + [11] * 16,
+        'High': [10, 12, 15, 22] + [12] * 16,
+        'Volume': [1, 10, 180, 1] + [10] * 16,
+    })
+    profile = short_term_profile(prices, close=12.5, swing_low=11.8, middle=17)
+    assert profile['support']['lower'] == 11
+    assert profile['support']['upper'] == 12
+    assert profile['resistance']['lower'] == 14
+    assert profile['target'] == 14
+    assert profile['priority']
+
+    blocked = short_term_profile(prices, close=13.5, swing_low=11.8, middle=17)
+    assert not blocked['priority']
+    assert blocked['reward_risk'] < 1.5

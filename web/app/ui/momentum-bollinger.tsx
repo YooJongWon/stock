@@ -10,7 +10,18 @@ type Setup = {
   upper: number;
   rvol: number;
 };
-type Rebound = Setup & { support: number; reward_risk: number };
+type Zone = { lower: number; upper: number; volume_share: number };
+type Rebound = Setup & {
+  support: number;
+  reward_risk: number;
+  volume_profile?: {
+    support: Zone | null;
+    resistance: Zone | null;
+    target: number;
+    reward_risk: number;
+    priority: boolean;
+  } | null;
+};
 type Breakout = Setup & { trigger: number; distance: number; bandwidth: number };
 export type BollingerWatchlist = {
   status: "success" | "degraded" | "unavailable";
@@ -24,6 +35,10 @@ export type BollingerWatchlist = {
 const usd = (amount: number) => amount.toLocaleString("en-US", { style: "currency", currency: "USD" });
 const percent = (ratio: number) => `${(ratio * 100).toFixed(2)}%`;
 
+function formatZone(zone?: Zone | null) {
+  return zone ? `${usd(zone.lower)}–${usd(zone.upper)} · ${percent(zone.volume_share)}` : "—";
+}
+
 function SetupRow({ item }: { item: Rebound | Breakout }) {
   const exchange = item.exchange === "NYSE American" ? "AMEX" : item.exchange;
   const symbol = `${exchange ? exchange + ":" : ""}${item.ticker.replace(/-/g, ".")}`;
@@ -33,7 +48,11 @@ function SetupRow({ item }: { item: Rebound | Breakout }) {
     <td>{usd(item.lower)} / {usd(item.middle)} / {usd(item.upper)}</td>
     <td>{item.rvol.toFixed(2)}배</td>
     {"support" in item ? <>
-      <td>{usd(item.support)}</td><td>{item.reward_risk.toFixed(2)}배</td>
+      <td>{usd(item.support)}</td>
+      <td>{formatZone(item.volume_profile?.support)}</td>
+      <td>{formatZone(item.volume_profile?.resistance)}</td>
+      <td>{item.volume_profile ? `${usd(item.volume_profile.target)} · ${item.volume_profile.reward_risk.toFixed(2)}배` : "—"}</td>
+      <td>{item.volume_profile?.priority ? "우선 관찰" : "관찰"}</td>
     </> : <>
       <td>{usd(item.trigger)} · {percent(item.distance)} 위</td><td>{percent(item.bandwidth)}</td>
     </>}
@@ -47,8 +66,8 @@ export default function MomentumBollinger({ watchlist, stale, failed }: {
 }) {
   const ready = !!watchlist && watchlist.status !== "unavailable" && !stale && !failed;
   const sections = ready ? [
-    { title: "밴드 안 반등", items: watchlist.rebound, columns: ["최근 지지 참고가", "중심선까지 보상/위험"],
-      guide: "최근 두 일봉 중 하단 밴드를 시험하고 종가가 반등한 종목입니다. 장중에는 최근 저점이 지지되는지, 진입을 검토하는 가격에서 중심선까지 움직일 여지가 있는지 확인하세요." },
+    { title: "밴드 안 반등", items: watchlist.rebound, columns: ["최근 저점", "단기 지지 매물대", "가까운 저항 매물대", "목표 · 보상/위험", "구분"],
+      guide: "신호일 직전 20거래일의 일봉 고가·저가 범위에 거래량을 나눠 매물대를 추정합니다. 최근 저점 주변에 지지 매물대가 있고, 중심선과 가까운 저항 중 먼저 닿는 가격까지 남은 보상이 위험의 1.5배 이상이면 우선 표시합니다. 매물대 옆 비율은 20일 거래량 중 해당 구간의 추정 비중입니다." },
     { title: "상단 돌파 대기", items: watchlist.breakout, columns: ["돌파 확인가", "밴드 폭"],
       guide: "밴드 폭이 직전 60거래일 하위 20%에 들고 종가가 밴드 상단에 가까운 종목입니다. 장중에는 돌파 확인가 위에서 가격이 유지되는지와 거래량이 늘어나는지 확인하세요." },
   ] : [];

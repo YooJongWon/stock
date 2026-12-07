@@ -3,7 +3,9 @@ from math import isfinite
 
 from momentum.features import session_windows
 
-VERSION = 1
+from momentum.volume_profile import PROFILE_DAYS, short_term_profile
+
+VERSION = 2
 LOOKBACK = 80  # SMA20, current BandWidth, and 60 prior BandWidth values.
 MAX_PER_SETUP = 20
 
@@ -64,7 +66,10 @@ def build_bollinger_watchlist(prices, members, reference, *, price_errors=False)
         if ((bars.Low.tail(2) <= lower.tail(2)).any() and close.iloc[-1] > close.iloc[-2]
                 and middle.iloc[-1] >= middle.iloc[-6] and low < price < mid
                 and risk > 0 and (mid - price) / risk >= 1.5):
-            result['rebound'].append({**item, 'support': floor, 'reward_risk': (mid - price) / risk})
+            profile = short_term_profile(bars.iloc[-PROFILE_DAYS-1:-1], price, floor, mid)
+            result['rebound'].append({
+                **item, 'support': floor, 'reward_risk': (mid - price) / risk, 'volume_profile': profile,
+            })
 
         # Wait for a break of both the upper band and the prior 20-session high.
         trigger = max(high, float(bars.High.iloc[-21:-1].max()))
@@ -73,7 +78,10 @@ def build_bollinger_watchlist(prices, members, reference, *, price_errors=False)
                 and trigger / price - 1 <= .04):
             result['breakout'].append({**item, 'trigger': trigger, 'distance': trigger / price - 1})
 
-    result['rebound'].sort(key=lambda row: (-row['reward_risk'], -row['dollar_volume30'], row['ticker']))
+    result['rebound'].sort(key=lambda row: (
+        not (row['volume_profile'] and row['volume_profile']['priority']),
+        -row['reward_risk'], -row['dollar_volume30'], row['ticker'],
+    ))
     result['breakout'].sort(key=lambda row: (row['distance'], -row['dollar_volume30'], row['ticker']))
     for setup in ('rebound', 'breakout'):
         result[setup] = result[setup][:MAX_PER_SETUP]
