@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "status": "success",
-  "last_successful_run_at": "2026-12-07T05:26:11.195007+00:00",
+  "last_successful_run_at": "2026-12-07T07:34:24.941733+00:00",
   "data_date": "2026-12-04",
   "spy_regime": "RISK_OFF",
   "spy_reference_date": "2026-12-04",
@@ -210,7 +210,7 @@
       }
     },
     "company_risk": {
-      "checked_at": "2026-12-07T04:53:58.016314+00:00",
+      "checked_at": "2026-12-07T07:34:10.905866+00:00",
       "price_date": "2026-12-04",
       "price_context": {
         "KOD": {
