@@ -744,7 +744,7 @@ body,.portfolio-page{font-variant-numeric:tabular-nums lining-nums;font-feature-
   .topbar .menu-tabs button{padding-inline:4px;white-space:nowrap}
   .dashboard-tab-header{padding-top:21px}
   .dashboard-tab-heading{align-items:flex-start;margin-bottom:12px}
-  .dashboard-tab-heading p{font-size:12px}
+  .dashboard-tab-heading p{min-height:3.3em;font-size:12px}
   .dashboard-tab-details>div{min-height:82px;padding:10px}
   .dashboard-tab-details strong{font-size:14px}
 }
