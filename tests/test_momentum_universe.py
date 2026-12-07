@@ -46,9 +46,9 @@ def test_daily_scan_replaces_older_snapshot_and_deduplicates_completed_session(m
     end = prices.index[-1]
     output = tmp_path / 'snapshot.json'
     output.write_text(json.dumps({
-        'schema_version': 1, 'data_date': str(end), 'research_generated_at': 'frozen',
+        'schema_version': screen.SCHEMA_VERSION, 'data_date': str(end),
         'universe_scope': {'id': US_UNIVERSE_SCOPE},
-        'bollinger': {'version': screen.BOLLINGER_VERSION, 'status': 'success'},
+        'bollinger': {'version': screen.BOLLINGER_VERSION - 1, 'status': 'success', 'breakout': []},
     }))
     members = [{'ticker': f'A{i:03}', 'exchange': 'NASDAQ'} for i in range(301)]
     seen = []
@@ -68,7 +68,8 @@ def test_daily_scan_replaces_older_snapshot_and_deduplicates_completed_session(m
     assert result['universe_count'] == 301
     assert result['universe_scope']['id'] == US_UNIVERSE_SCOPE
     assert result['universe_scope']['limited'] is False
-    assert 'research_generated_at' not in result
+    assert 'breakout' not in result['bollinger']
+    assert result['bollinger']['inside_breakout'] == []
     assert result['status'] == 'degraded'
     assert result['scan_complete'] is True
     screen.main()

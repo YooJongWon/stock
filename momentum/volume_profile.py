@@ -5,12 +5,12 @@ PROFILE_DAYS = 20
 PRICE_BINS = 12
 
 
-def short_term_profile(history, close, swing_low, middle):
+def short_term_zones(history):
     """Use the 20 bars before the signal, distributing each day's volume over its range."""
     lows, highs, volume = (history[column].to_numpy(dtype=float) for column in ('Low', 'High', 'Volume'))
     bottom, top = lows.min(), highs.max()
     if not np.isfinite([lows, highs, volume]).all() or top <= bottom or volume.sum() <= 0:
-        return None
+        return [], 0.0
 
     edges = np.linspace(bottom, top, PRICE_BINS + 1)
     width = edges[1] - edges[0]
@@ -34,6 +34,13 @@ def short_term_profile(history, close, swing_low, middle):
         else:
             zones.append({'lower': lower, 'upper': upper, 'volume_share': float(shares[i])})
 
+    return zones, width
+
+
+def short_term_profile(history, close, swing_low, middle):
+    zones, width = short_term_zones(history)
+    if width == 0:
+        return None
     support = next((zone for zone in reversed(zones)
                     if zone['upper'] <= close and zone['lower'] - width / 2 <= swing_low <= zone['upper'] + width / 2), None)
     resistance = next((zone for zone in zones if zone['upper'] > close), None)
