@@ -790,3 +790,6 @@ body,.portfolio-page{font-variant-numeric:tabular-nums lining-nums;font-feature-
 .momentum-company-risk small{display:block;margin-top:4px;color:var(--muted)}
 .momentum-company-risk summary{cursor:pointer;margin-top:4px}
 .momentum-company-risk a,.momentum-muted details a{color:var(--mint)}
+
+.monthly-heading-with-help{display:flex;align-items:center;gap:4px}
+.monthly-heading-with-help .monthly-risk-help{flex:none;min-width:44px;min-height:44px;margin-inline-start:0}
