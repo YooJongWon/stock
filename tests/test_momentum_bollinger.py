@@ -49,12 +49,11 @@ def test_bollinger_identifies_completed_session_setups_and_excludes_missing_sess
 
     assert result['status'] == 'degraded'
     assert (result['checked'], result['missing']) == (6, 1)
-    assert [row['ticker'] for row in result['rebound']] == ['BOUNCE']
     assert [row['ticker'] for row in result['inside_breakout']] == ['CROSS']
-    assert result['rebound'][0]['close'] == 99.0
-    assert result['rebound'][0]['reward_risk'] >= 1.5
+    assert 'rebound' not in result
     crossed = result['inside_breakout'][0]
     assert 100.3 <= crossed['crossed_zone']['upper'] < crossed['close'] < crossed['upper']
+    assert crossed['sma5'] > crossed['sma20'] > crossed['sma200']
     assert crossed['upper_room'] > 0
 
 

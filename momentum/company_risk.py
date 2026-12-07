@@ -125,7 +125,7 @@ def review_company(provider, cik, ticker, close, reference, today, halt):
 
 
 def enrich_watchlist(watchlist, reference, now):
-    candidates = {row['ticker']: row for key in ('rebound', 'inside_breakout') for row in watchlist[key]}
+    candidates = {row['ticker']: row for row in watchlist['inside_breakout']}
     if not candidates:
         return
     provider = SECFundamentalProvider()
@@ -164,6 +164,7 @@ def enrich_watchlist(watchlist, reference, now):
         {'ticker': ticker, 'reason': item['blocking_reason']}
         for ticker, item in reviews.items() if item['blocked']
     ]
-    for key in ('rebound', 'inside_breakout'):
-        watchlist[key] = [{**row, 'company_risk': reviews[row['ticker']]}
-                          for row in watchlist[key] if not reviews[row['ticker']]['blocked']]
+    watchlist['inside_breakout'] = [
+        {**row, 'company_risk': reviews[row['ticker']]}
+        for row in watchlist['inside_breakout'] if not reviews[row['ticker']]['blocked']
+    ]
