@@ -7,6 +7,8 @@ from config import SETTINGS
 from indicators import normalize_ohlcv
 
 LIST_SIZE = 10
+SMA_TREND_LENGTH = 200
+RANKING_RULE_VERSION = 2
 MIN_PRICE_COVERAGE_PERCENT = 75
 BOOTSTRAP_SOURCE = "existing_momentum_price_cache"
 
@@ -30,6 +32,9 @@ def pending_month_end(reference_date, published, *, refresh_bootstrap=True):
     published_date = published.get("reference_date", "")
     target_date = target.isoformat()
     if target_date > published_date or (
+        target_date == published_date
+        and published.get("ranking_rule_version") != RANKING_RULE_VERSION
+    ) or (
         refresh_bootstrap and target_date == published_date and published.get("source") == BOOTSTRAP_SOURCE
     ):
         return target
@@ -131,6 +136,7 @@ class MonthlyMomentum:
         cal = xc.get_calendar("XNYS")
         sessions = cal.sessions_in_range(reference_date - timedelta(days=400), reference_date)
         self.start, self.end = sessions[-253].date(), sessions[-22].date()
+        self.sma_days = list(sessions[-SMA_TREND_LENGTH:].date)
         self.liquidity_days = list(sessions[-30:].date)
         self.ranked = []
         self.complete_count = 0
@@ -148,6 +154,15 @@ class MonthlyMomentum:
         dollar_volume = (recent.Close * recent.Volume).mean()
         if recent.Close.iloc[-1] < SETTINGS.price_min or dollar_volume < SETTINGS.avg_dollar_volume_min:
             return
+        # Require a complete 200-session history and a month-end close above its
+        # long-term trend. A shortened average would give newer listings a different rule.
+        sma_closes = bars.reindex(self.sma_days).Close
+        if sma_closes.isna().any():
+            return
+        sma_200 = float(sma_closes.mean())
+        latest_close = float(required.Close.iloc[-1])
+        if latest_close <= sma_200:
+            return
         change = float((last / first - 1) * 100)
         if isfinite(change):
             self.ranked.append({
@@ -155,6 +170,7 @@ class MonthlyMomentum:
                 "name": member.get("name"),
                 "exchange": member.get("exchange"),
                 "return_pct": change,
+                "sma200_gap_pct": round((latest_close / sma_200 - 1) * 100, 4),
             })
 
     def result(self):
@@ -163,6 +179,7 @@ class MonthlyMomentum:
         ranked = sorted(self.ranked, key=lambda item: (-item["return_pct"], item["ticker"]))
         return {
             "reference_date": self.reference_date.isoformat(),
+            "ranking_rule_version": RANKING_RULE_VERSION,
             "rebalance_open_at": rebalance_open(self.reference_date),
             "next_rebalance": next_rebalance(self.reference_date),
             "period_start": self.start.isoformat(),
