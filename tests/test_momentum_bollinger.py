@@ -11,32 +11,51 @@ def test_bollinger_identifies_completed_session_setups_and_excludes_missing_sess
 
     def bars(close):
         return pd.DataFrame({
-            'Close': close, 'Low': close - .1, 'High': close + .1, 'Volume': 1_000_000,
+            'Open': close, 'Close': close, 'Low': close - .1, 'High': close + .1, 'Volume': 1_000_000,
         }, index=dates)
 
     rebound = bars(100 + .04 * x + np.cos(x / 2) * 2)
     rebound.loc[dates[-3], ['Close', 'Low', 'High']] = [98.5, 98.0, 106.0]
     rebound.loc[reference, ['Close', 'Low', 'High']] = [99.0, 98.98, 106.0]
-    breakout = bars(100 + np.sin(x) * np.where(x < 57, 5, .8))
-    breakout.loc[reference, ['Close', 'Low', 'High']] = [100.5, 100.4, 100.6]
+    breakout = bars(100 + np.cos(x) * 2)
+    # Prior volume is concentrated between $100 and $101.
+    profile_dates = dates[-21:-3]
+    breakout.loc[profile_dates, ['Low', 'High']] = [99.9, 101.1]
+    breakout.loc[profile_dates, 'Close'] = 100.25
+    breakout.loc[profile_dates, 'Open'] = 100.25
+    breakout.loc[dates[-3], ['Open', 'Close', 'Low', 'High']] = [100.3, 100.3, 90.0, 110.0]
+    breakout.loc[reference, ['Open', 'Close', 'Low', 'High']] = [100.3, 101.8, 100.2, 102.0]
+    # Preserve room above the close while the volume profile comes from the prior bars.
+    breakout.loc[dates[-10], ['Open', 'Close', 'Low', 'High', 'Volume']] = [105.0, 105.0, 104.9, 105.1, 100_000]
+    wick = breakout.copy()
+    wick.loc[reference, 'Close'] = 100.4
+    gap = breakout.copy()
+    gap.loc[reference, ['Open', 'Low']] = [101.75, 101.70]
+    outside = breakout.copy()
+    outside.loc[reference, ['Close', 'High']] = [106.0, 106.1]
     prices = {
         'SPY': rebound,
         'BOUNCE': rebound,
-        'SQUEEZE': breakout,
+        'CROSS': breakout,
+        'WICK': wick,
+        'GAP': gap,
+        'OUTSIDE': outside,
         'MISSING': breakout.drop(index=dates[5]),
         'ILLIQUID': breakout.assign(Volume=100),
     }
-    members = [{'ticker': ticker} for ticker in ('BOUNCE', 'SQUEEZE', 'MISSING', 'ILLIQUID')]
+    members = [{'ticker': ticker} for ticker in ('BOUNCE', 'CROSS', 'WICK', 'GAP', 'OUTSIDE', 'MISSING', 'ILLIQUID')]
 
     result = build_bollinger_watchlist(prices, members, reference)
 
     assert result['status'] == 'degraded'
-    assert (result['checked'], result['missing']) == (3, 1)
+    assert (result['checked'], result['missing']) == (6, 1)
     assert [row['ticker'] for row in result['rebound']] == ['BOUNCE']
-    assert [row['ticker'] for row in result['breakout']] == ['SQUEEZE']
+    assert [row['ticker'] for row in result['inside_breakout']] == ['CROSS']
     assert result['rebound'][0]['close'] == 99.0
     assert result['rebound'][0]['reward_risk'] >= 1.5
-    assert result['breakout'][0]['trigger'] >= result['breakout'][0]['upper']
+    crossed = result['inside_breakout'][0]
+    assert 100.3 <= crossed['crossed_zone']['upper'] < crossed['close'] < crossed['upper']
+    assert crossed['upper_room'] > 0
 
 
 def test_short_term_volume_profile_uses_price_ranges_and_caps_upside_at_resistance():
