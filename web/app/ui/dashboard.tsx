@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { tradingViewChartUrl } from "@/lib/tradingview";
 import TossConnection from "./toss-connection";
 import Momentum from "./momentum";
 import MonthlyAllocationPanel from "./monthly-allocation";
+import TabHeader from "./tab-header";
 
 type MonthlyMomentumItem = { ticker: string; name: string | null; exchange: string | null; return_pct: number };
 type SectorPerformance = { symbol: string; sector: string; change_pct: number | null };
@@ -46,6 +47,7 @@ type MonthlyMomentum = {
 
 export type MonthlyDashboardResult = {
   data_date: string | null;
+  last_successful_run_at?: string;
   spy_regime?: string;
   monthly_momentum?: MonthlyMomentum | null;
   monthly_ranking_quality?: {
@@ -92,7 +94,13 @@ function tradingViewUrl(candidate: { Ticker: string; Exchange?: string }) {
   return tradingViewChartUrl(exchange + ":" + (candidate.Ticker || ""));
 }
 export type MarketSession = { date: string; kind: "regular" | "early_close" | "closed"; close_et?: string };
-const sessionLabels = { regular: "거래일", early_close: "조기 폐장", closed: "휴장" };
+const sessionLabels = { regular: "정규장", early_close: "조기 폐장", closed: "휴장" };
+const tabs = [
+  { id: "monthly", label: "월간 모멘텀" },
+  { id: "momentum", label: "급등 모멘텀" },
+  { id: "toss", label: "토스" },
+] as const;
+type TabId = typeof tabs[number]["id"];
 
 export default function Dashboard({ result, marketSession, batchReferenceDate, failedSession, dataLoadError }: {
   result: MonthlyDashboardResult;
@@ -101,25 +109,47 @@ export default function Dashboard({ result, marketSession, batchReferenceDate, f
   failedSession?: string | null;
   dataLoadError?: "results" | "status";
 }) {
-  const [activeMenu, setActiveMenu] = useState<"monthly" | "momentum" | "toss">("monthly");
+  const [activeMenu, setActiveMenu] = useState<TabId>("monthly");
+
+  function handleTabKey(event: KeyboardEvent<HTMLButtonElement>, index: number) {
+    let targetIndex: number;
+    switch (event.key) {
+      case "ArrowLeft": targetIndex = (index + tabs.length - 1) % tabs.length; break;
+      case "ArrowRight": targetIndex = (index + 1) % tabs.length; break;
+      case "Home": targetIndex = 0; break;
+      case "End": targetIndex = tabs.length - 1; break;
+      default: return;
+    }
+    event.preventDefault();
+    const target = tabs[targetIndex].id;
+    setActiveMenu(target);
+    document.getElementById(`${target}-tab`)?.focus();
+  }
 
   return (
-    <main className="shell">
+    <main className="shell" id="top">
       <header className="topbar">
-        <a className="brand" href="#top"><span className="brand-mark">S</span> US EQUITY SCREENER</a>
-        <nav className="menu-tabs" aria-label="주 메뉴" role="tablist">
-          <button type="button" role="tab" aria-selected={activeMenu === "monthly"} className={activeMenu === "monthly" ? "active" : ""} onClick={() => setActiveMenu("monthly")}>월간 모멘텀</button>
-          <button type="button" role="tab" aria-selected={activeMenu === "momentum"} className={activeMenu === "momentum" ? "active" : ""} onClick={() => setActiveMenu("momentum")}>급등 모멘텀</button>
-          <button type="button" role="tab" id="toss-tab" aria-controls="toss-panel" aria-selected={activeMenu === "toss"} className={activeMenu === "toss" ? "active" : ""} onClick={() => setActiveMenu("toss")}>토스</button>
+        <a className="brand" href="#top"><span className="brand-mark" aria-hidden="true">S</span> US EQUITY SCREENER</a>
+        <nav className="menu-tabs" aria-label="대시보드" role="tablist">
+          {tabs.map(({ id, label }, index) => (
+            <button type="button" role="tab" id={`${id}-tab`} aria-controls={`${id}-panel`}
+              aria-selected={activeMenu === id} tabIndex={activeMenu === id ? 0 : -1}
+              className={activeMenu === id ? "active" : ""} key={id}
+              onKeyDown={(event) => handleTabKey(event, index)} onClick={() => setActiveMenu(id)}>
+              {label}
+            </button>
+          ))}
         </nav>
-        <span className="market-tag"><i /> NYSE · NASDAQ</span>
       </header>
 
-      {activeMenu === "monthly" && (
-        <MonthlyStrategy result={result} marketSession={marketSession} batchReferenceDate={batchReferenceDate} failedSession={failedSession} dataLoadError={dataLoadError} />
-      )}
-      {activeMenu === "toss" && <TossConnection momentum={result.monthly_momentum} />}
-      {activeMenu === "momentum" && <Momentum />}
+      {tabs.map(({ id }) => (
+        <div className="dashboard-tab-panel" role="tabpanel" id={`${id}-panel`} aria-labelledby={`${id}-tab`}
+          hidden={activeMenu !== id} key={id}>
+          {activeMenu === id && (id === "monthly"
+            ? <MonthlyStrategy result={result} marketSession={marketSession} batchReferenceDate={batchReferenceDate} failedSession={failedSession} dataLoadError={dataLoadError} />
+            : id === "toss" ? <TossConnection momentum={result.monthly_momentum} /> : <Momentum />)}
+        </div>
+      ))}
     </main>
   );
 }
@@ -139,7 +169,7 @@ function MonthlyStrategy({ result, marketSession, batchReferenceDate, failedSess
   failedSession?: string | null;
   dataLoadError?: "results" | "status";
 }) {
-  const { monthly_momentum: momentum, spy_regime: marketRegime, data_date: marketDate, monthly_ranking_quality: rankingQuality,
+  const { monthly_momentum: momentum, spy_regime: marketRegime, data_date: marketDate, last_successful_run_at: updatedAt, monthly_ranking_quality: rankingQuality,
     sector_reference_date: sectorDate, sector_performance: sectors = [], stock_sectors: stockSectors } = result;
   const filingDialog = useRef<HTMLDialogElement>(null);
   const companyRiskDialog = useRef<HTMLDialogElement>(null);
@@ -160,27 +190,19 @@ function MonthlyStrategy({ result, marketSession, batchReferenceDate, failedSess
 
   return (
     <section className="monthly-dashboard" aria-label="월간 모멘텀 스크리너">
-      <header className="monthly-hero" id="top">
-        <div>
-          <p className="monthly-eyebrow">12−1개월 상대 모멘텀</p>
-          <h1>월간 모멘텀 스크리너</h1>
-          <p>최근 한 달을 제외한 수익률로 상위 10종목을 고르고, 월말 순위가 바뀌면 비중을 조정합니다.</p>
-        </div>
-        <div className="monthly-market-cards">
-          <div className="monthly-market">
-            <span>SPY 시장 환경</span><strong>{marketLabel}</strong>
-            {marketDate && <small>미국장 {marketDate} 종가</small>}
-          </div>
-          <div className="monthly-market">
-            <span>배치 실행일 미국장 일정</span>
-            <strong className={marketSession ? marketSession.kind === "regular" ? "session-open" : "session-closed" : undefined}>
-              {marketSession ? sessionLabels[marketSession.kind] : "확인 대기"}
-            </strong>
-            {marketSession && <small>{marketSession.date}{marketSession.kind === "early_close" && marketSession.close_et && ` · ${marketSession.close_et} ET`}</small>}
-            {batchReferenceDate && <small>배치 조회 기준 {batchReferenceDate}</small>}
-          </div>
-        </div>
-      </header>
+      <TabHeader title="월간 모멘텀"
+        description="최근 한 달을 제외한 수익률로 상위 10종목을 고르고, 월말 순위에 맞춰 비중을 조정합니다."
+        details={[
+          { label: "기준 미국장", date: marketDate, note: "일일 점검 종가" },
+          { label: "데이터 갱신 (한국 시간)", timestamp: updatedAt },
+        ]}
+        context={<>
+          <span>SPY 시장 환경 <strong>{marketLabel}</strong></span>
+          {marketSession && <span>배치일 미국장 일정 <strong>{marketSession.date} · {sessionLabels[marketSession.kind]}</strong>
+            {marketSession.kind === "early_close" && marketSession.close_et && ` · ${marketSession.close_et} ET`}</span>}
+          {batchReferenceDate && batchReferenceDate !== marketDate && <span>최근 배치 기준 <strong>{batchReferenceDate}</strong></span>}
+        </>}
+      />
 
       {dataLoadError && <p className="monthly-panel-note" role="status">
         {dataLoadError === "results" ? "결과 파일을 읽지 못했습니다." : "배치 상태 파일을 읽지 못했습니다."}

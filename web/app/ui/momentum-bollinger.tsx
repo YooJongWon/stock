@@ -79,7 +79,7 @@ export default function MomentumBollinger({ watchlist, stale, failed }: {
     {sections.map(({ title, guide, columns, items }) => <section key={title} className="momentum-section">
       <h3>{title} · {items.length}종목</h3>
       <p className="momentum-muted">{guide}</p>
-      {items.length > 0 && <div className="momentum-table-wrap">
+      {items.length > 0 && <div className="momentum-table-wrap" role="region" aria-label={`${title} 종목 표`} tabIndex={0}>
         <table className="momentum-table" aria-label={title}>
           <thead><tr>{["종목", "종가", "하단 / 중심 / 상단", "상대 거래량", ...columns].map(label => <th key={label} scope="col">{label}</th>)}</tr></thead>
           <tbody>{items.map(item => <SetupRow item={item} key={item.ticker} />)}</tbody>

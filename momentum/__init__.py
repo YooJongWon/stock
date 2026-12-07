@@ -1,1 +1,1 @@
-"""Independent, research-gated MOMENTUM 10+ engine."""
+"""Daily Bollinger Band watchlist for US stocks."""

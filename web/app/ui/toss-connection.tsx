@@ -3,12 +3,12 @@
 import { useEffect, useEffectEvent, useRef, useState, type FormEvent } from "react";
 
 import type { MonthlyDashboardResult } from "./dashboard";
+import TabHeader from "./tab-header";
 import type { TossHolding, TossSnapshot } from "@/lib/toss";
 import { allocationTicker as tickerKey, MONTHLY_WEIGHT, type AllocationSettings } from "@/lib/monthly-allocation";
 import { holdingChartUrl } from "@/lib/tradingview";
 
 const refreshMs = 30_000;
-const koreaTime = new Intl.DateTimeFormat("ko-KR", { timeZone: "Asia/Seoul", dateStyle: "short", timeStyle: "medium" });
 
 export default function TossConnection({ momentum }: {
   momentum: MonthlyDashboardResult["monthly_momentum"];
@@ -118,18 +118,21 @@ export default function TossConnection({ momentum }: {
   }, [refreshing]);
 
   return (
-    <section className="portfolio-page" role="tabpanel" id="toss-panel" aria-labelledby="toss-tab">
-      <div className="portfolio-heading-row">
-        <div className="hero portfolio-hero">
-          <h1>토스</h1>
-          <p>토스증권 계좌 · 화면을 보는 동안 30초마다 자동 갱신</p>
-        </div>
-        {!needsAuth && (
+    <section className="portfolio-page toss-page">
+      <TabHeader title="토스"
+        description="토스증권 계좌의 보유 종목과 수익률을 확인합니다."
+        details={[
+          { label: "계좌 연결", value: needsAuth ? "인증 필요" : snapshot ? `${snapshot.accountCount}개 계좌` : error ? "조회 실패" : "조회 대기",
+            tone: error ? "warning" : undefined },
+          { label: "데이터 갱신 (한국 시간)", timestamp: snapshot?.checkedAt,
+            note: refreshing ? "화면을 보는 동안 30초마다 조회" : undefined },
+        ]}
+        action={!needsAuth && (
           <button className="portfolio-primary toss-refresh" type="button" disabled={busy} onClick={() => void checkConnection()}>
             {busy ? "조회 중…" : "새로고침"}
           </button>
         )}
-      </div>
+      />
 
       {needsAuth ? (
         <form className="portfolio-login" onSubmit={checkConnection}>
@@ -148,7 +151,6 @@ export default function TossConnection({ momentum }: {
           {error && <p className="portfolio-error" role="alert">{error}{snapshot && " 마지막으로 조회한 데이터를 표시합니다."}</p>}
           {snapshot ? (
             <>
-              <p className="toss-status" role="status">계좌 {snapshot.accountCount}개 · 마지막 조회 {koreaTime.format(new Date(snapshot.checkedAt))} (한국 시간)</p>
               <div className="portfolio-panel toss-overview">
                 <section aria-labelledby="toss-personal-return">
                   <div className="toss-overview-heading">

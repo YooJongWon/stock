@@ -1,8 +1,6 @@
 """Daily chart setups to review during the next US trading session."""
 from math import isfinite
 
-from momentum.features import session_windows
-
 from momentum.volume_profile import PROFILE_DAYS, short_term_profile
 
 VERSION = 2
@@ -23,6 +21,7 @@ def build_bollinger_watchlist(prices, members, reference, *, price_errors=False)
     if spy.empty or spy.index[-1] != reference:
         return result
 
+    expected_sessions = spy.index[-LOOKBACK:]
     for member in members:
         ticker = member['ticker']
         bars = prices.get(ticker)
@@ -30,7 +29,7 @@ def build_bollinger_watchlist(prices, members, reference, *, price_errors=False)
             result['missing'] += 1
             continue
         bars = bars.loc[bars.index <= reference].tail(LOOKBACK)
-        if len(bars) < LOOKBACK or bars.index[-1] != reference or not session_windows(bars, spy, lookback=LOOKBACK)[0].iloc[-1]:
+        if len(bars) < LOOKBACK or not bars.index.equals(expected_sessions):
             result['missing'] += 1
             continue
 
