@@ -84,7 +84,7 @@ def test_scheduled_repeat_skips_without_replacing_existing_result(isolated_publi
     result_file = isolated_publish / "latest-results.json"
     result_file.write_text(json.dumps({
         "status": "success", "data_date": REFERENCE_DATE, "saved": "old",
-        "monthly_momentum": {"reference_date": "2026-09-30"},
+        "monthly_momentum": {"reference_date": "2026-09-30", "ranking_rule_version": 2},
     }), encoding="utf-8")
 
     class MustNotRun:
