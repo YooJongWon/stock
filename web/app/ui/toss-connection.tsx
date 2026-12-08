@@ -10,6 +10,18 @@ import { allocationTicker as tickerKey, MONTHLY_WEIGHT, type AllocationSettings 
 import { holdingChartUrl } from "@/lib/tradingview";
 
 const refreshMs = 30_000;
+const accountSnapshotDate = new Intl.DateTimeFormat("ko-KR", {
+  timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit",
+});
+
+type MonthlyPerformanceRow = {
+  month_start: string;
+  currency: string;
+  opening_value: string | number;
+  latest_value: string | number;
+  opening_checked_at: string;
+  latest_checked_at: string;
+};
 
 export default function TossConnection({ momentum }: {
   momentum: MonthlyDashboardResult["monthly_momentum"];
@@ -21,6 +33,11 @@ export default function TossConnection({ momentum }: {
   const [snapshot, setSnapshot] = useState<TossSnapshot | null>(null);
   const [refreshing, setRefreshing] = useState(false);
   const [allocation, setAllocation] = useState<AllocationSettings | null>(null);
+  const [monthlyRows, setMonthlyRows] = useState<MonthlyPerformanceRow[] | null>(null);
+  const [monthlyLoading, setMonthlyLoading] = useState(false);
+  const [monthlyError, setMonthlyError] = useState("");
+  const monthlyDialog = useRef<HTMLDialogElement>(null);
+  const monthlyButton = useRef<HTMLButtonElement>(null);
   const confirmed = allocation?.confirmed;
   const capital = confirmed && confirmed.referenceDate === momentum?.reference_date ? confirmed.capitalCents / 100 : null;
   const inFlight = useRef(false);
@@ -81,6 +98,22 @@ export default function TossConnection({ momentum }: {
     } finally {
       inFlight.current = false;
       setBusy(false);
+    }
+  }
+
+  async function openMonthlyPerformance() {
+    monthlyDialog.current?.showModal();
+    setMonthlyLoading(true);
+    setMonthlyError("");
+    try {
+      const response = await fetch("/api/toss/monthly-performance", { cache: "no-store" });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data?.error ?? "월별 기록을 불러오지 못했습니다.");
+      setMonthlyRows(Array.isArray(data.months) ? data.months : []);
+    } catch (cause) {
+      setMonthlyError(cause instanceof Error ? cause.message : "월별 기록을 불러오지 못했습니다.");
+    } finally {
+      setMonthlyLoading(false);
     }
   }
 
@@ -156,7 +189,12 @@ export default function TossConnection({ momentum }: {
                 <section aria-labelledby="toss-personal-return">
                   <div className="toss-overview-heading">
                     <h2 id="toss-personal-return">내 수익률</h2>
-                    <span>전체 계좌 · 현재 보유 종목</span>
+                    <div className="toss-return-actions">
+                      <span>전체 계좌 · 현재 보유 종목</span>
+                      <button ref={monthlyButton} className="portfolio-secondary toss-monthly-button" type="button" onClick={() => void openMonthlyPerformance()}>
+                        월별 손익
+                      </button>
+                    </div>
                   </div>
                   {returns.length ? (
                     <>
@@ -312,6 +350,42 @@ export default function TossConnection({ momentum }: {
           ) : !error && <p className="toss-status" role="status">토스증권 계좌 조회 중…</p>}
         </>
       )}
+      <dialog ref={monthlyDialog} className="toss-monthly-dialog" aria-labelledby="toss-monthly-title"
+        onClose={() => monthlyButton.current?.focus({ preventScroll: true })}>
+        <header className="toss-monthly-dialog-header">
+          <div><span>USD ACCOUNT HISTORY</span><h2 id="toss-monthly-title">내 계좌 월별 손익</h2></div>
+          <button className="portfolio-secondary" type="button" onClick={() => monthlyDialog.current?.close()}>닫기</button>
+        </header>
+        <p className="toss-monthly-explanation">
+          달러 보유 종목 평가액과 달러 매수 가능액을 합산합니다. 각 월 첫 토스 조회 시점과 최근 조회 시점의 평가액 차이를 표시합니다.
+          입출금·실현손익·배당은 보정되지 않아 순수 투자수익과 다를 수 있으며, 기록은 이 기능 적용 후부터 쌓입니다.
+        </p>
+        {monthlyLoading ? <p className="toss-monthly-state" role="status">월별 기록을 불러오는 중…</p>
+          : monthlyError ? <p className="portfolio-error" role="alert">{monthlyError}</p>
+            : !monthlyRows?.length ? <p className="toss-monthly-state">저장된 월별 기록이 없습니다. 토스 계좌를 조회하면 해당 월부터 기록됩니다.</p>
+              : <div className="toss-monthly-table-wrap">
+                <table className="toss-monthly-table">
+                  <thead><tr><th scope="col">월</th><th scope="col">시작 조회일</th><th scope="col">최근 조회일</th><th scope="col">시작 평가액</th><th scope="col">최근 평가액</th><th scope="col">평가액 변화</th><th scope="col">변화율</th></tr></thead>
+                  <tbody>{monthlyRows.map((row) => {
+                    const opening = Number(row.opening_value);
+                    const latest = Number(row.latest_value);
+                    const change = latest - opening;
+                    const rate = opening > 0 ? change / opening : null;
+                    const amount = Number.isFinite(change) ? signedUsd.format(change) : "—";
+                    const returnLabel = rate !== null && Number.isFinite(rate) ? percent.format(rate) : "—";
+                    return <tr key={row.month_start}>
+                      <th scope="row">{row.month_start.slice(0, 7).replace("-", ".")}</th>
+                      <td>{accountSnapshotDate.format(new Date(row.opening_checked_at))}</td>
+                      <td>{accountSnapshotDate.format(new Date(row.latest_checked_at))}</td>
+                      <td>{Number.isFinite(opening) ? usd.format(opening) : "—"}</td>
+                      <td>{Number.isFinite(latest) ? usd.format(latest) : "—"}</td>
+                      <td className={change > 0 ? "positive" : change < 0 ? "negative" : undefined}>{amount}</td>
+                      <td className={change > 0 ? "positive" : change < 0 ? "negative" : undefined}>{returnLabel}</td>
+                    </tr>;
+                  })}</tbody>
+                </table>
+              </div>}
+      </dialog>
     </section>
   );
 }
