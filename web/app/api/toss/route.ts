@@ -3,11 +3,72 @@ import { createAllocationQuote, isValidPortfolioSession, PORTFOLIO_COOKIE_NAME, 
 
 import { fetchTossSnapshot, TossError, type TossSnapshot } from "@/lib/toss";
 import { allocationBalance } from "@/lib/monthly-allocation";
+import { supabaseRequest } from "@/lib/portfolio-supabase";
 
 export const runtime = "nodejs";
+const monthlyHistoryTable = "private_toss_monthly_performance";
 
 function reply(body: object, status = 200) {
   return NextResponse.json(body, { status, headers: { "Cache-Control": "private, no-store" } });
+}
+
+function monthInSeoul(timestamp: string) {
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: "Asia/Seoul", year: "numeric", month: "2-digit",
+  }).formatToParts(new Date(timestamp));
+  const year = parts.find((part) => part.type === "year")?.value;
+  const month = parts.find((part) => part.type === "month")?.value;
+  return year && month ? `${year}-${month}-01` : null;
+}
+
+function usdAmount(value: string | null | undefined) {
+  if (!value || !/^-?\d+(?:\.\d+)?$/.test(value)) return null;
+  const amount = Number(value);
+  return Number.isFinite(amount) ? amount : null;
+}
+
+function usdAccountValue(snapshot: TossSnapshot) {
+  if (!snapshot.accounts.length) return null;
+  let total = 0;
+  for (const account of snapshot.accounts) {
+    const cash = usdAmount(account.buyingPower?.find(({ currency }) => currency === "USD")?.amount);
+    if (cash === null) return null;
+    total += cash;
+    for (const holding of account.holdings.filter(({ currency }) => currency === "USD")) {
+      const value = usdAmount(holding.value);
+      if (value === null) return null;
+      total += value;
+    }
+  }
+  return Number.isFinite(total) ? total : null;
+}
+
+async function recordMonthlyPerformance(snapshot: TossSnapshot) {
+  const monthStart = monthInSeoul(snapshot.checkedAt);
+  const totalUsd = usdAccountValue(snapshot);
+  if (!monthStart || totalUsd === null) return;
+
+  const opening = {
+    month_start: monthStart,
+    currency: "USD",
+    opening_value: totalUsd,
+    latest_value: totalUsd,
+    opening_checked_at: snapshot.checkedAt,
+    latest_checked_at: snapshot.checkedAt,
+  };
+  await supabaseRequest(`${monthlyHistoryTable}?on_conflict=month_start`, {
+    method: "POST",
+    headers: { Prefer: "resolution=ignore-duplicates,return=minimal" },
+    body: JSON.stringify([opening]),
+  });
+  await supabaseRequest(
+    `${monthlyHistoryTable}?month_start=eq.${monthStart}&latest_checked_at=lt.${encodeURIComponent(snapshot.checkedAt)}`,
+    {
+      method: "PATCH",
+      headers: { Prefer: "return=minimal" },
+      body: JSON.stringify({ latest_value: totalUsd, latest_checked_at: snapshot.checkedAt }),
+    },
+  );
 }
 
 export async function GET(request: NextRequest) {
@@ -19,7 +80,10 @@ export async function GET(request: NextRequest) {
   }
 
   const rankingDate = request.nextUrl.searchParams.get("allocation");
-  function snapshotReply(snapshot: TossSnapshot) {
+  async function snapshotReply(snapshot: TossSnapshot) {
+    // Historical snapshots are best-effort so an unconfigured history table
+    // does not block the live Toss account view.
+    await recordMonthlyPerformance(snapshot).catch(() => undefined);
     if (!rankingDate || !/^\d{4}-\d{2}-\d{2}$/.test(rankingDate)) return reply(snapshot);
     const balance = allocationBalance(snapshot);
     if (!balance) return reply({ error: "달러 매수 가능 금액이나 보유 종목 평가액이 일부 누락됐습니다. 다시 조회해 주세요." }, 502);
@@ -48,13 +112,13 @@ export async function GET(request: NextRequest) {
       }
       const data = await response.json();
       if (!response.ok) throw new TossError(data?.upstreamStatus ?? response.status);
-      return snapshotReply(data);
+      return await snapshotReply(data);
     }
 
     if (!clientId || !clientSecret) {
       return reply({ error: "토스증권 API 키가 서버에 설정되지 않았습니다." }, 503);
     }
-    return snapshotReply(await fetchTossSnapshot(clientId, clientSecret));
+    return await snapshotReply(await fetchTossSnapshot(clientId, clientSecret));
   } catch (error) {
     if (error instanceof TossError) {
       if (error.status === 403) {

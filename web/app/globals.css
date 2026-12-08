@@ -622,6 +622,23 @@ body,.portfolio-page{font-variant-numeric:tabular-nums lining-nums;font-feature-
   margin-bottom: 12px;
 }
 .toss-overview-heading h2 { margin: 0; font-size: 17px; }
+.toss-return-actions { display:flex; align-items:center; gap:10px; }
+.toss-monthly-button { padding:6px 9px; font-size:10px; white-space:nowrap; }
+.toss-monthly-dialog { box-sizing:border-box; width:min(48rem,calc(100% - 1.5rem)); max-height:85dvh; overflow:auto; overscroll-behavior:contain; border:1px solid #344354; border-radius:15px; background:#101722; color:var(--text); padding:20px; box-shadow:0 20px 64px #000b; }
+.toss-monthly-dialog::backdrop { background:#02060bcc; backdrop-filter:blur(4px); }
+.toss-monthly-dialog-header { display:flex; align-items:center; justify-content:space-between; gap:14px; padding-bottom:14px; border-bottom:1px solid var(--line); }
+.toss-monthly-dialog-header>div { display:grid; gap:4px; }
+.toss-monthly-dialog-header span { color:#8ca6bd; font:700 9px "Segoe UI",Arial,sans-serif; letter-spacing:.08em; }
+.toss-monthly-dialog-header h2 { margin:0; font-size:19px; }
+.toss-monthly-explanation,.toss-monthly-state { color:var(--muted); font-size:10px; line-height:1.7; }
+.toss-monthly-table-wrap { overflow:auto; border:1px solid #243141; border-radius:9px; }
+.toss-monthly-table { width:100%; min-width:600px; border-collapse:collapse; text-align:right; }
+.toss-monthly-table th,.toss-monthly-table td { padding:11px 12px; border-bottom:1px solid #202d3a; white-space:nowrap; font-size:10px; }
+.toss-monthly-table thead th { background:#151f2b; color:#92a3b5; font-weight:600; }
+.toss-monthly-table th:first-child,.toss-monthly-table td:first-child { text-align:left; }
+.toss-monthly-table tbody th { color:#d8e2ec; }
+.toss-monthly-table .positive { color:var(--mint); }
+.toss-monthly-table .negative { color:var(--red); }
 .toss-overview-heading span,
 .toss-overview-note { color: #a8b8ca; font-size: 12px; line-height: 1.55; }
 .toss-overview-note { margin: 9px 0 0; }
