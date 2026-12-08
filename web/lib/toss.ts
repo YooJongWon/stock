@@ -77,7 +77,9 @@ export type TossTransaction = {
   transactionType: string;
   currency: string;
   amount: string;
+  netAmount: string | null;
   settlementDate: string;
+  isCancellation: boolean;
 };
 
 export async function fetchTossSnapshot(clientId: string, clientSecret: string): Promise<TossSnapshot> {
@@ -138,13 +140,20 @@ export async function fetchTossUsdTransactions(
       for (const item of items) {
         if (typeof item?.transactionType !== "string" || typeof item?.currency !== "string" ||
             typeof item?.settlementDate !== "string") throw new Error("Invalid transaction item");
-        const amount = item.amount ?? item.netAmount;
-        if (typeof amount !== "string" || !/^\d+(?:\.\d+)?$/.test(amount)) throw new Error("Invalid transaction amount");
-        if (!item.isCancellation) all.push({
+        const rawAmount = item.amount;
+        if (typeof rawAmount !== "string" || !/^\d+(?:\.\d+)?$/.test(rawAmount)) throw new Error("Invalid transaction amount");
+        const amount = item.netAmount ?? rawAmount;
+        if (amount !== null && (typeof amount !== "string" || !/^\d+(?:\.\d+)?$/.test(amount))) {
+          throw new Error("Invalid transaction amount");
+        }
+        if (typeof item.isCancellation !== "boolean") throw new Error("Invalid cancellation flag");
+        all.push({
           transactionType: item.transactionType,
           currency: item.currency,
-          amount,
+          amount: rawAmount,
+          netAmount: amount,
           settlementDate: item.settlementDate,
+          isCancellation: item.isCancellation,
         });
       }
       const next = result?.nextCursor ?? result?.pagination?.nextCursor ?? result?.nextPageToken;
