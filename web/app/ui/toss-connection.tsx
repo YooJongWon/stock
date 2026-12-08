@@ -21,6 +21,7 @@ type MonthlyPerformanceRow = {
   latest_value: string | number;
   opening_checked_at: string;
   latest_checked_at: string;
+  adjusted?: { status: "adjusted" | "incomplete" | "unavailable"; profitLoss?: number; returnRate?: number | null; netExternalFlow?: number };
 };
 
 export default function TossConnection({ momentum }: {
@@ -357,30 +358,36 @@ export default function TossConnection({ momentum }: {
           <button className="portfolio-secondary" type="button" onClick={() => monthlyDialog.current?.close()}>닫기</button>
         </header>
         <p className="toss-monthly-explanation">
-          달러 보유 종목 평가액과 달러 매수 가능액을 합산합니다. 각 월 첫 토스 조회 시점과 최근 조회 시점의 평가액 차이를 표시합니다.
-          입출금·실현손익·배당은 보정되지 않아 순수 투자수익과 다를 수 있으며, 기록은 이 기능 적용 후부터 쌓입니다.
+          달러 보유 종목 평가액과 달러 매수 가능액의 변화를 입금·출금·환전 흐름으로 보정하고, 흐름 시점을 반영한 Modified Dietz 수익률을 표시합니다. 매수·매도·배당·수수료는 계좌 가치에 반영됩니다.
+          월별 시작점은 그 달 첫 조회 시점이며 거래내역은 결제일 기준이라 일중 입출금은 날짜 단위로 계산됩니다. 증권 이관이나 거래내역 조회 실패 시 손익을 산출하지 않습니다. 기록은 이 기능 적용 후부터 쌓입니다.
         </p>
         {monthlyLoading ? <p className="toss-monthly-state" role="status">월별 기록을 불러오는 중…</p>
           : monthlyError ? <p className="portfolio-error" role="alert">{monthlyError}</p>
             : !monthlyRows?.length ? <p className="toss-monthly-state">저장된 월별 기록이 없습니다. 토스 계좌를 조회하면 해당 월부터 기록됩니다.</p>
               : <div className="toss-monthly-table-wrap">
                 <table className="toss-monthly-table">
-                  <thead><tr><th scope="col">월</th><th scope="col">시작 조회일</th><th scope="col">최근 조회일</th><th scope="col">시작 평가액</th><th scope="col">최근 평가액</th><th scope="col">평가액 변화</th><th scope="col">변화율</th></tr></thead>
+                  <thead><tr><th scope="col">월</th><th scope="col">시작 조회일</th><th scope="col">최근 조회일</th><th scope="col">시작 평가액</th><th scope="col">최근 평가액</th><th scope="col">입출금 보정 손익</th><th scope="col">수익률</th></tr></thead>
                   <tbody>{monthlyRows.map((row) => {
                     const opening = Number(row.opening_value);
                     const latest = Number(row.latest_value);
                     const change = latest - opening;
-                    const rate = opening > 0 ? change / opening : null;
-                    const amount = Number.isFinite(change) ? signedUsd.format(change) : "—";
-                    const returnLabel = rate !== null && Number.isFinite(rate) ? percent.format(rate) : "—";
+                    const adjusted = row.adjusted;
+                    const amount = adjusted?.status === "adjusted" && Number.isFinite(adjusted.profitLoss)
+                      ? signedUsd.format(adjusted.profitLoss!) : "—";
+                    const returnLabel = adjusted?.status === "adjusted" && adjusted.returnRate !== null && Number.isFinite(adjusted.returnRate)
+                      ? percent.format(adjusted.returnRate!) : "—";
                     return <tr key={row.month_start}>
                       <th scope="row">{row.month_start.slice(0, 7).replace("-", ".")}</th>
                       <td>{accountSnapshotDate.format(new Date(row.opening_checked_at))}</td>
                       <td>{accountSnapshotDate.format(new Date(row.latest_checked_at))}</td>
                       <td>{Number.isFinite(opening) ? usd.format(opening) : "—"}</td>
                       <td>{Number.isFinite(latest) ? usd.format(latest) : "—"}</td>
-                      <td className={change > 0 ? "positive" : change < 0 ? "negative" : undefined}>{amount}</td>
-                      <td className={change > 0 ? "positive" : change < 0 ? "negative" : undefined}>{returnLabel}</td>
+                      <td className={adjusted?.status === "adjusted" ? (adjusted.profitLoss! < 0 ? "negative" : "positive") : undefined}>
+                        {adjusted?.status === "adjusted" ? amount : adjusted?.status === "incomplete" ? "계산 불가 · 이관 거래" : "거래내역 확인 불가"}
+                        {adjusted?.status === "adjusted" && adjusted.netExternalFlow ? <small>순입출금 {signedUsd.format(adjusted.netExternalFlow)}</small>
+                          : adjusted?.status !== "adjusted" ? <small>단순 평가액 변화 {signedUsd.format(change)}</small> : null}
+                      </td>
+                      <td className={adjusted?.status === "adjusted" && adjusted.returnRate !== null && adjusted.returnRate! < 0 ? "negative" : "positive"}>{returnLabel}</td>
                     </tr>;
                   })}</tbody>
                 </table>

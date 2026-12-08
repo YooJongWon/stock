@@ -70,7 +70,14 @@ export type TossBuyingPower = {
 export type TossSnapshot = {
   accountCount: number;
   checkedAt: string;
-  accounts: { holdings: TossHolding[]; buyingPower?: TossBuyingPower[] }[];
+  accounts: { accountSeq: number; holdings: TossHolding[]; buyingPower?: TossBuyingPower[] }[];
+};
+
+export type TossTransaction = {
+  transactionType: string;
+  currency: string;
+  amount: string;
+  settlementDate: string;
 };
 
 export async function fetchTossSnapshot(clientId: string, clientSecret: string): Promise<TossSnapshot> {
@@ -90,6 +97,7 @@ export async function fetchTossSnapshot(clientId: string, clientSecret: string):
     const items: unknown = result?.items;
     if (!Array.isArray(items)) throw new Error("Invalid holdings response");
     return {
+      accountSeq: account.accountSeq,
       buyingPower,
       holdings: items.map((item) => ({
         symbol: item.symbol,
@@ -106,6 +114,47 @@ export async function fetchTossSnapshot(clientId: string, clientSecret: string):
   }));
 
   return { accountCount: accounts.length, checkedAt: new Date().toISOString(), accounts: holdings };
+}
+
+export async function fetchTossUsdTransactions(
+  clientId: string,
+  clientSecret: string,
+  from: string,
+  to: string,
+): Promise<TossTransaction[]> {
+  const token = await getToken(clientId, clientSecret);
+  const accounts = await readResult("/api/v1/accounts", token);
+  if (!Array.isArray(accounts)) throw new Error("Invalid accounts response");
+  const all: TossTransaction[] = [];
+  for (const account of accounts) {
+    if (!Number.isSafeInteger(account?.accountSeq) || account.accountSeq < 1) throw new Error("Invalid account selector");
+    let cursor: string | undefined;
+    for (let page = 0; page < 100; page += 1) {
+      const query = new URLSearchParams({ from, to, limit: "100" });
+      if (cursor) query.set("cursor", cursor);
+      const result = await readResult(`/api/v1/transactions?${query}`, token, String(account.accountSeq));
+      const items = result?.items ?? result?.transactions;
+      if (!Array.isArray(items)) throw new Error("Invalid transaction response");
+      for (const item of items) {
+        if (typeof item?.transactionType !== "string" || typeof item?.currency !== "string" ||
+            typeof item?.settlementDate !== "string") throw new Error("Invalid transaction item");
+        const amount = item.amount ?? item.netAmount;
+        if (typeof amount !== "string" || !/^\d+(?:\.\d+)?$/.test(amount)) throw new Error("Invalid transaction amount");
+        if (!item.isCancellation) all.push({
+          transactionType: item.transactionType,
+          currency: item.currency,
+          amount,
+          settlementDate: item.settlementDate,
+        });
+      }
+      const next = result?.nextCursor ?? result?.pagination?.nextCursor ?? result?.nextPageToken;
+      const hasMore = result?.hasNext === true || result?.hasMore === true || Boolean(next);
+      if (!hasMore) break;
+      if (typeof next !== "string" || !next || page === 99) throw new Error("Incomplete transaction history");
+      cursor = next;
+    }
+  }
+  return all;
 }
 
 async function readBuyingPower(token: Token, account: string, currency: TossBuyingPower["currency"]): Promise<TossBuyingPower> {

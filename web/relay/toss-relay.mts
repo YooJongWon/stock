@@ -1,6 +1,6 @@
 import { createHash, timingSafeEqual } from "node:crypto";
 import { createServer } from "node:http";
-import { fetchTossSnapshot, TossError, type TossSnapshot } from "../lib/toss.ts";
+import { fetchTossSnapshot, fetchTossUsdTransactions, TossError, type TossSnapshot } from "../lib/toss.ts";
 
 const { TOSS_CLIENT_ID: clientId, TOSS_CLIENT_SECRET: clientSecret, TOSS_RELAY_SECRET: secret } = process.env;
 if (!clientId || !clientSecret || !secret || secret.length < 32) {
@@ -16,10 +16,19 @@ createServer(async (request, response) => {
     response.writeHead(status, { "Content-Type": "application/json", "Cache-Control": "private, no-store" });
     response.end(JSON.stringify(body));
   };
-  if (request.method !== "GET" || request.url !== "/snapshot") return reply(404, {});
+  const url = new URL(request.url ?? "/", "http://localhost");
+  if (request.method !== "GET" || !["/snapshot", "/transactions"].includes(url.pathname)) return reply(404, {});
   if (!timingSafeEqual(expected, digest(request.headers.authorization ?? ""))) return reply(401, {});
 
   try {
+    if (url.pathname === "/transactions") {
+      const from = url.searchParams.get("from") ?? "";
+      const to = url.searchParams.get("to") ?? "";
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(from) || !/^\d{4}-\d{2}-\d{2}$/.test(to) || from > to) {
+        return reply(400, {});
+      }
+      return reply(200, { transactions: await fetchTossUsdTransactions(clientId, clientSecret, from, to) });
+    }
     pending ??= fetchTossSnapshot(clientId, clientSecret).finally(() => { pending = undefined; });
     reply(200, await pending);
   } catch (error) {
