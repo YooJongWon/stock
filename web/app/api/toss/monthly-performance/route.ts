@@ -27,12 +27,15 @@ function adjustedResult(row: Record<string, unknown>, transactions: TossTransact
   let netExternalFlow = 0;
   let weightedFlows = 0;
   let unsupported = false;
+  let transactionCount = 0;
+  let externalFlowCount = 0;
   const firstDay = Date.parse(`${from}T00:00:00Z`);
   const lastDay = Date.parse(`${to}T00:00:00Z`);
   const periodDays = Math.max(1, (lastDay - firstDay) / 86_400_000);
   for (const transaction of transactions) {
     if (transaction.currency !== "USD" || transaction.settlementDate.slice(0, 10) < from || transaction.settlementDate.slice(0, 10) > to) continue;
-    const amount = Number(transaction.amount);
+    transactionCount += 1;
+    const amount = Number(transaction.netAmount ?? transaction.amount);
     if (!Number.isFinite(amount)) { unsupported = true; continue; }
     let flow = 0;
     switch (transaction.transactionType) {
@@ -42,17 +45,22 @@ function adjustedResult(row: Record<string, unknown>, transactions: TossTransact
       case "BUY": case "SELL": case "DIVIDEND": case "INTEREST": case "FEE": break;
       default: unsupported = true;
     }
+    if (flow && transaction.isCancellation) flow *= -1;
     if (flow) {
+      externalFlowCount += 1;
       netExternalFlow += flow;
       const flowDay = Date.parse(`${transaction.settlementDate.slice(0, 10)}T00:00:00Z`);
       const weight = Math.max(0, Math.min(1, (lastDay - flowDay) / (periodDays * 86_400_000)));
       weightedFlows += flow * weight;
     }
   }
-  if (unsupported) return { status: "incomplete" };
+  if (unsupported) return { status: "incomplete", transactionCount };
   const profitLoss = latest - opening - netExternalFlow;
   const dietzCapital = opening + weightedFlows;
-  return { status: "adjusted", netExternalFlow, profitLoss, returnRate: dietzCapital > 0 ? profitLoss / dietzCapital : null };
+  return {
+    status: "adjusted", transactionCount, externalFlowCount, netExternalFlow, profitLoss,
+    returnRate: dietzCapital > 0 ? profitLoss / dietzCapital : null,
+  };
 }
 
 async function transactionHistory(from: string, to: string) {

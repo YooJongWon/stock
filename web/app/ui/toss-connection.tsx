@@ -21,7 +21,7 @@ type MonthlyPerformanceRow = {
   latest_value: string | number;
   opening_checked_at: string;
   latest_checked_at: string;
-  adjusted?: { status: "adjusted" | "incomplete" | "unavailable"; profitLoss?: number; returnRate?: number | null; netExternalFlow?: number };
+  adjusted?: { status: "adjusted" | "incomplete" | "unavailable"; profitLoss?: number; returnRate?: number | null; netExternalFlow?: number; transactionCount?: number; externalFlowCount?: number };
 };
 
 export default function TossConnection({ momentum }: {
@@ -384,8 +384,9 @@ export default function TossConnection({ momentum }: {
                       <td>{Number.isFinite(latest) ? usd.format(latest) : "—"}</td>
                       <td className={adjusted?.status === "adjusted" ? (adjusted.profitLoss! < 0 ? "negative" : "positive") : undefined}>
                         {adjusted?.status === "adjusted" ? amount : adjusted?.status === "incomplete" ? "계산 불가 · 이관 거래" : "거래내역 확인 불가"}
-                        {adjusted?.status === "adjusted" && adjusted.netExternalFlow ? <small>순입출금 {signedUsd.format(adjusted.netExternalFlow)}</small>
-                          : adjusted?.status !== "adjusted" ? <small>단순 평가액 변화 {signedUsd.format(change)}</small> : null}
+                        {adjusted?.status === "adjusted"
+                          ? <small>USD 거래 {adjusted.transactionCount ?? 0}건 · 순입출금 {signedUsd.format(adjusted.netExternalFlow ?? 0)}</small>
+                          : <small>단순 평가액 변화 {signedUsd.format(change)}</small>}
                       </td>
                       <td className={adjusted?.status === "adjusted" && adjusted.returnRate !== null && adjusted.returnRate! < 0 ? "negative" : "positive"}>{returnLabel}</td>
                     </tr>;
