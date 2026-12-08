@@ -23,7 +23,11 @@ function adjustedResult(row: Record<string, unknown>, transactions: TossTransact
   const to = seoulDate(String(row.latest_checked_at));
   const opening = Number(row.opening_value);
   const latest = Number(row.latest_value);
-  if (!from || !to || !Number.isFinite(opening) || !Number.isFinite(latest)) return { status: "unavailable" };
+  const openingTime = Date.parse(String(row.opening_checked_at));
+  const latestTime = Date.parse(String(row.latest_checked_at));
+  if (!from || !to || !Number.isFinite(opening) || !Number.isFinite(latest) || !Number.isFinite(openingTime) || !Number.isFinite(latestTime)) {
+    return { status: "unavailable" };
+  }
   let netExternalFlow = 0;
   let weightedFlows = 0;
   let unsupported = false;
@@ -54,6 +58,7 @@ function adjustedResult(row: Record<string, unknown>, transactions: TossTransact
       weightedFlows += flow * weight;
     }
   }
+  if (openingTime === latestTime) return { status: "collecting", transactionCount };
   if (unsupported) return { status: "incomplete", transactionCount };
   const profitLoss = latest - opening - netExternalFlow;
   const dietzCapital = opening + weightedFlows;

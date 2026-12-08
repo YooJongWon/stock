@@ -21,7 +21,7 @@ type MonthlyPerformanceRow = {
   latest_value: string | number;
   opening_checked_at: string;
   latest_checked_at: string;
-  adjusted?: { status: "adjusted" | "incomplete" | "unavailable"; profitLoss?: number; returnRate?: number | null; netExternalFlow?: number; transactionCount?: number; externalFlowCount?: number };
+  adjusted?: { status: "adjusted" | "incomplete" | "unavailable" | "collecting"; profitLoss?: number; returnRate?: number | null; netExternalFlow?: number; transactionCount?: number; externalFlowCount?: number };
 };
 
 export default function TossConnection({ momentum }: {
@@ -359,7 +359,7 @@ export default function TossConnection({ momentum }: {
         </header>
         <p className="toss-monthly-explanation">
           달러 보유 종목 평가액과 달러 매수 가능액의 변화를 입금·출금·환전 흐름으로 보정하고, 흐름 시점을 반영한 Modified Dietz 수익률을 표시합니다. 매수·매도·배당·수수료는 계좌 가치에 반영됩니다.
-          월별 시작점은 그 달 첫 조회 시점이며 거래내역은 결제일 기준이라 일중 입출금은 날짜 단위로 계산됩니다. 증권 이관이나 거래내역 조회 실패 시 손익을 산출하지 않습니다. 기록은 이 기능 적용 후부터 쌓입니다.
+          월별 시작점은 그 달 첫 조회 시점이며 첫 조회는 기준점으로만 저장합니다. 거래내역은 결제일 기준이라 일중 입출금은 날짜 단위로 계산됩니다. 증권 이관이나 거래내역 조회 실패 시 손익을 산출하지 않습니다. 과거 월의 평가액은 소급 저장되지 않습니다.
         </p>
         {monthlyLoading ? <p className="toss-monthly-state" role="status">월별 기록을 불러오는 중…</p>
           : monthlyError ? <p className="portfolio-error" role="alert">{monthlyError}</p>
@@ -383,10 +383,13 @@ export default function TossConnection({ momentum }: {
                       <td>{Number.isFinite(opening) ? usd.format(opening) : "—"}</td>
                       <td>{Number.isFinite(latest) ? usd.format(latest) : "—"}</td>
                       <td className={adjusted?.status === "adjusted" ? (adjusted.profitLoss! < 0 ? "negative" : "positive") : undefined}>
-                        {adjusted?.status === "adjusted" ? amount : adjusted?.status === "incomplete" ? "계산 불가 · 이관 거래" : "거래내역 확인 불가"}
+                        {adjusted?.status === "adjusted" ? amount
+                          : adjusted?.status === "incomplete" ? "계산 불가 · 이관 거래"
+                            : adjusted?.status === "collecting" ? "기준 기록 대기" : "거래내역 확인 불가"}
                         {adjusted?.status === "adjusted"
                           ? <small>USD 거래 {adjusted.transactionCount ?? 0}건 · 순입출금 {signedUsd.format(adjusted.netExternalFlow ?? 0)}</small>
-                          : <small>단순 평가액 변화 {signedUsd.format(change)}</small>}
+                          : adjusted?.status === "collecting" ? <small>첫 조회값을 기준으로 저장했습니다 · USD 거래 {adjusted.transactionCount ?? 0}건</small>
+                            : <small>단순 평가액 변화 {signedUsd.format(change)}</small>}
                       </td>
                       <td className={adjusted?.status === "adjusted" && adjusted.returnRate !== null && adjusted.returnRate! < 0 ? "negative" : "positive"}>{returnLabel}</td>
                     </tr>;
