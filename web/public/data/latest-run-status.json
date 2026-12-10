@@ -1,9 +1,9 @@
 {
   "status": "success",
-  "attempted_at": "2026-12-09T22:00:54.346116+00:00",
-  "reference_date": "2026-12-09",
+  "attempted_at": "2026-12-10T22:00:48.645061+00:00",
+  "reference_date": "2026-12-10",
   "market_session": {
-    "date": "2026-12-10",
+    "date": "2026-12-11",
     "kind": "regular",
     "close_et": "16:00"
   },
