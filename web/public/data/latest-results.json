@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "status": "success",
-  "last_successful_run_at": "2026-12-17T22:01:03.476030+00:00",
-  "data_date": "2026-12-17",
+  "last_successful_run_at": "2026-12-18T22:00:58.311724+00:00",
+  "data_date": "2026-12-18",
   "spy_regime": "RISK_OFF",
-  "spy_reference_date": "2026-12-17",
+  "spy_reference_date": "2026-12-18",
   "monthly_momentum": {
     "reference_date": "2026-11-30",
     "ranking_rule_version": 3,
@@ -154,23 +154,23 @@
       ]
     },
     "daily_risk": {
-      "reference_date": "2026-12-17",
+      "reference_date": "2026-12-18",
       "start_date": "2026-12-01",
       "items": {
         "KOD": {
-          "status": "normal",
-          "drawdown_pct": 0.0,
-          "rebalance_return_pct": 13.7056
+          "status": "warning",
+          "drawdown_pct": -9.9107,
+          "rebalance_return_pct": 2.4366
         },
         "SYRE": {
           "status": "normal",
-          "drawdown_pct": 0.0,
-          "rebalance_return_pct": 4.3823
+          "drawdown_pct": -3.7821,
+          "rebalance_return_pct": 0.4345
         },
         "ETON": {
           "status": "normal",
-          "drawdown_pct": -2.5083,
-          "rebalance_return_pct": 8.4142
+          "drawdown_pct": 0.0,
+          "rebalance_return_pct": 14.07
         },
         "LIND": {
           "status": "normal",
@@ -184,92 +184,93 @@
         },
         "CBRL": {
           "status": "severe",
-          "drawdown_pct": -16.5971,
-          "rebalance_return_pct": -14.8996
+          "drawdown_pct": -15.7627,
+          "rebalance_return_pct": -14.0482
         },
         "GKOS": {
           "status": "normal",
-          "drawdown_pct": -2.9392,
-          "rebalance_return_pct": -0.6856
+          "drawdown_pct": -1.092,
+          "rebalance_return_pct": 1.2045
         },
         "KNSA": {
           "status": "normal",
-          "drawdown_pct": -5.9428,
-          "rebalance_return_pct": 2.5465
+          "drawdown_pct": -4.9058,
+          "rebalance_return_pct": 3.6771
         },
         "FIGS": {
           "status": "normal",
-          "drawdown_pct": -3.0621,
-          "rebalance_return_pct": -2.6362
+          "drawdown_pct": 0.0,
+          "rebalance_return_pct": 0.4394
         },
         "SN": {
           "status": "normal",
-          "drawdown_pct": -5.9759,
-          "rebalance_return_pct": 5.2667
+          "drawdown_pct": -4.2425,
+          "rebalance_return_pct": 7.2073
         }
       }
     },
     "company_risk": {
-      "checked_at": "2026-12-17T22:00:50.958367+00:00",
-      "price_date": "2026-12-17",
+      "checked_at": "2026-12-18T22:00:44.292006+00:00",
+      "price_date": "2026-12-18",
       "price_context": {
         "KOD": {
-          "daily_return_pct": 1.25,
-          "spy_change": 3.3,
-          "sector_change": 0.83
+          "daily_return_pct": -9.91,
+          "spy_change": 1.15,
+          "sector_change": 0.13
         },
         "SYRE": {
-          "daily_return_pct": 4.32,
-          "spy_change": 3.3,
-          "sector_change": 0.83
+          "daily_return_pct": -3.78,
+          "spy_change": 1.15,
+          "sector_change": 0.13
         },
         "ETON": {
-          "daily_return_pct": 5.55,
-          "spy_change": 3.3,
-          "sector_change": 0.83
+          "daily_return_pct": 5.22,
+          "spy_change": 1.15,
+          "sector_change": 0.13
         },
         "LIND": {
-          "daily_return_pct": 0.07,
-          "spy_change": 3.3,
-          "sector_change": 1.79
+          "daily_return_pct": 0.0,
+          "spy_change": 1.15,
+          "sector_change": 2.0
         },
         "SLN": {
-          "daily_return_pct": -0.1,
-          "spy_change": 3.3,
-          "sector_change": 0.83
+          "daily_return_pct": 0.0,
+          "spy_change": 1.15,
+          "sector_change": 0.13
         },
         "CBRL": {
-          "daily_return_pct": 3.9,
-          "spy_change": 3.3,
-          "sector_change": 1.79
+          "daily_return_pct": 1.0,
+          "spy_change": 1.15,
+          "sector_change": 2.0
         },
         "GKOS": {
-          "daily_return_pct": -2.1,
-          "spy_change": 3.3,
-          "sector_change": 0.83
+          "daily_return_pct": 1.9,
+          "spy_change": 1.15,
+          "sector_change": 0.13
         },
         "KNSA": {
-          "daily_return_pct": 0.16,
-          "spy_change": 3.3,
-          "sector_change": 0.83
+          "daily_return_pct": 1.1,
+          "spy_change": 1.15,
+          "sector_change": 0.13
         },
         "FIGS": {
-          "daily_return_pct": -1.55,
-          "spy_change": 3.3,
-          "sector_change": 1.79
+          "daily_return_pct": 3.16,
+          "spy_change": 1.15,
+          "sector_change": 2.0
         },
         "SN": {
-          "daily_return_pct": 2.39,
-          "spy_change": 3.3,
-          "sector_change": 1.79
+          "daily_return_pct": 1.84,
+          "spy_change": 1.15,
+          "sector_change": 2.0
         }
       },
       "items": {
         "KOD": {
-          "status": "observe",
+          "status": "watch",
           "details": [
-            "리밸런싱 이후 고점 대비 +0.00%.",
-            "당일 +1.25% · SPY 대비 -2.05%p · 섹터 ETF 대비 +0.42%p.",
+            "리밸런싱 이후 고점 대비 -9.91%.",
+            "당일 -9.91% · SPY 대비 -11.06%p · 섹터 ETF 대비 -10.04%p.",
+            "확인된 공시에서 하락 원인을 특정할 수 없습니다.",
             "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다."
           ],
           "evidence": []
@@ -277,8 +278,9 @@
         "SYRE": {
           "status": "observe",
           "details": [
-            "리밸런싱 이후 고점 대비 +0.00%.",
-            "당일 +4.32% · SPY 대비 +1.02%p · 섹터 ETF 대비 +3.49%p.",
+            "리밸런싱 이후 고점 대비 -3.78%.",
+            "당일 -3.78% · SPY 대비 -4.93%p · 섹터 ETF 대비 -3.91%p.",
+            "확인된 공시에서 하락 원인을 특정할 수 없습니다.",
             "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다."
           ],
           "evidence": []
@@ -286,8 +288,8 @@
         "ETON": {
           "status": "observe",
           "details": [
-            "리밸런싱 이후 고점 대비 -2.51%.",
-            "당일 +5.55% · SPY 대비 +2.25%p · 섹터 ETF 대비 +4.72%p.",
+            "리밸런싱 이후 고점 대비 +0.00%.",
+            "당일 +5.22% · SPY 대비 +4.07%p · 섹터 ETF 대비 +5.09%p.",
             "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다."
           ],
           "evidence": []
@@ -296,7 +298,7 @@
           "status": "watch",
           "details": [
             "리밸런싱 이후 고점 대비 -0.30%.",
-            "당일 +0.07% · SPY 대비 -3.23%p · 섹터 ETF 대비 -1.72%p."
+            "당일 +0.00% · SPY 대비 -1.15%p · 섹터 ETF 대비 -2.00%p."
           ],
           "evidence": [
             {
@@ -319,8 +321,7 @@
           "status": "observe",
           "details": [
             "리밸런싱 이후 고점 대비 -0.60%.",
-            "당일 -0.10% · SPY 대비 -3.40%p · 섹터 ETF 대비 -0.93%p.",
-            "확인된 공시에서 하락 원인을 특정할 수 없습니다.",
+            "당일 +0.00% · SPY 대비 -1.15%p · 섹터 ETF 대비 -0.13%p.",
             "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다."
           ],
           "evidence": []
@@ -328,8 +329,8 @@
         "CBRL": {
           "status": "watch",
           "details": [
-            "리밸런싱 이후 고점 대비 -16.60%.",
-            "당일 +3.90% · SPY 대비 +0.60%p · 섹터 ETF 대비 +2.11%p."
+            "리밸런싱 이후 고점 대비 -15.76%.",
+            "당일 +1.00% · SPY 대비 -0.15%p · 섹터 ETF 대비 -1.00%p."
           ],
           "evidence": [
             {
@@ -354,9 +355,8 @@
         "GKOS": {
           "status": "observe",
           "details": [
-            "리밸런싱 이후 고점 대비 -2.94%.",
-            "당일 -2.10% · SPY 대비 -5.40%p · 섹터 ETF 대비 -2.93%p.",
-            "확인된 공시에서 하락 원인을 특정할 수 없습니다.",
+            "리밸런싱 이후 고점 대비 -1.09%.",
+            "당일 +1.90% · SPY 대비 +0.75%p · 섹터 ETF 대비 +1.77%p.",
             "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다."
           ],
           "evidence": []
@@ -364,8 +364,8 @@
         "KNSA": {
           "status": "observe",
           "details": [
-            "리밸런싱 이후 고점 대비 -5.94%.",
-            "당일 +0.16% · SPY 대비 -3.14%p · 섹터 ETF 대비 -0.67%p.",
+            "리밸런싱 이후 고점 대비 -4.91%.",
+            "당일 +1.10% · SPY 대비 -0.05%p · 섹터 ETF 대비 +0.97%p.",
             "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다."
           ],
           "evidence": []
@@ -373,9 +373,8 @@
         "FIGS": {
           "status": "observe",
           "details": [
-            "리밸런싱 이후 고점 대비 -3.06%.",
-            "당일 -1.55% · SPY 대비 -4.85%p · 섹터 ETF 대비 -3.34%p.",
-            "확인된 공시에서 하락 원인을 특정할 수 없습니다.",
+            "리밸런싱 이후 고점 대비 +0.00%.",
+            "당일 +3.16% · SPY 대비 +2.01%p · 섹터 ETF 대비 +1.16%p.",
             "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다."
           ],
           "evidence": []
@@ -383,8 +382,8 @@
         "SN": {
           "status": "observe",
           "details": [
-            "리밸런싱 이후 고점 대비 -5.98%.",
-            "당일 +2.39% · SPY 대비 -0.91%p · 섹터 ETF 대비 +0.60%p.",
+            "리밸런싱 이후 고점 대비 -4.24%.",
+            "당일 +1.84% · SPY 대비 +0.69%p · 섹터 ETF 대비 -0.16%p.",
             "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다."
           ],
           "evidence": []
@@ -400,62 +399,62 @@
     "min_coverage_pct": 75,
     "status": "published"
   },
-  "sector_reference_date": "2026-12-17",
+  "sector_reference_date": "2026-12-18",
   "sector_performance": [
     {
       "symbol": "XLB",
       "sector": "소재",
-      "change_pct": 1.11
+      "change_pct": 1.01
     },
     {
       "symbol": "XLC",
       "sector": "커뮤니케이션 서비스",
-      "change_pct": 2.13
+      "change_pct": 2.58
     },
     {
       "symbol": "XLE",
       "sector": "에너지",
-      "change_pct": 2.62
+      "change_pct": 2.32
     },
     {
       "symbol": "XLF",
       "sector": "금융",
-      "change_pct": 2.03
+      "change_pct": 1.22
     },
     {
       "symbol": "XLI",
       "sector": "산업재",
-      "change_pct": 2.2
+      "change_pct": 1.43
     },
     {
       "symbol": "XLK",
       "sector": "정보기술",
-      "change_pct": 5.71
+      "change_pct": 1.69
     },
     {
       "symbol": "XLP",
       "sector": "필수소비재",
-      "change_pct": 0.34
+      "change_pct": 1.27
     },
     {
       "symbol": "XLRE",
       "sector": "부동산",
-      "change_pct": 1.03
+      "change_pct": 0.2
     },
     {
       "symbol": "XLU",
       "sector": "유틸리티",
-      "change_pct": 1.81
+      "change_pct": 0.59
     },
     {
       "symbol": "XLV",
       "sector": "헬스케어",
-      "change_pct": 0.83
+      "change_pct": 0.13
     },
     {
       "symbol": "XLY",
       "sector": "임의소비재",
-      "change_pct": 1.79
+      "change_pct": 2.0
     }
   ],
   "stock_sectors": {
