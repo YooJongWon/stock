@@ -1,9 +1,9 @@
 {
   "schema_version": 2,
-  "data_date": "2026-12-18",
-  "generated_at": "2026-12-18T22:03:09.463441+00:00",
+  "data_date": "2026-12-21",
+  "generated_at": "2026-12-21T22:03:26.712550+00:00",
   "status": "degraded",
-  "universe_count": 5395,
+  "universe_count": 5392,
   "universe_scope": {
     "id": "us-common-nasdaq-nyse-american-v1",
     "exchanges": [
@@ -13,163 +13,426 @@
     ],
     "limited": false,
     "exchange_counts": {
-      "NASDAQ": 3210,
-      "NYSE": 1936,
+      "NASDAQ": 3208,
+      "NYSE": 1935,
       "NYSE American": 249
     },
-    "listing_checked_at": "2026-12-18T22:01:00.460660+00:00"
+    "listing_checked_at": "2026-12-21T22:00:59.454458+00:00"
   },
   "scan_complete": true,
   "bollinger": {
     "version": 5,
     "status": "degraded",
-    "checked": 4158,
-    "missing": 1237,
-    "universe": 5395,
+    "checked": 4161,
+    "missing": 1231,
+    "universe": 5392,
     "alignment_history_missing": 0,
     "inside_breakout": [
       {
-        "ticker": "AMZN",
-        "name": "Amazon.com, Inc. - Common Stock",
+        "ticker": "SHOP",
+        "name": "Shopify Inc. - Class A Subordinate Voting Shares",
         "exchange": "NASDAQ",
-        "close": 264.3800048828125,
-        "lower": 244.7896628576888,
-        "middle": 255.14049758911133,
-        "upper": 265.4913323205339,
-        "rvol": 2.056010406134558,
-        "dollar_volume30": 11391835434.117836,
+        "close": 173.64999389648438,
+        "lower": 124.13986822367652,
+        "middle": 150.55550003051758,
+        "upper": 176.97113183735866,
+        "rvol": 1.3700390175355592,
+        "dollar_volume30": 2052203851.180195,
         "crossed_zone": {
-          "lower": 251.81000391642252,
-          "upper": 261.32000223795575,
-          "volume_share": 0.6445721389800958
+          "lower": 159.74500274658203,
+          "upper": 167.94833628336588,
+          "volume_share": 0.2982079407127478
         },
-        "upper_room": 0.004203523024420841,
+        "upper_room": 0.019125471106287817,
         "next_resistance": null,
-        "reference_target": 265.4913323205339,
-        "reward_risk": 0.36317858730917024,
-        "sma5": 255.64999694824218,
-        "sma20": 255.14049758911133,
-        "sma200": 249.70724975585938,
+        "reference_target": 176.97113183735866,
+        "reward_risk": 0.5824863866313075,
+        "sma5": 168.5540008544922,
+        "sma20": 150.55550003051758,
+        "sma200": 133.50240001678466,
         "company_risk": {
           "blocked": false,
           "blocking_reason": null,
-          "alerts": [
-            {
-              "date": "2026-10-30",
-              "message": "1년 안에 현금화할 자산이 단기부채의 0.99배입니다.",
-              "form": "10-Q",
-              "url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/0001018724-26-000040-index.htm",
-              "guidance": "가까운 만기에 갚을 돈이 더 많습니다. 현금이 계속 들어오는 사업인지와 신규 차입이 가능한지를 확인할 사안입니다."
-            }
-          ],
-          "market_cap": 2858777558138.8066,
+          "alerts": [],
+          "market_cap": null,
           "filings_checked": true,
           "fundamentals_checked": true,
           "earnings": null
         }
       },
       {
-        "ticker": "SNOW",
-        "name": "Snowflake Inc. Common Stock",
+        "ticker": "GE",
+        "name": "GE Aerospace Common Stock",
         "exchange": "NYSE",
-        "close": 294.8800048828125,
-        "lower": 258.32623298212525,
-        "middle": 282.2954986572266,
-        "upper": 306.2647643323279,
-        "rvol": 0.8350426932793958,
-        "dollar_volume30": 1739352745.801538,
+        "close": 349.2200012207031,
+        "lower": 315.0556057318321,
+        "middle": 333.3165023803711,
+        "upper": 351.5773990289101,
+        "rvol": 1.0330517577449254,
+        "dollar_volume30": 1476013676.6175354,
         "crossed_zone": {
-          "lower": 280.65999603271484,
-          "upper": 285.5899950663249,
-          "volume_share": 0.12479148877388554
+          "lower": 331.1791585286458,
+          "upper": 341.96165974934894,
+          "volume_share": 0.4364549968689251
         },
-        "upper_room": 0.03860810926817426,
-        "next_resistance": {
-          "lower": 290.5199940999349,
-          "upper": 300.37999216715497,
-          "volume_share": 0.27492222274977607
-        },
-        "reference_target": 294.8800048828125,
-        "reward_risk": 0.0,
-        "sma5": 284.1599975585938,
-        "sma20": 282.2954986572266,
-        "sma200": 256.14019996643066,
+        "upper_room": 0.00675046618168107,
+        "next_resistance": null,
+        "reference_target": 351.5773990289101,
+        "reward_risk": 0.3247846381312752,
+        "sma5": 333.9720031738281,
+        "sma20": 333.3165023803711,
+        "sma200": 324.50535064697266,
         "company_risk": {
           "blocked": false,
           "blocking_reason": null,
-          "alerts": [],
-          "market_cap": 105036257739.25781,
+          "alerts": [
+            {
+              "date": "2026-10-20",
+              "message": "1년 안에 현금화할 자산이 단기부채의 0.98배입니다.",
+              "form": "10-Q",
+              "url": "https://www.sec.gov/Archives/edgar/data/40545/000004054526000064/0000040545-26-000064-index.htm",
+              "guidance": "가까운 만기에 갚을 돈이 더 많습니다. 현금이 계속 들어오는 사업인지와 신규 차입이 가능한지를 확인할 사안입니다."
+            }
+          ],
+          "market_cap": 360867159113.0359,
+          "filings_checked": true,
+          "fundamentals_checked": true,
+          "earnings": null
+        }
+      },
+      {
+        "ticker": "WELL",
+        "name": "Welltower Inc. Common Stock",
+        "exchange": "NYSE",
+        "close": 255.55999755859375,
+        "lower": 241.4851851344906,
+        "middle": 250.23000106811523,
+        "upper": 258.9748170017399,
+        "rvol": 0.8804935428896042,
+        "dollar_volume30": 786190307.9483134,
+        "crossed_zone": {
+          "lower": 250.08167012532553,
+          "upper": 255.00667317708334,
+          "volume_share": 0.40403475479782613
+        },
+        "upper_room": 0.01336210469466459,
+        "next_resistance": null,
+        "reference_target": 258.9748170017399,
+        "reward_risk": 6.171460281263452,
+        "sma5": 253.6040008544922,
+        "sma20": 250.23000106811523,
+        "sma200": 227.19574989318846,
+        "company_risk": {
+          "blocked": false,
+          "blocking_reason": null,
+          "alerts": [
+            {
+              "date": "2026-12-11",
+              "message": "투자설명서 보충 공시 · 자금조달 조건 확인",
+              "form": "424B5",
+              "url": "https://www.sec.gov/Archives/edgar/data/766704/000162828026078684/0001628280-26-078684-index.htm"
+            }
+          ],
+          "market_cap": 187481334797.2403,
           "filings_checked": true,
           "fundamentals_checked": false,
           "earnings": null
         }
       },
       {
-        "ticker": "DIS",
-        "name": "Walt Disney Company (The) Common Stock",
+        "ticker": "HUM",
+        "name": "Humana Inc. Common Stock",
         "exchange": "NYSE",
-        "close": 129.1199951171875,
-        "lower": 120.1331012777643,
-        "middle": 128.57250022888184,
-        "upper": 137.01189917999938,
-        "rvol": 1.7416894805015721,
-        "dollar_volume30": 1586278797.2994363,
+        "close": 439.9100036621094,
+        "lower": 392.87576823026416,
+        "middle": 419.03999786376954,
+        "upper": 445.2042274972749,
+        "rvol": 0.4932403764687338,
+        "dollar_volume30": 712736678.4598826,
         "crossed_zone": {
-          "lower": 125.92499923706055,
-          "upper": 127.3358325958252,
-          "volume_share": 0.09743670170949242
+          "lower": 430.2050069173177,
+          "upper": 435.76250712076825,
+          "volume_share": 0.1400835971559932
         },
-        "upper_room": 0.06112069672593545,
-        "next_resistance": {
-          "lower": 130.1574993133545,
-          "upper": 132.9791660308838,
-          "volume_share": 0.3234236888350661
-        },
-        "reference_target": 130.1574993133545,
-        "reward_risk": 0.5815076730648964,
-        "sma5": 128.73200073242188,
-        "sma20": 128.57250022888184,
-        "sma200": 106.30675025939941,
+        "upper_room": 0.012034788459214019,
+        "next_resistance": null,
+        "reference_target": 445.2042274972749,
+        "reward_risk": 1.2764866184683117,
+        "sma5": 428.7380004882813,
+        "sma20": 419.03999786376954,
+        "sma200": 346.36474952697756,
         "company_risk": {
           "blocked": false,
           "blocking_reason": null,
-          "alerts": [
-            {
-              "date": "2026-11-17",
-              "message": "1년 안에 현금화할 자산이 단기부채의 0.74배입니다.",
-              "form": "10-K",
-              "url": "https://www.sec.gov/Archives/edgar/data/1744489/000174448926000066/0001744489-26-000066-index.htm",
-              "guidance": "가까운 만기에 갚을 돈이 더 많습니다. 현금이 계속 들어오는 사업인지와 신규 차입이 가능한지를 확인할 사안입니다."
-            }
-          ],
-          "market_cap": 220540782392.1714,
+          "alerts": [],
+          "market_cap": 52834621147.33124,
           "filings_checked": true,
           "fundamentals_checked": true,
           "earnings": null
         }
       },
       {
-        "ticker": "RKT",
-        "name": "Rocket Companies, Inc. Class A Common Stock",
-        "exchange": "NYSE",
-        "close": 15.59000015258789,
-        "lower": 13.985048736594711,
-        "middle": 15.062000036239624,
-        "upper": 16.138951335884535,
-        "rvol": 0.8057035186407535,
-        "dollar_volume30": 689987728.2697105,
+        "ticker": "NTRA",
+        "name": "Natera, Inc. - Common Stock",
+        "exchange": "NASDAQ",
+        "close": 325.05999755859375,
+        "lower": 279.70478309458895,
+        "middle": 306.5534973144531,
+        "upper": 333.4022115343173,
+        "rvol": 0.5549470042110246,
+        "dollar_volume30": 548639651.8565837,
         "crossed_zone": {
-          "lower": 14.817500352859497,
-          "upper": 15.545000553131104,
-          "volume_share": 0.6050574345104927
+          "lower": 316.6166687011719,
+          "upper": 322.2125015258789,
+          "volume_share": 0.13740317214668613
         },
-        "upper_room": 0.035211749706463014,
+        "upper_room": 0.0256636129895369,
         "next_resistance": null,
-        "reference_target": 16.138951335884535,
-        "reward_risk": 12.19902376739596,
-        "sma5": 15.476000022888183,
-        "sma20": 15.062000036239624,
-        "sma200": 13.902649989128113,
+        "reference_target": 333.4022115343173,
+        "reward_risk": 2.9296665842129253,
+        "sma5": 317.19199829101564,
+        "sma20": 306.5534973144531,
+        "sma200": 282.86405097961426,
+        "company_risk": {
+          "blocked": false,
+          "blocking_reason": null,
+          "alerts": [],
+          "market_cap": 47135169242.245056,
+          "filings_checked": true,
+          "fundamentals_checked": true,
+          "earnings": null
+        }
+      },
+      {
+        "ticker": "FOXA",
+        "name": "Fox Corporation - Class A Common Stock",
+        "exchange": "NASDAQ",
+        "close": 71.76000213623047,
+        "lower": 64.01027749262602,
+        "middle": 68.38000030517578,
+        "upper": 72.74972311772555,
+        "rvol": 0.9297953211441702,
+        "dollar_volume30": 507864759.1794253,
+        "crossed_zone": {
+          "lower": 68.108749071757,
+          "upper": 69.76124858856201,
+          "volume_share": 0.29189317074559173
+        },
+        "upper_room": 0.013792097993756691,
+        "next_resistance": null,
+        "reference_target": 72.74972311772555,
+        "reward_risk": 0.4951690930828319,
+        "sma5": 69.40800018310547,
+        "sma20": 68.38000030517578,
+        "sma200": 62.87769998550415,
+        "company_risk": {
+          "blocked": false,
+          "blocking_reason": null,
+          "alerts": [],
+          "market_cap": null,
+          "filings_checked": true,
+          "fundamentals_checked": true,
+          "earnings": null
+        }
+      },
+      {
+        "ticker": "CPRT",
+        "name": "Copart, Inc. - Common Stock",
+        "exchange": "NASDAQ",
+        "close": 33.43000030517578,
+        "lower": 27.97318005942277,
+        "middle": 31.388500118255614,
+        "upper": 34.803820177088454,
+        "rvol": 1.227047761281483,
+        "dollar_volume30": 410764665.9216011,
+        "crossed_zone": {
+          "lower": 31.99250030517578,
+          "upper": 32.95083363850912,
+          "volume_share": 0.4018716659064406
+        },
+        "upper_room": 0.04109541906584946,
+        "next_resistance": null,
+        "reference_target": 34.803820177088454,
+        "reward_risk": 2.8671023413829837,
+        "sma5": 32.77600021362305,
+        "sma20": 31.388500118255614,
+        "sma200": 31.06985011100769,
+        "company_risk": {
+          "blocked": false,
+          "blocking_reason": null,
+          "alerts": [],
+          "market_cap": 29159733635.39337,
+          "filings_checked": true,
+          "fundamentals_checked": false,
+          "earnings": null
+        }
+      },
+      {
+        "ticker": "A",
+        "name": "Agilent Technologies, Inc. Common Stock",
+        "exchange": "NYSE",
+        "close": 186.86000061035156,
+        "lower": 173.85126958284948,
+        "middle": 181.1970001220703,
+        "upper": 188.54273066129113,
+        "rvol": 0.7291320845441431,
+        "dollar_volume30": 345582737.30875194,
+        "crossed_zone": {
+          "lower": 180.8275006612142,
+          "upper": 185.72500356038412,
+          "volume_share": 0.4573685122970888
+        },
+        "upper_room": 0.009005298327320777,
+        "next_resistance": null,
+        "reference_target": 188.54273066129113,
+        "reward_risk": 1.4825853961363544,
+        "sma5": 183.1240020751953,
+        "sma20": 181.1970001220703,
+        "sma200": 144.74134990692139,
+        "company_risk": {
+          "blocked": false,
+          "blocking_reason": null,
+          "alerts": [],
+          "market_cap": 52605167643.88728,
+          "filings_checked": true,
+          "fundamentals_checked": true,
+          "earnings": null
+        }
+      },
+      {
+        "ticker": "TKO",
+        "name": "TKO Group Holdings, Inc. Class A Common Stock",
+        "exchange": "NYSE",
+        "close": 220.39999389648438,
+        "lower": 185.84019493191448,
+        "middle": 206.93599853515624,
+        "upper": 228.031802138398,
+        "rvol": 0.7993915318125691,
+        "dollar_volume30": 244707827.68302715,
+        "crossed_zone": {
+          "lower": 208.35333251953125,
+          "upper": 216.05166625976562,
+          "volume_share": 0.3284207632821712
+        },
+        "upper_room": 0.034627080096463425,
+        "next_resistance": null,
+        "reference_target": 228.031802138398,
+        "reward_risk": 1.7551134319935002,
+        "sma5": 217.20199584960938,
+        "sma20": 206.93599853515624,
+        "sma200": 191.85759956359863,
+        "company_risk": {
+          "blocked": false,
+          "blocking_reason": null,
+          "alerts": [],
+          "market_cap": null,
+          "filings_checked": true,
+          "fundamentals_checked": true,
+          "earnings": null
+        }
+      },
+      {
+        "ticker": "CHWY",
+        "name": "Chewy, Inc. Class A Common Stock",
+        "exchange": "NYSE",
+        "close": 28.100000381469727,
+        "lower": 16.474774442578497,
+        "middle": 22.95049991607666,
+        "upper": 29.42622538957482,
+        "rvol": 1.1213327650323055,
+        "dollar_volume30": 244052427.39569205,
+        "crossed_zone": {
+          "lower": 25.886749744415283,
+          "upper": 26.634166399637856,
+          "volume_share": 0.19552199544352572
+        },
+        "upper_room": 0.04719661886480475,
+        "next_resistance": null,
+        "reference_target": 29.42622538957482,
+        "reward_risk": 0.904757990702122,
+        "sma5": 26.346000289916994,
+        "sma20": 22.95049991607666,
+        "sma200": 22.331249980926515,
+        "company_risk": {
+          "blocked": false,
+          "blocking_reason": null,
+          "alerts": [
+            {
+              "date": "2026-12-09",
+              "message": "1년 안에 현금화할 자산이 단기부채의 0.82배입니다.",
+              "form": "10-Q",
+              "url": "https://www.sec.gov/Archives/edgar/data/1766502/000162828026078022/0001628280-26-078022-index.htm",
+              "guidance": "가까운 만기에 갚을 돈이 더 많습니다. 현금이 계속 들어오는 사업인지와 신규 차입이 가능한지를 확인할 사안입니다."
+            }
+          ],
+          "market_cap": null,
+          "filings_checked": true,
+          "fundamentals_checked": true,
+          "earnings": null
+        }
+      },
+      {
+        "ticker": "EAT",
+        "name": "Brinker International, Inc. Common Stock",
+        "exchange": "NYSE",
+        "close": 219.6699981689453,
+        "lower": 193.58384285207086,
+        "middle": 209.27350006103515,
+        "upper": 224.96315726999944,
+        "rvol": 0.8713832595367847,
+        "dollar_volume30": 202876631.18434957,
+        "crossed_zone": {
+          "lower": 205.5050048828125,
+          "upper": 215.41250610351562,
+          "volume_share": 0.4916485819962146
+        },
+        "upper_room": 0.02409595823360111,
+        "next_resistance": null,
+        "reference_target": 224.96315726999944,
+        "reward_risk": 1.24325753746764,
+        "sma5": 209.40799865722656,
+        "sma20": 209.27350006103515,
+        "sma200": 183.22295051574707,
+        "company_risk": {
+          "blocked": false,
+          "blocking_reason": null,
+          "alerts": [
+            {
+              "date": "2026-10-28",
+              "message": "1년 안에 현금화할 자산이 단기부채의 0.34배입니다.",
+              "form": "10-Q",
+              "url": "https://www.sec.gov/Archives/edgar/data/703351/000070335126000040/0000703351-26-000040-index.htm",
+              "guidance": "가까운 만기에 갚을 돈이 더 많습니다. 현금이 계속 들어오는 사업인지와 신규 차입이 가능한지를 확인할 사안입니다."
+            }
+          ],
+          "market_cap": 9125685052.603043,
+          "filings_checked": true,
+          "fundamentals_checked": true,
+          "earnings": null
+        }
+      },
+      {
+        "ticker": "BIP",
+        "name": "Brookfield Infrastructure Partners Inc. Class A Subordinate Voting Shares",
+        "exchange": "NYSE",
+        "close": 47.83000183105469,
+        "lower": 44.68094320411091,
+        "middle": 46.6645004272461,
+        "upper": 48.64805765038128,
+        "rvol": 0.41302165107271,
+        "dollar_volume30": 152729061.1170629,
+        "crossed_zone": {
+          "lower": 45.17916615804037,
+          "upper": 47.686665852864586,
+          "volume_share": 0.6538651496601229
+        },
+        "upper_room": 0.017103403470820178,
+        "next_resistance": null,
+        "reference_target": 48.64805765038128,
+        "reward_risk": 5.707260868179478,
+        "sma5": 47.00600051879883,
+        "sma20": 46.6645004272461,
+        "sma200": 38.56345005035401,
         "company_risk": {
           "blocked": false,
           "blocking_reason": null,
@@ -181,103 +444,167 @@
         }
       },
       {
-        "ticker": "MSI",
-        "name": "Motorola Solutions, Inc. Common Stock",
-        "exchange": "NYSE",
-        "close": 558.3800048828125,
-        "lower": 524.7352340754661,
-        "middle": 547.710498046875,
-        "upper": 570.685762018284,
-        "rvol": 1.943423685171976,
-        "dollar_volume30": 628387749.8243368,
-        "crossed_zone": {
-          "lower": 541.1358286539713,
-          "upper": 555.4433390299479,
-          "volume_share": 0.48198424693731756
-        },
-        "upper_room": 0.022038319832125897,
-        "next_resistance": null,
-        "reference_target": 570.685762018284,
-        "reward_risk": 4.190383840731358,
-        "sma5": 550.0579956054687,
-        "sma20": 547.710498046875,
-        "sma200": 456.9583506774902,
-        "company_risk": {
-          "blocked": false,
-          "blocking_reason": null,
-          "alerts": [],
-          "market_cap": 92319166224.49463,
-          "filings_checked": true,
-          "fundamentals_checked": true,
-          "earnings": null
-        }
-      },
-      {
-        "ticker": "SN",
-        "name": "SharkNinja, Inc. Ordinary Shares",
-        "exchange": "NYSE",
-        "close": 253.02000427246094,
-        "lower": 218.2950089359369,
-        "middle": 243.60799713134764,
-        "upper": 268.9209853267584,
-        "rvol": 0.9992307692307693,
-        "dollar_volume30": 543449638.5260742,
-        "crossed_zone": {
-          "lower": 235.7358309427897,
-          "upper": 250.1333262125651,
-          "volume_share": 0.578061297688148
-        },
-        "upper_room": 0.06284475846097415,
-        "next_resistance": null,
-        "reference_target": 268.9209853267584,
-        "reward_risk": 5.508401257212313,
-        "sma5": 245.33999938964843,
-        "sma20": 243.60799713134764,
-        "sma200": 161.60555000305175,
-        "company_risk": {
-          "blocked": false,
-          "blocking_reason": null,
-          "alerts": [],
-          "market_cap": 35653428585.05888,
-          "filings_checked": true,
-          "fundamentals_checked": true,
-          "earnings": null
-        }
-      },
-      {
-        "ticker": "CHTR",
-        "name": "Charter Communications, Inc. - Class A Common Stock",
+        "ticker": "MEDP",
+        "name": "Medpace Holdings, Inc. - Common Stock",
         "exchange": "NASDAQ",
-        "close": 183.91000366210938,
-        "lower": 125.3776259645127,
-        "middle": 159.62649993896486,
-        "upper": 193.875373913417,
-        "rvol": 1.5021428751889265,
-        "dollar_volume30": 519704831.7907165,
+        "close": 641.9000244140625,
+        "lower": 593.4847572760091,
+        "middle": 620.6734985351562,
+        "upper": 647.8622397943034,
+        "rvol": 0.7353555045871559,
+        "dollar_volume30": 146173128.48105875,
         "crossed_zone": {
-          "lower": 174.46666590372723,
-          "upper": 179.42833264668783,
-          "volume_share": 0.15368410767252216
+          "lower": 625.7100016276041,
+          "upper": 634.270009358724,
+          "volume_share": 0.29667448399325924
         },
-        "upper_room": 0.05418612393492528,
+        "upper_room": 0.00928838628053219,
         "next_resistance": null,
-        "reference_target": 193.875373913417,
-        "reward_risk": 2.223583618033664,
-        "sma5": 175.48400268554687,
-        "sma20": 159.62649993896486,
-        "sma200": 152.79620021820068,
+        "reference_target": 647.8622397943034,
+        "reward_risk": 0.7814159391558848,
+        "sma5": 625.2140014648437,
+        "sma20": 620.6734985351562,
+        "sma200": 550.2656495666504,
         "company_risk": {
           "blocked": false,
           "blocking_reason": null,
           "alerts": [
             {
-              "date": "2026-11-06",
-              "message": "1년 안에 현금화할 자산이 단기부채의 0.37배입니다.",
+              "date": "2026-10-22",
+              "message": "1년 안에 현금화할 자산이 단기부채의 0.83배입니다.",
               "form": "10-Q",
-              "url": "https://www.sec.gov/Archives/edgar/data/1091667/000109166726000073/0001091667-26-000073-index.htm",
+              "url": "https://www.sec.gov/Archives/edgar/data/1668397/000166839726000036/0001668397-26-000036-index.htm",
               "guidance": "가까운 만기에 갚을 돈이 더 많습니다. 현금이 계속 들어오는 사업인지와 신규 차입이 가능한지를 확인할 사안입니다."
             }
           ],
+          "market_cap": 17955025926.30249,
+          "filings_checked": true,
+          "fundamentals_checked": true,
+          "earnings": null
+        }
+      },
+      {
+        "ticker": "UDR",
+        "name": "UDR, Inc. Common Stock",
+        "exchange": "NYSE",
+        "close": 37.189998626708984,
+        "lower": 35.876221938444345,
+        "middle": 36.73500003814697,
+        "upper": 37.5937781378496,
+        "rvol": 1.014871806568187,
+        "dollar_volume30": 136444683.55464807,
+        "crossed_zone": {
+          "lower": 36.489999771118164,
+          "upper": 37.109999656677246,
+          "volume_share": 0.4374708448125587
+        },
+        "upper_room": 0.010857206938712505,
+        "next_resistance": null,
+        "reference_target": 37.5937781378496,
+        "reward_risk": 5.047308871356965,
+        "sma5": 37.08400039672851,
+        "sma20": 36.73500003814697,
+        "sma200": 36.628400001525875,
+        "company_risk": {
+          "blocked": false,
+          "blocking_reason": null,
+          "alerts": [],
+          "market_cap": 11785092921.1195,
+          "filings_checked": true,
+          "fundamentals_checked": false,
+          "earnings": null
+        }
+      },
+      {
+        "ticker": "MSM",
+        "name": "MSC Industrial Direct Company, Inc. Common Stock",
+        "exchange": "NYSE",
+        "close": 118.55000305175781,
+        "lower": 105.93275629527884,
+        "middle": 114.56150131225586,
+        "upper": 123.19024632923288,
+        "rvol": 1.129449131066485,
+        "dollar_volume30": 95878335.58922933,
+        "crossed_zone": {
+          "lower": 113.72333145141602,
+          "upper": 118.38333129882812,
+          "volume_share": 0.40465968951054077
+        },
+        "upper_room": 0.03914165464381458,
+        "next_resistance": null,
+        "reference_target": 123.19024632923288,
+        "reward_risk": 27.840610036858543,
+        "sma5": 115.23800201416016,
+        "sma20": 114.56150131225586,
+        "sma200": 113.65345012664795,
+        "company_risk": {
+          "blocked": false,
+          "blocking_reason": null,
+          "alerts": [],
+          "market_cap": 6621996300.715866,
+          "filings_checked": true,
+          "fundamentals_checked": true,
+          "earnings": null
+        }
+      },
+      {
+        "ticker": "LNTH",
+        "name": "Lantheus Holdings, Inc. - Common Stock",
+        "exchange": "NASDAQ",
+        "close": 102.44000244140625,
+        "lower": 101.75573580191683,
+        "middle": 102.13700065612792,
+        "upper": 102.51826551033902,
+        "rvol": 0.6036205740557453,
+        "dollar_volume30": 73161931.52959697,
+        "crossed_zone": {
+          "lower": 101.95833206176758,
+          "upper": 102.28333282470703,
+          "volume_share": 0.6479993508823891
+        },
+        "upper_room": 0.000763989330999193,
+        "next_resistance": null,
+        "reference_target": 102.51826551033902,
+        "reward_risk": 0.4995420974509898,
+        "sma5": 102.28000030517578,
+        "sma20": 102.13700065612792,
+        "sma200": 96.97382503509522,
+        "company_risk": {
+          "blocked": false,
+          "blocking_reason": null,
+          "alerts": [],
+          "market_cap": 6699720907.391418,
+          "filings_checked": true,
+          "fundamentals_checked": true,
+          "earnings": null
+        }
+      },
+      {
+        "ticker": "FOX",
+        "name": "Fox Corporation - Class B Common Stock",
+        "exchange": "NASDAQ",
+        "close": 64.12999725341797,
+        "lower": 57.315353066520316,
+        "middle": 61.21150016784668,
+        "upper": 65.10764726917304,
+        "rvol": 0.9548606497116281,
+        "dollar_volume30": 71756253.7245659,
+        "crossed_zone": {
+          "lower": 60.88791465759277,
+          "upper": 62.37874794006348,
+          "volume_share": 0.3108835269154563
+        },
+        "upper_room": 0.01524481611767059,
+        "next_resistance": null,
+        "reference_target": 65.10764726917304,
+        "reward_risk": 0.5582586147499468,
+        "sma5": 61.95,
+        "sma20": 61.21150016784668,
+        "sma200": 56.34585012435913,
+        "company_risk": {
+          "blocked": false,
+          "blocking_reason": null,
+          "alerts": [],
           "market_cap": null,
           "filings_checked": true,
           "fundamentals_checked": true,
@@ -285,458 +612,103 @@
         }
       },
       {
-        "ticker": "S",
-        "name": "SentinelOne, Inc. Class A Common Stock",
+        "ticker": "IMAX",
+        "name": "Imax Corporation Common Stock",
         "exchange": "NYSE",
-        "close": 34.0099983215332,
-        "lower": 21.52079791366588,
-        "middle": 28.89099998474121,
-        "upper": 36.26120205581654,
-        "rvol": 1.407923007914952,
-        "dollar_volume30": 374378435.55380756,
+        "close": 49.939998626708984,
+        "lower": 45.39683616278584,
+        "middle": 48.72349967956543,
+        "upper": 52.05016319634502,
+        "rvol": 1.5742315695675728,
+        "dollar_volume30": 50354918.71532135,
         "crossed_zone": {
-          "lower": 31.272499084472656,
-          "upper": 33.217498779296875,
-          "volume_share": 0.36237447746305584
+          "lower": 48.654998779296875,
+          "upper": 49.19083213806152,
+          "volume_share": 0.10394382144084166
         },
-        "upper_room": 0.06619240944972349,
+        "upper_room": 0.04225399735008151,
         "next_resistance": null,
-        "reference_target": 36.26120205581654,
-        "reward_risk": 2.8406372676642055,
-        "sma5": 32.015999984741214,
-        "sma20": 28.89099998474121,
-        "sma200": 19.792299938201904,
+        "reference_target": 52.05016319634502,
+        "reward_risk": 2.816683075941781,
+        "sma5": 49.25999908447265,
+        "sma20": 48.72349967956543,
+        "sma200": 44.851100063323976,
+        "company_risk": {
+          "blocked": false,
+          "blocking_reason": null,
+          "alerts": [],
+          "market_cap": 2756832800.130352,
+          "filings_checked": true,
+          "fundamentals_checked": false,
+          "earnings": null
+        }
+      },
+      {
+        "ticker": "ZIM",
+        "name": "ZIM Integrated Shipping Services Ltd. Ordinary Shares",
+        "exchange": "NYSE",
+        "close": 33.119998931884766,
+        "lower": 29.504800691230834,
+        "middle": 31.605499935150146,
+        "upper": 33.70619917906946,
+        "rvol": 1.0840996834574497,
+        "dollar_volume30": 48765989.21655159,
+        "crossed_zone": {
+          "lower": 32.268333435058594,
+          "upper": 32.93000030517578,
+          "volume_share": 0.2386148992317525
+        },
+        "upper_room": 0.017699283396424015,
+        "next_resistance": null,
+        "reference_target": 33.70619917906946,
+        "reward_risk": 3.085286758848835,
+        "sma5": 32.71399993896485,
+        "sma20": 31.605499935150146,
+        "sma200": 27.494449892044067,
         "company_risk": {
           "blocked": false,
           "blocking_reason": null,
           "alerts": [],
           "market_cap": null,
           "filings_checked": true,
-          "fundamentals_checked": true,
+          "fundamentals_checked": false,
           "earnings": null
         }
       },
       {
-        "ticker": "VRSN",
-        "name": "VeriSign, Inc. - Common Stock",
+        "ticker": "PRVA",
+        "name": "Privia Health Group, Inc. - Common Stock",
         "exchange": "NASDAQ",
-        "close": 330.6700134277344,
-        "lower": 311.1120969404508,
-        "middle": 324.66650390625,
-        "upper": 338.2209108720492,
-        "rvol": 2.3316381319015296,
-        "dollar_volume30": 319805651.4937439,
+        "close": 27.18000030517578,
+        "lower": 25.073331790147982,
+        "middle": 26.380999851226807,
+        "upper": 27.688667912305633,
+        "rvol": 1.3048723240783984,
+        "dollar_volume30": 42024009.081544496,
         "crossed_zone": {
-          "lower": 317.5066731770833,
-          "upper": 327.39667256673175,
-          "volume_share": 0.4510861075509941
+          "lower": 26.37008285522461,
+          "upper": 27.175832748413086,
+          "volume_share": 0.47721415177548665
         },
-        "upper_room": 0.022835144215352488,
+        "upper_room": 0.018714775622463486,
         "next_resistance": null,
-        "reference_target": 338.2209108720492,
-        "reward_risk": 2.306786175027921,
-        "sma5": 326.9620056152344,
-        "sma20": 324.66650390625,
-        "sma200": 286.1222506713867,
-        "company_risk": {
-          "blocked": false,
-          "blocking_reason": null,
-          "alerts": [
-            {
-              "date": "2026-10-22",
-              "message": "최신 보고서의 주주 몫 자산(자기자본)이 마이너스입니다.",
-              "form": "10-Q",
-              "url": "https://www.sec.gov/Archives/edgar/data/1014473/000101447326000039/0001014473-26-000039-index.htm",
-              "guidance": "부채 대비 완충 여력이 낮을 수 있습니다. 최근 자금 조달과 부채 만기를 함께 확인할 사안입니다."
-            },
-            {
-              "date": "2026-10-22",
-              "message": "1년 안에 현금화할 자산이 단기부채의 0.42배입니다.",
-              "form": "10-Q",
-              "url": "https://www.sec.gov/Archives/edgar/data/1014473/000101447326000039/0001014473-26-000039-index.htm",
-              "guidance": "가까운 만기에 갚을 돈이 더 많습니다. 현금이 계속 들어오는 사업인지와 신규 차입이 가능한지를 확인할 사안입니다."
-            }
-          ],
-          "market_cap": 29661100204.467773,
-          "filings_checked": true,
-          "fundamentals_checked": true,
-          "earnings": null
-        }
-      },
-      {
-        "ticker": "NCLH",
-        "name": "Norwegian Cruise Line Holdings Ltd. Ordinary Shares",
-        "exchange": "NYSE",
-        "close": 19.510000228881836,
-        "lower": 16.253366699827588,
-        "middle": 18.119999885559082,
-        "upper": 19.986633071290576,
-        "rvol": 2.633619567485344,
-        "dollar_volume30": 288742462.1650368,
-        "crossed_zone": {
-          "lower": 18.68500018119812,
-          "upper": 19.295000314712524,
-          "volume_share": 0.2593497881513211
-        },
-        "upper_room": 0.024430181282271368,
-        "next_resistance": null,
-        "reference_target": 19.986633071290576,
-        "reward_risk": 2.216897826449336,
-        "sma5": 18.312000274658203,
-        "sma20": 18.119999885559082,
-        "sma200": 17.935599975585937,
-        "company_risk": {
-          "blocked": false,
-          "blocking_reason": null,
-          "alerts": [
-            {
-              "date": "2026-10-29",
-              "message": "1년 안에 현금화할 자산이 단기부채의 0.22배입니다.",
-              "form": "10-Q",
-              "url": "https://www.sec.gov/Archives/edgar/data/1513761/000110465926120217/0001104659-26-120217-index.htm",
-              "guidance": "가까운 만기에 갚을 돈이 더 많습니다. 현금이 계속 들어오는 사업인지와 신규 차입이 가능한지를 확인할 사안입니다."
-            }
-          ],
-          "market_cap": 8960464037.069807,
-          "filings_checked": true,
-          "fundamentals_checked": true,
-          "earnings": null
-        }
-      },
-      {
-        "ticker": "BTSG",
-        "name": "BrightSpring Health Services, Inc. - Common Stock",
-        "exchange": "NASDAQ",
-        "close": 69.54000091552734,
-        "lower": 63.111697956582816,
-        "middle": 66.91374988555908,
-        "upper": 70.71580181453535,
-        "rvol": 1.2587533111015696,
-        "dollar_volume30": 218509239.81462556,
-        "crossed_zone": {
-          "lower": 66.76749801635742,
-          "upper": 69.22624778747559,
-          "volume_share": 0.43374777082719596
-        },
-        "upper_room": 0.01690826694748382,
-        "next_resistance": null,
-        "reference_target": 70.71580181453535,
-        "reward_risk": 3.7475352239804467,
-        "sma5": 67.8979995727539,
-        "sma20": 66.91374988555908,
-        "sma200": 59.45030006408692,
+        "reference_target": 27.688667912305633,
+        "reward_risk": 122.05415213130227,
+        "sma5": 26.933999633789064,
+        "sma20": 26.380999851226807,
+        "sma200": 23.10500008583069,
         "company_risk": {
           "blocked": false,
           "blocking_reason": null,
           "alerts": [],
-          "market_cap": 13837390100.655853,
-          "filings_checked": true,
-          "fundamentals_checked": true,
-          "earnings": null
-        }
-      },
-      {
-        "ticker": "CELH",
-        "name": "Celsius Holdings, Inc. - Common Stock",
-        "exchange": "NASDAQ",
-        "close": 35.79999923706055,
-        "lower": 27.751884523474487,
-        "middle": 32.94300003051758,
-        "upper": 38.134115537560675,
-        "rvol": 1.0752697084012237,
-        "dollar_volume30": 213912123.10238776,
-        "crossed_zone": {
-          "lower": 33.19583384195963,
-          "upper": 35.598333994547524,
-          "volume_share": 0.4499462811636427
-        },
-        "upper_room": 0.06519878073304053,
-        "next_resistance": null,
-        "reference_target": 38.134115537560675,
-        "reward_risk": 11.574212151850581,
-        "sma5": 34.74000015258789,
-        "sma20": 32.94300003051758,
-        "sma200": 31.5145999622345,
-        "company_risk": {
-          "blocked": false,
-          "blocking_reason": null,
-          "alerts": [],
-          "market_cap": 8969915671.040707,
-          "filings_checked": true,
-          "fundamentals_checked": true,
-          "earnings": null
-        }
-      },
-      {
-        "ticker": "VRNS",
-        "name": "Varonis Systems, Inc. - Common Stock",
-        "exchange": "NASDAQ",
-        "close": 49.869998931884766,
-        "lower": 49.16216601593298,
-        "middle": 49.6319995880127,
-        "upper": 50.10183316009241,
-        "rvol": 1.1190361985059227,
-        "dollar_volume30": 212254851.07606736,
-        "crossed_zone": {
-          "lower": 49.607500076293945,
-          "upper": 49.86875057220459,
-          "volume_share": 0.40115520795947823
-        },
-        "upper_room": 0.004648771469281554,
-        "next_resistance": null,
-        "reference_target": 50.10183316009241,
-        "reward_risk": 185.71108302296437,
-        "sma5": 49.735999298095706,
-        "sma20": 49.6319995880127,
-        "sma200": 39.25024993896484,
-        "company_risk": {
-          "blocked": false,
-          "blocking_reason": null,
-          "alerts": [],
-          "market_cap": 5749939463.007843,
-          "filings_checked": true,
-          "fundamentals_checked": true,
-          "earnings": null
-        }
-      },
-      {
-        "ticker": "TDY",
-        "name": "Teledyne Technologies Incorporated Common Stock",
-        "exchange": "NYSE",
-        "close": 665.989990234375,
-        "lower": 611.6889793959165,
-        "middle": 649.7825012207031,
-        "upper": 687.8760230454898,
-        "rvol": 2.2089489062031764,
-        "dollar_volume30": 196651831.4497477,
-        "crossed_zone": {
-          "lower": 642.0400085449219,
-          "upper": 664.7450103759766,
-          "volume_share": 0.5189187332415273
-        },
-        "upper_room": 0.032862405039169706,
-        "next_resistance": null,
-        "reference_target": 687.8760230454898,
-        "reward_risk": 17.579427220026936,
-        "sma5": 651.4460083007813,
-        "sma20": 649.7825012207031,
-        "sma200": 633.9110998535157,
-        "company_risk": {
-          "blocked": false,
-          "blocking_reason": null,
-          "alerts": [],
-          "market_cap": 30659792908.255615,
-          "filings_checked": true,
-          "fundamentals_checked": true,
-          "earnings": null
-        }
-      },
-      {
-        "ticker": "RGLD",
-        "name": "Royal Gold, Inc. - Common Stock",
-        "exchange": "NASDAQ",
-        "close": 256.3699951171875,
-        "lower": 229.3669437655799,
-        "middle": 253.06849899291993,
-        "upper": 276.77005422025996,
-        "rvol": 2.6389140569117053,
-        "dollar_volume30": 172798385.28077394,
-        "crossed_zone": {
-          "lower": 251.19250361124674,
-          "upper": 255.5300038655599,
-          "volume_share": 0.19932380996126808
-        },
-        "upper_room": 0.07957272493509837,
-        "next_resistance": {
-          "lower": 259.86750411987305,
-          "upper": 268.54250462849933,
-          "volume_share": 0.2818187417476462
-        },
-        "reference_target": 259.86750411987305,
-        "reward_risk": 4.163744557944691,
-        "sma5": 254.01600341796876,
-        "sma20": 253.06849899291993,
-        "sma200": 236.66919982910156,
-        "company_risk": {
-          "blocked": false,
-          "blocking_reason": null,
-          "alerts": [],
-          "market_cap": 21674649466.145508,
-          "filings_checked": true,
-          "fundamentals_checked": true,
-          "earnings": null
-        }
-      },
-      {
-        "ticker": "ELAN",
-        "name": "Elanco Animal Health Incorporated Common Stock",
-        "exchange": "NYSE",
-        "close": 27.09000015258789,
-        "lower": 25.503906465301664,
-        "middle": 27.14000005722046,
-        "upper": 28.776093649139252,
-        "rvol": 2.624178026067757,
-        "dollar_volume30": 172498431.7836712,
-        "crossed_zone": {
-          "lower": 26.1349999109904,
-          "upper": 26.967499891916912,
-          "volume_share": 0.34852933203793723
-        },
-        "upper_room": 0.062240438798605524,
-        "next_resistance": null,
-        "reference_target": 28.776093649139252,
-        "reward_risk": 13.76399925449964,
-        "sma5": 27.255999755859374,
-        "sma20": 27.14000005722046,
-        "sma200": 24.08144998550415,
-        "company_risk": {
-          "blocked": false,
-          "blocking_reason": null,
-          "alerts": [],
-          "market_cap": 13540315321.297558,
-          "filings_checked": true,
-          "fundamentals_checked": true,
-          "earnings": null
-        }
-      },
-      {
-        "ticker": "TENB",
-        "name": "Tenable Holdings, Inc. - Common Stock",
-        "exchange": "NASDAQ",
-        "close": 57.18000030517578,
-        "lower": 42.64684564639451,
-        "middle": 51.27350044250488,
-        "upper": 59.900155238615255,
-        "rvol": 2.799862758462587,
-        "dollar_volume30": 166944799.16060892,
-        "crossed_zone": {
-          "lower": 51.51333427429199,
-          "upper": 55.663333892822266,
-          "volume_share": 0.4470259027324038
-        },
-        "upper_room": 0.047571789418008326,
-        "next_resistance": null,
-        "reference_target": 59.900155238615255,
-        "reward_risk": 1.793509048056535,
-        "sma5": 53.3879997253418,
-        "sma20": 51.27350044250488,
-        "sma200": 33.31385010719299,
-        "company_risk": {
-          "blocked": false,
-          "blocking_reason": null,
-          "alerts": [
-            {
-              "date": "2026-11-03",
-              "message": "최신 보고서의 주주 몫 자산(자기자본)이 마이너스입니다.",
-              "form": "10-Q",
-              "url": "https://www.sec.gov/Archives/edgar/data/1660280/000166028026000054/0001660280-26-000054-index.htm",
-              "guidance": "부채 대비 완충 여력이 낮을 수 있습니다. 최근 자금 조달과 부채 만기를 함께 확인할 사안입니다."
-            }
-          ],
-          "market_cap": 5975745915.0331955,
-          "filings_checked": true,
-          "fundamentals_checked": true,
-          "earnings": null
-        }
-      },
-      {
-        "ticker": "OLLI",
-        "name": "Ollie's Bargain Outlet Holdings, Inc. - Common Stock",
-        "exchange": "NASDAQ",
-        "close": 98.55000305175781,
-        "lower": 89.41840364942644,
-        "middle": 94.45050010681152,
-        "upper": 99.4825965641966,
-        "rvol": 0.9801085623262087,
-        "dollar_volume30": 154307346.75602874,
-        "crossed_zone": {
-          "lower": 92.29166603088379,
-          "upper": 96.06666564941406,
-          "volume_share": 0.5607084259254965
-        },
-        "upper_room": 0.009463150518107977,
-        "next_resistance": null,
-        "reference_target": 99.4825965641966,
-        "reward_risk": 0.3755403963869801,
-        "sma5": 96.6520004272461,
-        "sma20": 94.45050010681152,
-        "sma200": 84.32432493209839,
-        "company_risk": {
-          "blocked": false,
-          "blocking_reason": null,
-          "alerts": [],
-          "market_cap": 5779007065.656158,
-          "filings_checked": true,
-          "fundamentals_checked": true,
-          "earnings": null
-        }
-      },
-      {
-        "ticker": "LFST",
-        "name": "LifeStance Health Group, Inc. - Common Stock",
-        "exchange": "NASDAQ",
-        "close": 15.149999618530273,
-        "lower": 13.38882783418414,
-        "middle": 14.36149983406067,
-        "upper": 15.3341718339372,
-        "rvol": 0.9444215206758559,
-        "dollar_volume30": 145092103.4505866,
-        "crossed_zone": {
-          "lower": 14.532500267028809,
-          "upper": 14.816250324249268,
-          "volume_share": 0.1447336576288736
-        },
-        "upper_room": 0.012156582181141573,
-        "next_resistance": null,
-        "reference_target": 15.3341718339372,
-        "reward_risk": 0.5518280294904815,
-        "sma5": 14.805999755859375,
-        "sma20": 14.36149983406067,
-        "sma200": 10.542974987030028,
-        "company_risk": {
-          "blocked": false,
-          "blocking_reason": null,
-          "alerts": [],
-          "market_cap": 5759889323.568748,
-          "filings_checked": true,
-          "fundamentals_checked": true,
-          "earnings": null
-        }
-      },
-      {
-        "ticker": "CVLT",
-        "name": "Commvault Systems, Inc. - Common Stock",
-        "exchange": "NASDAQ",
-        "close": 179.3699951171875,
-        "lower": 148.42419499826738,
-        "middle": 166.99399795532227,
-        "upper": 185.56380091237716,
-        "rvol": 2.243637839300207,
-        "dollar_volume30": 113943580.45692138,
-        "crossed_zone": {
-          "lower": 167.7125015258789,
-          "upper": 177.48500061035156,
-          "volume_share": 0.4234364638433078
-        },
-        "upper_room": 0.034530891251589146,
-        "next_resistance": null,
-        "reference_target": 185.56380091237716,
-        "reward_risk": 3.2858481935771207,
-        "sma5": 171.24599609375,
-        "sma20": 166.99399795532227,
-        "sma200": 130.60540016174318,
-        "company_risk": {
-          "blocked": false,
-          "blocking_reason": null,
-          "alerts": [],
-          "market_cap": 7338491247.901489,
+          "market_cap": 3472742052.4717865,
           "filings_checked": true,
           "fundamentals_checked": true,
           "earnings": null
         }
       }
     ],
-    "risk_checked_at": "2026-12-18T22:03:01.415263+00:00",
+    "risk_checked_at": "2026-12-21T22:03:17.474570+00:00",
     "halts_checked": true,
     "excluded": [],
     "risk_version": 1
@@ -875,6 +847,10 @@
       "error": "too many missing OHLCV values"
     },
     {
+      "ticker": "AGM-A",
+      "error": "stale price: 2026-12-18, expected 2026-12-21"
+    },
+    {
       "ticker": "AGMB",
       "error": "too many missing OHLCV values"
     },
@@ -952,7 +928,7 @@
     },
     {
       "ticker": "AKO-A",
-      "error": "stale price: 2026-12-17, expected 2026-12-18"
+      "error": "stale price: 2026-12-18, expected 2026-12-21"
     },
     {
       "ticker": "AKTS",
@@ -1067,10 +1043,6 @@
       "error": "stock split in price history; excluded from scan"
     },
     {
-      "ticker": "APLM",
-      "error": "stale price: 2026-12-17, expected 2026-12-18"
-    },
-    {
       "ticker": "APMC",
       "error": "too many missing OHLCV values"
     },
@@ -1109,6 +1081,10 @@
     {
       "ticker": "ARAY",
       "error": "stock split in price history; excluded from scan"
+    },
+    {
+      "ticker": "ARBB",
+      "error": "stale price: 2026-12-18, expected 2026-12-21"
     },
     {
       "ticker": "ARCI",
@@ -1189,10 +1165,6 @@
     {
       "ticker": "AUC",
       "error": "stock split in price history; excluded from scan"
-    },
-    {
-      "ticker": "AUGO",
-      "error": "too many missing OHLCV values"
     },
     {
       "ticker": "AURE",
@@ -1375,10 +1347,6 @@
       "error": "too many missing OHLCV values"
     },
     {
-      "ticker": "BIO-B",
-      "error": "stale price: 2026-12-17, expected 2026-12-18"
-    },
-    {
       "ticker": "BIOT",
       "error": "too many missing OHLCV values"
     },
@@ -1444,7 +1412,7 @@
     },
     {
       "ticker": "BMHL",
-      "error": "stale price: 2026-12-17, expected 2026-12-18"
+      "error": "stale price: 2026-12-18, expected 2026-12-21"
     },
     {
       "ticker": "BMM",
@@ -1469,6 +1437,10 @@
     {
       "ticker": "BOBS",
       "error": "too many missing OHLCV values"
+    },
+    {
+      "ticker": "BOLD",
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "BOT",
@@ -1501,6 +1473,10 @@
     {
       "ticker": "BREZ",
       "error": "too many missing OHLCV values"
+    },
+    {
+      "ticker": "BRID",
+      "error": "stale price: 2026-12-18, expected 2026-12-21"
     },
     {
       "ticker": "BRKH",
@@ -1552,7 +1528,7 @@
     },
     {
       "ticker": "BTTC",
-      "error": "too many missing OHLCV values"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "BUDA",
@@ -1627,10 +1603,6 @@
       "error": "too many missing OHLCV values"
     },
     {
-      "ticker": "CBIO",
-      "error": "stock split in price history; excluded from scan"
-    },
-    {
       "ticker": "CBK",
       "error": "too many missing OHLCV values"
     },
@@ -1644,7 +1616,7 @@
     },
     {
       "ticker": "CCAQ",
-      "error": "stale price: 2026-12-17, expected 2026-12-18"
+      "error": "stale price: 2026-12-18, expected 2026-12-21"
     },
     {
       "ticker": "CCCT",
@@ -1657,10 +1629,6 @@
     {
       "ticker": "CCTG",
       "error": "stock split in price history; excluded from scan"
-    },
-    {
-      "ticker": "CCZ",
-      "error": "stale price: 2026-12-17, expected 2026-12-18"
     },
     {
       "ticker": "CDLX",
@@ -1729,6 +1697,10 @@
     {
       "ticker": "CHGA",
       "error": "stock split in price history; excluded from scan"
+    },
+    {
+      "ticker": "CHNR",
+      "error": "stale price: 2026-12-18, expected 2026-12-21"
     },
     {
       "ticker": "CHOW",
@@ -1812,7 +1784,7 @@
     },
     {
       "ticker": "CNEY",
-      "error": "stale price: 2026-12-17, expected 2026-12-18"
+      "error": "stale price: 2026-12-18, expected 2026-12-21"
     },
     {
       "ticker": "CNSP",
@@ -1841,14 +1813,6 @@
     {
       "ticker": "COOK",
       "error": "stock split in price history; excluded from scan"
-    },
-    {
-      "ticker": "COOT",
-      "error": "stock split in price history; excluded from scan"
-    },
-    {
-      "ticker": "COPL",
-      "error": "stale price: 2026-12-17, expected 2026-12-18"
     },
     {
       "ticker": "COPR",
@@ -2064,7 +2028,7 @@
     },
     {
       "ticker": "DTSQ",
-      "error": "stale price: 2026-12-17, expected 2026-12-18"
+      "error": "stale price: 2026-12-18, expected 2026-12-21"
     },
     {
       "ticker": "DXST",
@@ -2121,6 +2085,10 @@
     {
       "ticker": "ELE",
       "error": "stock split in price history; excluded from scan"
+    },
+    {
+      "ticker": "ELLO",
+      "error": "stale price: 2026-12-18, expected 2026-12-21"
     },
     {
       "ticker": "ELMT",
@@ -2248,7 +2216,7 @@
     },
     {
       "ticker": "FACT",
-      "error": "stale price: 2026-12-17, expected 2026-12-18"
+      "error": "stale price: 2026-12-18, expected 2026-12-21"
     },
     {
       "ticker": "FBDT",
@@ -2432,14 +2400,10 @@
     },
     {
       "ticker": "FSHP",
-      "error": "stale price: 2026-12-17, expected 2026-12-18"
+      "error": "stale price: 2026-12-18, expected 2026-12-21"
     },
     {
       "ticker": "FTFT",
-      "error": "stock split in price history; excluded from scan"
-    },
-    {
-      "ticker": "FTH",
       "error": "stock split in price history; excluded from scan"
     },
     {
@@ -2548,15 +2512,23 @@
     },
     {
       "ticker": "GJH",
-      "error": "stale price: 2026-12-17, expected 2026-12-18"
+      "error": "stale price: 2026-12-18, expected 2026-12-21"
     },
     {
       "ticker": "GJP",
-      "error": "stale price: 2026-12-17, expected 2026-12-18"
+      "error": "stale price: 2026-12-18, expected 2026-12-21"
     },
     {
       "ticker": "GJR",
-      "error": "stale price: 2026-12-17, expected 2026-12-18"
+      "error": "stale price: 2026-12-18, expected 2026-12-21"
+    },
+    {
+      "ticker": "GJS",
+      "error": "stale price: 2026-12-18, expected 2026-12-21"
+    },
+    {
+      "ticker": "GJT",
+      "error": "stale price: 2026-12-18, expected 2026-12-21"
     },
     {
       "ticker": "GLE",
@@ -2631,16 +2603,16 @@
       "error": "too many missing OHLCV values"
     },
     {
-      "ticker": "GPAT",
-      "error": "stale price: 2026-12-17, expected 2026-12-18"
-    },
-    {
       "ticker": "GPUS",
       "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "GRDX",
       "error": "stock split in price history; excluded from scan"
+    },
+    {
+      "ticker": "GRF",
+      "error": "stale price: 2026-12-18, expected 2026-12-21"
     },
     {
       "ticker": "GRI",
@@ -2669,10 +2641,6 @@
     {
       "ticker": "GTBP",
       "error": "stock split in price history; excluded from scan"
-    },
-    {
-      "ticker": "GTEN",
-      "error": "stale price: 2026-12-17, expected 2026-12-18"
     },
     {
       "ticker": "GTERA",
@@ -2736,7 +2704,7 @@
     },
     {
       "ticker": "HCHL",
-      "error": "stale price: 2026-12-17, expected 2026-12-18"
+      "error": "stale price: 2026-12-18, expected 2026-12-21"
     },
     {
       "ticker": "HCIC",
@@ -2815,10 +2783,6 @@
       "error": "too many missing OHLCV values"
     },
     {
-      "ticker": "HTLM",
-      "error": "stale price: 2026-12-17, expected 2026-12-18"
-    },
-    {
       "ticker": "HTOO",
       "error": "stock split in price history; excluded from scan"
     },
@@ -2864,10 +2828,6 @@
     },
     {
       "ticker": "IBG",
-      "error": "stock split in price history; excluded from scan"
-    },
-    {
-      "ticker": "IBKR",
       "error": "stock split in price history; excluded from scan"
     },
     {
@@ -2927,6 +2887,10 @@
       "error": "stock split in price history; excluded from scan"
     },
     {
+      "ticker": "IMTE",
+      "error": "too many missing OHLCV values"
+    },
+    {
       "ticker": "IMUX",
       "error": "stock split in price history; excluded from scan"
     },
@@ -2984,6 +2948,10 @@
     },
     {
       "ticker": "IOTR",
+      "error": "stock split in price history; excluded from scan"
+    },
+    {
+      "ticker": "IP",
       "error": "stock split in price history; excluded from scan"
     },
     {
@@ -3075,6 +3043,10 @@
       "error": "too many missing OHLCV values"
     },
     {
+      "ticker": "JBK",
+      "error": "stale price: 2026-12-18, expected 2026-12-21"
+    },
+    {
       "ticker": "JDZG",
       "error": "stock split in price history; excluded from scan"
     },
@@ -3151,16 +3123,8 @@
       "error": "too many missing OHLCV values"
     },
     {
-      "ticker": "KELYB",
-      "error": "stale price: 2026-12-17, expected 2026-12-18"
-    },
-    {
       "ticker": "KEYY",
       "error": "too many missing OHLCV values"
-    },
-    {
-      "ticker": "KFII",
-      "error": "stale price: 2026-12-17, expected 2026-12-18"
     },
     {
       "ticker": "KIDZ",
@@ -3180,10 +3144,6 @@
     },
     {
       "ticker": "KLRA",
-      "error": "too many missing OHLCV values"
-    },
-    {
-      "ticker": "KMRK",
       "error": "too many missing OHLCV values"
     },
     {
@@ -3219,10 +3179,6 @@
       "error": "stock split in price history; excluded from scan"
     },
     {
-      "ticker": "KYNB",
-      "error": "stock split in price history; excluded from scan"
-    },
-    {
       "ticker": "LABT",
       "error": "stock split in price history; excluded from scan"
     },
@@ -3236,10 +3192,6 @@
     },
     {
       "ticker": "LATA",
-      "error": "too many missing OHLCV values"
-    },
-    {
-      "ticker": "LAWR",
       "error": "too many missing OHLCV values"
     },
     {
@@ -3376,7 +3328,7 @@
     },
     {
       "ticker": "LPAA",
-      "error": "stale price: 2026-12-17, expected 2026-12-18"
+      "error": "stale price: 2026-12-18, expected 2026-12-21"
     },
     {
       "ticker": "LPCV",
@@ -3397,10 +3349,6 @@
     {
       "ticker": "LTGR",
       "error": "too many missing OHLCV values"
-    },
-    {
-      "ticker": "LUD",
-      "error": "stale price: 2026-12-17, expected 2026-12-18"
     },
     {
       "ticker": "LVLU",
@@ -3523,10 +3471,6 @@
       "error": "stock split in price history; excluded from scan"
     },
     {
-      "ticker": "MGRT",
-      "error": "too many missing OHLCV values"
-    },
-    {
       "ticker": "MH",
       "error": "too many missing OHLCV values"
     },
@@ -3557,10 +3501,6 @@
     {
       "ticker": "MKLY",
       "error": "too many missing OHLCV values"
-    },
-    {
-      "ticker": "MKTX",
-      "error": "stale price: 2026-12-17, expected 2026-12-18"
     },
     {
       "ticker": "MKZR",
@@ -3616,7 +3556,7 @@
     },
     {
       "ticker": "MOG-B",
-      "error": "stale price: 2026-12-17, expected 2026-12-18"
+      "error": "stale price: 2026-12-18, expected 2026-12-21"
     },
     {
       "ticker": "MOVE",
@@ -3669,6 +3609,10 @@
     {
       "ticker": "MTAL",
       "error": "too many missing OHLCV values"
+    },
+    {
+      "ticker": "MTEK",
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "MTEN",
@@ -3767,6 +3711,10 @@
       "error": "stock split in price history; excluded from scan"
     },
     {
+      "ticker": "NCTY",
+      "error": "stale price: 2026-12-18, expected 2026-12-21"
+    },
+    {
       "ticker": "NDLS",
       "error": "stock split in price history; excluded from scan"
     },
@@ -3828,7 +3776,7 @@
     },
     {
       "ticker": "NOEM",
-      "error": "stale price: 2026-12-17, expected 2026-12-18"
+      "error": "stale price: 2026-12-18, expected 2026-12-21"
     },
     {
       "ticker": "NOMA",
@@ -3944,7 +3892,7 @@
     },
     {
       "ticker": "OACC",
-      "error": "stale price: 2026-12-17, expected 2026-12-18"
+      "error": "stale price: 2026-12-18, expected 2026-12-21"
     },
     {
       "ticker": "OBA",
@@ -4163,6 +4111,10 @@
       "error": "stock split in price history; excluded from scan"
     },
     {
+      "ticker": "PFX",
+      "error": "stale price: 2026-12-18, expected 2026-12-21"
+    },
+    {
       "ticker": "PICS",
       "error": "too many missing OHLCV values"
     },
@@ -4180,7 +4132,7 @@
     },
     {
       "ticker": "PLMK",
-      "error": "stale price: 2026-12-17, expected 2026-12-18"
+      "error": "stale price: 2026-12-18, expected 2026-12-21"
     },
     {
       "ticker": "PLRZ",
@@ -4228,7 +4180,7 @@
     },
     {
       "ticker": "POLE",
-      "error": "stale price: 2026-12-17, expected 2026-12-18"
+      "error": "stale price: 2026-12-18, expected 2026-12-21"
     },
     {
       "ticker": "POM",
@@ -4347,6 +4299,10 @@
       "error": "too many missing OHLCV values"
     },
     {
+      "ticker": "PYT",
+      "error": "stale price: 2026-12-18, expected 2026-12-21"
+    },
+    {
       "ticker": "Q",
       "error": "too many missing OHLCV values"
     },
@@ -4397,10 +4353,6 @@
     {
       "ticker": "QVCG",
       "error": "too many missing OHLCV values"
-    },
-    {
-      "ticker": "RAC",
-      "error": "stale price: 2026-12-17, expected 2026-12-18"
     },
     {
       "ticker": "RACC",
@@ -4487,20 +4439,12 @@
       "error": "too many missing OHLCV values"
     },
     {
-      "ticker": "RGC",
-      "error": "stock split in price history; excluded from scan"
-    },
-    {
       "ticker": "RGNT",
       "error": "too many missing OHLCV values"
     },
     {
       "ticker": "RGR",
       "error": "stock split in price history; excluded from scan"
-    },
-    {
-      "ticker": "RIBB",
-      "error": "stale price: 2026-12-17, expected 2026-12-18"
     },
     {
       "ticker": "RIME",
@@ -4831,10 +4775,6 @@
       "error": "too many missing OHLCV values"
     },
     {
-      "ticker": "SNTG",
-      "error": "stale price: 2026-12-17, expected 2026-12-18"
-    },
-    {
       "ticker": "SNTI",
       "error": "too many missing OHLCV values"
     },
@@ -4860,7 +4800,7 @@
     },
     {
       "ticker": "SOS",
-      "error": "stock split in price history; excluded from scan"
+      "error": "too many missing OHLCV values"
     },
     {
       "ticker": "SOWG",
@@ -4972,7 +4912,7 @@
     },
     {
       "ticker": "SVCC",
-      "error": "stale price: 2026-12-17, expected 2026-12-18"
+      "error": "stale price: 2026-12-18, expected 2026-12-21"
     },
     {
       "ticker": "SVIV",
@@ -5004,7 +4944,7 @@
     },
     {
       "ticker": "TAVI",
-      "error": "stale price: 2026-12-17, expected 2026-12-18"
+      "error": "stale price: 2026-12-18, expected 2026-12-21"
     },
     {
       "ticker": "TBCV",
@@ -5151,10 +5091,6 @@
       "error": "stock split in price history; excluded from scan"
     },
     {
-      "ticker": "TRSG",
-      "error": "stale price: 2026-12-17, expected 2026-12-18"
-    },
-    {
       "ticker": "TRT",
       "error": "stock split in price history; excluded from scan"
     },
@@ -5175,10 +5111,6 @@
       "error": "too many missing OHLCV values"
     },
     {
-      "ticker": "TVAI",
-      "error": "stale price: 2026-12-17, expected 2026-12-18"
-    },
-    {
       "ticker": "TVGN",
       "error": "stock split in price history; excluded from scan"
     },
@@ -5196,7 +5128,7 @@
     },
     {
       "ticker": "UCFI",
-      "error": "stale price: 2026-12-17, expected 2026-12-18"
+      "error": "stale price: 2026-12-18, expected 2026-12-21"
     },
     {
       "ticker": "UFG",
@@ -5237,6 +5169,10 @@
     {
       "ticker": "UTF",
       "error": "stock split in price history; excluded from scan"
+    },
+    {
+      "ticker": "UYSC",
+      "error": "stale price: 2026-12-18, expected 2026-12-21"
     },
     {
       "ticker": "UZX",
@@ -5313,6 +5249,10 @@
     {
       "ticker": "VJET",
       "error": "stock split in price history; excluded from scan"
+    },
+    {
+      "ticker": "VLOS",
+      "error": "stale price: 2026-12-18, expected 2026-12-21"
     },
     {
       "ticker": "VMAR",
@@ -5456,7 +5396,7 @@
     },
     {
       "ticker": "WSO-B",
-      "error": "stale price: 2026-12-17, expected 2026-12-18"
+      "error": "stale price: 2026-12-18, expected 2026-12-21"
     },
     {
       "ticker": "WSTN",
