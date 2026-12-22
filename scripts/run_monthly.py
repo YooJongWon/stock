@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import argparse
 import json
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 
 import exchange_calendars as xc
 
@@ -12,7 +12,7 @@ from data_provider import DataProvider, UniverseProvider
 from indicators import spy_market_regime
 from market_calendar import batch_day_us_session, is_exchange_session, latest_completed_session, previous_korea_date
 from monthly_company_risk import review_monthly_companies
-from monthly_momentum import MonthlyMomentum, MonthlyRiskMonitor, assess_monthly_ranking, pending_month_end, publish_monthly
+from monthly_momentum import MonthlyMomentum, MonthlyRiskMonitor, assess_monthly_ranking, pending_month_end, publish_monthly, select_monthly_candidates
 from sector_performance import daily_price_change, daily_sector_performance, monthly_stock_sectors
 
 
@@ -83,11 +83,13 @@ def main(argv: list[str] | None = None) -> int:
         raise RuntimeError(f"SPY close unconfirmed for {reference_date}")
 
     ranking_quality = current.get("monthly_ranking_quality")
-    if month_end is not None:
-        ranking = MonthlyMomentum(month_end)
+    backfill_pool = bool(monthly and not monthly.get("candidate_pool"))
+    ranking_date = month_end or (date.fromisoformat(monthly["reference_date"]) if backfill_pool else None)
+    if ranking_date is not None:
+        ranking = MonthlyMomentum(ranking_date)
         members = list(UniverseProvider().get())
         for member in members:
-            quote = prices.history(member["ticker"], month_end)
+            quote = prices.history(member["ticker"], ranking_date)
             if quote.frame is None:
                 continue
             try:
@@ -101,7 +103,7 @@ def main(argv: list[str] | None = None) -> int:
 
     monitor = MonthlyRiskMonitor(reference_date, monthly)
     if monthly and str(reference_date) > monthly["reference_date"]:
-        for member in monthly["items"]:
+        for member in monthly.get("candidate_pool", monthly["items"]):
             ticker = member["ticker"]
             quote = spy if ticker == "SPY" else prices.history(ticker, reference_date)
             if quote.frame is not None:
@@ -132,12 +134,15 @@ def main(argv: list[str] | None = None) -> int:
                 "spy_change": spy_change,
                 "sector_change": changes_by_etf.get(stock_sectors.get(ticker)),
             }
-        monitored["company_risk"] = review_monthly_companies(monitored, attempted_at, price_context)
+        review_input = {**monitored, "items": monitored.get("candidate_pool", monitored["items"])}
+        monitored["company_risk"] = review_monthly_companies(review_input, attempted_at, price_context)
+        monitored = select_monthly_candidates(monitored, monitored["company_risk"])
     now = datetime.now(timezone.utc).isoformat()
     ranking_held = ranking_quality and ranking_quality["status"] == "held"
+    risk_screen_underfilled = monitored and monitored.get("risk_screen", {}).get("status") == "underfilled"
     payload = {
         "schema_version": 1,
-        "status": "degraded" if unchecked or ranking_held else "success",
+        "status": "degraded" if unchecked or ranking_held or risk_screen_underfilled else "success",
         "last_successful_run_at": now,
         "data_date": str(reference_date),
         "spy_regime": market["market_regime"],
