@@ -97,6 +97,7 @@ class Screener:
                "fundamental_missing_fields":{}, "fundamental_failure_examples":[],
                "fundamental_diagnostics":[],
                "data_failures":0,"price_history_failures":0,"instrument_lookup_failures":0,
+               "price_history_workers":self.price_workers,
                "instrument_rejections":0,"instrument_lookup_examples":[],
                "data_failure_examples":[],"data_failure_categories":{},
                "spy_regime":"UNKNOWN","spy_roc63":None}
@@ -116,6 +117,7 @@ class Screener:
 
         stats["sector_performance"] = self._sector_performance(reference_date)
 
+        price_stage_started = time.monotonic()
         LOG.info("Price-history workers: %d", self.price_workers)
         for index,(member,result) in enumerate(self._price_history_results(members,reference_date),1):
             ticker=member["ticker"]
@@ -166,6 +168,8 @@ class Screener:
                 LOG.warning("%s price screening failed: %s",ticker,error_text)
                 rows.append(_data_error_row(ticker,reference_date,member,error_text))
 
+        stats["price_and_technical_seconds"] = round(time.monotonic() - price_stage_started, 3)
+        fundamentals_started = time.monotonic()
         for index,(member,data_source,tech) in enumerate(candidates,1):
             ticker=member["ticker"]
             try:
@@ -362,6 +366,7 @@ class Screener:
                 row["Technical Prefilter Pass"]=True; row["Fundamental Error"]=error_text
                 rows.append(row)
 
+        stats["fundamental_stage_seconds"] = round(time.monotonic() - fundamentals_started, 3)
         # Required order: BUY, WATCH, REJECT; BUY ranking follows requested tie-breakers.
         def sort_key(row):
             return ({"BUY":0,"WATCH":1,"REJECT":2}.get(row.get("Final"),3),
