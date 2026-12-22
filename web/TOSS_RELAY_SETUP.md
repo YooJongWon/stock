@@ -78,4 +78,4 @@ sudo tailscale funnel status
 
 연결 후 계좌별 **현금 매수 가능 금액**에서 원화와 달러를 확인합니다. 이 항목은 토스증권 Open API의 `cashBuyingPower`입니다. 예수금 잔액은 공개 API에서 제공하지 않습니다. **조회 실패**가 표시되면 해당 통화 요청이 실패했거나 유효한 금액이 반환되지 않은 상태입니다.
 
-월별 손익에서 입출금 보정 계산을 사용하려면 중계 VM에도 최신 `web/relay/toss-relay.mts`와 `web/lib/toss.ts`를 배포해 서비스를 재시작해야 합니다. 최신 중계는 인증된 `/transactions?from=YYYY-MM-DD&to=YYYY-MM-DD` 요청을 제공합니다. 예전 중계가 남아 있으면 월별 손익은 거래내역을 확인할 수 없는 상태로 표시됩니다.
+
