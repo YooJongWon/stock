@@ -1,0 +1,12 @@
+[mcp_servers.tradingview]
+command = "uvx"
+args = [
+  "--from",
+  "git+https://github.com/bidouilles/mcp-tradingview-server.git@fd405ae7999f174bbd548d6313f1963d8ad2785c",
+  "mcp-tradingview",
+]
+
+[agents.trading_analyst]
+description = "Analyze this project's stock screener and momentum results, portfolio sizing, and risks without placing trades."
+config_file = "agents/trading-analyst.toml"
+nickname_candidates = ["Market Analyst"]
