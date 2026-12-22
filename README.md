@@ -108,3 +108,14 @@ npm run dev
 비공개 저장소 연결과 별개로 Vercel Hobby로 배포한 사이트와 JSON/CSV URL은 공개됩니다. 페이지 검색 색인은 비활성화했지만 URL 접근을 막지는 않으므로, 공개해도 되는 종목 및 지표만 저장소에 게시해야 합니다. 개인 정보와 API 키는 게시하지 않습니다.
 
 스케줄된 워크플로 실행은 전날 XNYS 거래일이 없거나 마지막 XNYS 기준일이 이미 게시된 날짜와 같으면 건너뜁니다. 수동 실행은 같은 세션도 다시 계산합니다.
+
+## Codex 분석 도구
+
+이 설정은 Codex에서 프로젝트를 열어 분석할 때 사용합니다. 저장소 루트의 `.codex/config.toml`은 읽기 전용 TradingView MCP와 `trading_analyst` 에이전트를 등록하고, Codex가 저장소를 신뢰된 프로젝트로 열릴 때 적용됩니다. TradingView MCP를 처음 실행하려면 `uv`가 설치되어 있어야 하며, Codex의 서버 연결 승인도 필요할 수 있습니다.
+
+- `trading_analyst`: 저장소의 후보·시장 상태·회사 위험 정보를 근거로 분석하는 읽기 전용 에이전트입니다. 주문을 실행하지 않습니다.
+- `$day-trader`: 기존 스윙 및 월간 모멘텀 규칙을 바탕으로 후보와 포트폴리오를 해석합니다.
+- `$screener-data-reliability`: 오래된 시세와 SEC 재무자료 누락을 점검합니다.
+- TradingView MCP는 지표와 OHLCV를 보조 조회합니다. 외부 시세는 지연·누락될 수 있으므로 Python 스크리너의 기준일 및 SEC 검증 결과를 대체하지 않습니다.
+
+**Codex 설정은 GitHub Actions 배치 실행에 연결되어 있지 않습니다.** Actions는 이전과 같이 `scripts.run_monthly` 및 `momentum.screen` 같은 기존 Python 모듈을 실행하며, Codex 에이전트나 TradingView MCP를 호출하지 않습니다. 따라서 배치 결과·종목 후보·점수 계산은 이 설정만으로 달라지지 않습니다. 달라지는 것은 Codex에서 수동으로 추가 분석을 요청할 때 사용할 수 있는 도구와 지침입니다.
