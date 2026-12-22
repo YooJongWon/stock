@@ -12,7 +12,7 @@ from data_provider import DataProvider, UniverseProvider
 from indicators import spy_market_regime
 from market_calendar import batch_day_us_session, is_exchange_session, latest_completed_session, previous_korea_date
 from monthly_company_risk import review_monthly_companies
-from monthly_momentum import MonthlyMomentum, MonthlyRiskMonitor, assess_monthly_ranking, pending_month_end, publish_monthly, select_monthly_candidates
+from monthly_momentum import BOOTSTRAP_SOURCE, MonthlyMomentum, MonthlyRiskMonitor, assess_monthly_ranking, pending_month_end, publish_monthly, select_monthly_candidates
 from sector_performance import daily_price_change, daily_sector_performance, monthly_stock_sectors
 
 
@@ -83,7 +83,10 @@ def main(argv: list[str] | None = None) -> int:
         raise RuntimeError(f"SPY close unconfirmed for {reference_date}")
 
     ranking_quality = current.get("monthly_ranking_quality")
-    backfill_pool = bool(monthly and not monthly.get("candidate_pool"))
+    backfill_pool = bool(
+        monthly and not monthly.get("candidate_pool")
+        and monthly.get("source") != BOOTSTRAP_SOURCE
+    )
     ranking_date = month_end or (date.fromisoformat(monthly["reference_date"]) if backfill_pool else None)
     if ranking_date is not None:
         ranking = MonthlyMomentum(ranking_date)
@@ -136,7 +139,10 @@ def main(argv: list[str] | None = None) -> int:
             }
         review_input = {**monitored, "items": monitored.get("candidate_pool", monitored["items"])}
         monitored["company_risk"] = review_monthly_companies(review_input, attempted_at, price_context)
-        monitored = select_monthly_candidates(monitored, monitored["company_risk"])
+        if monitored.get("candidate_pool") and all(
+            item.get("status") != "pending" for item in risk_items.values()
+        ):
+            monitored = select_monthly_candidates(monitored, monitored["company_risk"])
     now = datetime.now(timezone.utc).isoformat()
     ranking_held = ranking_quality and ranking_quality["status"] == "held"
     risk_screen_underfilled = monitored and monitored.get("risk_screen", {}).get("status") == "underfilled"
