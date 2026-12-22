@@ -119,9 +119,7 @@ def main(argv: list[str] | None = None) -> int:
     ]
     sectors = daily_sector_performance(prices, reference_date)
     stock_sectors = monthly_stock_sectors(monthly, current.get("stock_sectors") or {})
-    if monitored and monitored.get("candidate_pool") and all(
-        item.get("status") != "pending" for item in risk_items.values()
-    ):
+    if monitored:
         previous_date = xc.get_calendar("XNYS").previous_session(reference_date).date()
         try:
             spy_change = daily_price_change(spy.frame, reference_date, previous_date)
@@ -141,7 +139,10 @@ def main(argv: list[str] | None = None) -> int:
             }
         review_input = {**monitored, "items": monitored.get("candidate_pool", monitored["items"])}
         monitored["company_risk"] = review_monthly_companies(review_input, attempted_at, price_context)
-        monitored = select_monthly_candidates(monitored, monitored["company_risk"])
+        if monitored.get("candidate_pool") and all(
+            item.get("status") != "pending" for item in risk_items.values()
+        ):
+            monitored = select_monthly_candidates(monitored, monitored["company_risk"])
     now = datetime.now(timezone.utc).isoformat()
     ranking_held = ranking_quality and ranking_quality["status"] == "held"
     risk_screen_underfilled = monitored and monitored.get("risk_screen", {}).get("status") == "underfilled"
