@@ -118,4 +118,4 @@ npm run dev
 - `$screener-data-reliability`: 오래된 시세와 SEC 재무자료 누락을 점검합니다.
 - TradingView MCP는 지표와 OHLCV를 보조 조회합니다. 외부 시세는 지연·누락될 수 있으므로 Python 스크리너의 기준일 및 SEC 검증 결과를 대체하지 않습니다.
 
-**Codex 설정은 GitHub Actions 배치 실행에 연결되어 있지 않습니다.** Actions는 이전과 같이 `scripts.run_monthly` 및 `momentum.screen` 같은 기존 Python 모듈을 실행하며, Codex 에이전트나 TradingView MCP를 호출하지 않습니다. 따라서 배치 결과·종목 후보·점수 계산은 이 설정만으로 달라지지 않습니다. 달라지는 것은 Codex에서 수동으로 추가 분석을 요청할 때 사용할 수 있는 도구와 지침입니다.
+**Codex 에이전트와 TradingView MCP 자체는 GitHub Actions에서 실행하지 않습니다.** 월간 배치는 Python에 구현된 별도의 2차 점검을 수행합니다. 모멘텀 순위 상위 50개를 대상으로 SEC 공시·재무 상태와 리밸런싱 이후 가격 위험을 확인한 뒤, `review` 또는 확인 불가 기업, `severe` 또는 확인 불가 가격 위험은 제외하고 다음 순위 후보로 대체합니다. `watch` 및 가격 `warning`은 경고 정보와 함께 허용합니다. 10개를 채우지 못하면 가능한 수만 게시하고 실행 상태를 `degraded`로 표시합니다. 이 점검은 스킬 파일이나 Codex 호출이 아니라 기존 Python 점검 규칙을 배치에 적용한 것입니다.
