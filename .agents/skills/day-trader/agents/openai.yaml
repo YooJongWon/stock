@@ -1,0 +1,6 @@
+interface:
+  display_name: "Day Trader"
+  short_description: "Apply project strategy and risk checks"
+  default_prompt: "Use $day-trader to review the latest candidates and explain the evidence and risks."
+policy:
+  allow_implicit_invocation: true
