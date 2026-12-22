@@ -1,0 +1,6 @@
+interface:
+  display_name: "Screener Data Reliability"
+  short_description: "Diagnose stale and missing screener data"
+  default_prompt: "Use $screener-data-reliability to diagnose this screener data issue without changing the strategy."
+policy:
+  allow_implicit_invocation: true
