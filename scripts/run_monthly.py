@@ -143,6 +143,9 @@ def main(argv: list[str] | None = None) -> int:
             item.get("status") != "pending" for item in risk_items.values()
         ):
             monitored = select_monthly_candidates(monitored, monitored["company_risk"])
+            # Resolve sectors again after risk screening so newly promoted reserve
+            # candidates are included in the dashboard's sector mapping.
+            stock_sectors = monthly_stock_sectors(monitored, stock_sectors)
     now = datetime.now(timezone.utc).isoformat()
     ranking_held = ranking_quality and ranking_quality["status"] == "held"
     risk_screen_underfilled = monitored and monitored.get("risk_screen", {}).get("status") == "underfilled"
