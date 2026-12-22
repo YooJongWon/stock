@@ -150,7 +150,7 @@ def test_month_end_rebuilds_rankings_and_waits_for_first_close(tmp_path, monkeyp
     assert result["monthly_ranking_quality"]["status"] == "published"
     monthly = result["monthly_momentum"]
     assert monthly["previous"] == previous
-    assert monthly["daily_risk"]["items"] == {ticker: {"status": "pending"} for ticker in tickers[:10]}
+    assert monthly["daily_risk"]["items"] == {ticker: {"status": "pending"} for ticker in tickers[:11]}
 
     calls.clear()
     assert run_monthly.main(["--skip-unchanged"]) == 0
