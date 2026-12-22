@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from datetime import timedelta
 import logging
+import threading
 import time
 
 import pandas as pd
@@ -41,6 +42,19 @@ class YFinanceProvider:
     def __init__(self, retries=3, history_delay=0.15):
         self.retries = retries
         self.history_delay = history_delay
+        self._history_slot_lock = threading.Lock()
+        self._next_history_slot = 0.0
+
+    def _wait_for_history_slot(self):
+        """Pace concurrent Yahoo requests globally for this provider instance."""
+        if not self.history_delay:
+            return
+        with self._history_slot_lock:
+            now = time.monotonic()
+            wait = max(0.0, self._next_history_slot - now)
+            if wait:
+                time.sleep(wait)
+            self._next_history_slot = time.monotonic() + self.history_delay
 
     def history(self, ticker: str, reference_date, period="2y"):
         errors = []
@@ -52,8 +66,7 @@ class YFinanceProvider:
         for sym in candidates:
             for attempt in range(self.retries + 1):
                 try:
-                    if self.history_delay:
-                        time.sleep(self.history_delay)
+                    self._wait_for_history_slot()
                     if attempt:
                         LOG.warning("yfinance retry %d/%d for %s", attempt, self.retries, sym)
                     raw = yf.Ticker(sym).history(
@@ -103,8 +116,7 @@ class YFinanceProvider:
 
     def _history_by_date(self, symbol, reference):
         # Request a fresh full history so differently adjusted series are never joined.
-        if self.history_delay:
-            time.sleep(self.history_delay)
+        self._wait_for_history_slot()
         raw = yf.Ticker(symbol).history(
             start=(reference - pd.DateOffset(years=2)).date().isoformat(),
             end=(reference.date() + timedelta(days=1)).isoformat(),
