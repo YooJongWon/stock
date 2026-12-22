@@ -194,7 +194,7 @@ function MonthlyStrategy({ result, marketSession, batchReferenceDate, failedSess
   return (
     <section className="monthly-dashboard" aria-label="월간 모멘텀 스크리너">
       <TabHeader title="월간 모멘텀"
-        description="최근 한 달을 제외한 상승률 상위 종목 중 월말 종가가 52주 최고 종가의 5% 이내인 종목을 추려 상위 10종목을 고릅니다."
+        description="최근 한 달을 제외한 수익률과 52주 고점 근접도를 기준으로 예비 후보 50개를 뽑고, SEC 공시·재무와 가격 위험을 2차 점검해 최대 10개를 표시합니다."
         details={[
           { label: "기준 미국장", date: marketDate, note: "일일 점검 종가" },
           { label: "데이터 갱신 (한국 시간)", timestamp: updatedAt },
@@ -372,15 +372,19 @@ function MonthlyStrategy({ result, marketSession, batchReferenceDate, failedSess
             </div>
             <div>
               <dt>4. 수익률 상위 10종목 선정</dt>
-              <dd>위 기준을 통과한 종목 가운데 수익률이 높은 순으로 <strong>상위 10종목</strong>을 선정합니다. 수익률이 같으면 티커 알파벳순입니다. 새로 편입된 종목은 다음 미국 거래일 개장에 매수를 검토합니다.</dd>
+              <dd>위 조건을 통과한 종목 중 수익률 상위 <strong>50개</strong>를 예비 후보로 둡니다. 이 50개를 순위대로 2차 점검해 최종 목록을 구성합니다.</dd>
             </div>
             <div>
-              <dt>새 목록을 게시하는 조건</dt>
-              <dd>전체 조회 대상의 <strong>75% 이상</strong>에서 필수 시세를 확보하고, 위 조건을 통과한 종목이 <strong>10개 이상</strong>이어야 합니다. 기준에 못 미치면 새 순위 게시를 보류하고 기존 목록이 있으면 유지합니다.</dd>
+              <dt>2차 기업·가격 위험 점검</dt>
+              <dd>상위 50개를 기준으로 최근 30일 SEC 공시와 최신 재무, 리밸런싱 이후 고점 대비 하락률을 점검합니다. 기업 <strong>review·확인 불가</strong>와 가격 <strong>severe(고점 대비 12% 이상 하락)·확인 불가</strong>는 제외합니다. 기업 <strong>watch</strong>와 가격 <strong>warning(8% 이상 12% 미만 하락)</strong>은 경고와 함께 허용합니다. 남은 후보는 원래 순위대로 10개까지 채우며, 10개를 채우지 못하면 가능한 수만 게시합니다.</dd>
             </div>
             <div>
-              <dt>선정 후 회사 위험 점검</dt>
-              <dd>시가총액·실적·재무는 월말 순위 산식에 포함되지 않습니다. 편입 후에는 공시·재무·가격 위험을 별도로 점검해 표의 ‘월중 매도 검토’에 표시합니다.</dd>
+              <dt>배치 갱신 시점</dt>
+              <dd>월말 순위는 월별로 계산하고, 2차 점검과 최종 목록은 미국 거래일마다 배치를 실행할 때 갱신합니다. 이 목록 변경은 매매 주문을 자동 실행하지 않습니다.</dd>
+            </div>
+            <div>
+              <dt>새 월말 순위를 게시하는 조건</dt>
+              <dd>전체 조회 대상의 <strong>75% 이상</strong>에서 필수 시세를 확보하고, 기본 순위 조건을 통과한 종목이 <strong>10개 이상</strong>이어야 합니다. 기준에 못 미치면 새 월말 순위를 보류하고 기존 목록이 있으면 유지합니다.</dd>
             </div>
           </dl>
         </div>
@@ -438,9 +442,9 @@ function MonthlyStrategy({ result, marketSession, batchReferenceDate, failedSess
       <section className="monthly-panel monthly-playbook" aria-labelledby="monthly-playbook-title">
         <div className="monthly-panel-heading"><h2 id="monthly-playbook-title">매수·매도와 손실 관리</h2></div>
         <dl>
-          <div><dt>매수 검토</dt><dd>월말 순위 확정 후 다음 미국 거래일 개장에 신규 편입을 검토합니다. 실적 발표나 가이던스·공시를 더 확인해야 하면 배정액을 현금으로 둡니다.</dd></div>
-          <div><dt>매도·익절</dt><dd>다음 월말 상위 10위 밖으로 밀린 보유 종목은 다음 거래일에 정리를 검토합니다. 상위권을 유지하면 보유하고 목표 비중을 점검합니다. 고정 수익률에 따른 분할익절 기준은 두지 않습니다.</dd></div>
-          <div><dt>월중 위험 관리</dt><dd>회계·유동성 문제로 보유 근거가 깨지면 월중에도 청산을 검토합니다.</dd></div>
+          <div><dt>후보 편입</dt><dd>월말 순위 상위 50개를 2차 점검해 최대 10개를 표시합니다. 월중 제외된 후보는 다음 순위 통과 후보로 바뀔 수 있습니다.</dd></div>
+          <div><dt>보유 종목 검토</dt><dd>목록에서 빠진 종목은 보유 여부와 관계없이 후보 목록에서 제외된 것입니다. 배치는 매도 주문을 실행하지 않으므로 실제 보유 종목의 매매는 사용자가 따로 판단해야 합니다.</dd></div>
+          <div><dt>익절 기준</dt><dd>월간 후보 목록은 고정 수익률에 따른 분할익절을 계산하지 않습니다. 계좌 수익률은 토스 탭의 현재 보유 평가 기준으로 확인할 수 있습니다.</dd></div>
         </dl>
       </section>
     </section>
