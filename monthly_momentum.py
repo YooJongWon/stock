@@ -7,6 +7,7 @@ from config import SETTINGS
 from indicators import normalize_ohlcv
 
 LIST_SIZE = 10
+CANDIDATE_POOL_SIZE = 50
 TRAILING_HIGH_LENGTH = 252
 RANKING_RULE_VERSION = 3
 MIN_PRICE_COVERAGE_PERCENT = 75
@@ -77,7 +78,7 @@ class MonthlyRiskMonitor:
     def __init__(self, reference_date, published):
         self.reference_date = reference_date
         self.published = published or {}
-        self.tickers = {item["ticker"] for item in self.published.get("items", [])}
+        self.tickers = {item["ticker"] for item in self.published.get("candidate_pool", self.published.get("items", []))}
         self.frames = {}
 
     def observe(self, member, frame):
@@ -97,7 +98,7 @@ class MonthlyRiskMonitor:
             if start.date() <= self.reference_date else []
         )
         items = {}
-        for item in published["items"]:
+        for item in published.get("candidate_pool", published["items"]):
             ticker = item["ticker"]
             if len(sessions) == 0:
                 items[ticker] = {"status": "pending"}
@@ -186,8 +187,53 @@ class MonthlyMomentum:
             "period_start": self.start.isoformat(),
             "period_end": self.end.isoformat(),
             "eligible_count": len(ranked),
+            "candidate_pool": ranked[:CANDIDATE_POOL_SIZE],
             "items": ranked[:LIST_SIZE],
         }
+
+
+def select_monthly_candidates(monthly, company_risk):
+    """Keep the highest-ranked candidates without severe or unknown risk flags."""
+    if not monthly:
+        return monthly
+    pool = monthly.get("candidate_pool") or monthly.get("items", [])
+    company_items = (company_risk or {}).get("items", {})
+    price_items = (monthly.get("daily_risk") or {}).get("items", {})
+    selected, excluded = [], []
+    for member in pool:
+        ticker = member["ticker"]
+        company_status = company_items.get(ticker, {}).get("status", "unavailable")
+        price_status = price_items.get(ticker, {}).get("status", "pending")
+        reasons = []
+        if company_status in {"review", "unavailable"}:
+            reasons.append(f"company_{company_status}")
+        if price_status in {"severe", "unavailable"}:
+            reasons.append(f"price_{price_status}")
+        if reasons:
+            excluded.append({"ticker": ticker, "reasons": reasons})
+            continue
+        selected.append(member)
+        if len(selected) == LIST_SIZE:
+            break
+    screened = len(selected) + len(excluded)
+    return {
+        **monthly,
+        "items": selected,
+        "risk_screen": {
+            "status": "passed" if len(selected) == LIST_SIZE else "underfilled",
+            "candidate_pool_size": len(pool),
+            "screened_count": screened,
+            "selected_count": len(selected),
+            "excluded": excluded,
+            "accepted_warnings": [
+                {"ticker": member["ticker"], "company_status": company_items.get(member["ticker"], {}).get("status", "unavailable"),
+                 "price_status": price_items.get(member["ticker"], {}).get("status", "pending")}
+                for member in selected
+                if company_items.get(member["ticker"], {}).get("status") == "watch"
+                or price_items.get(member["ticker"], {}).get("status") == "warning"
+            ],
+        },
+    }
 
 def assess_monthly_ranking(scan, total_count):
     """Return the publishable list and diagnostics for the attempted month-end."""
