@@ -194,7 +194,7 @@ function MonthlyStrategy({ result, marketSession, batchReferenceDate, failedSess
   return (
     <section className="monthly-dashboard" aria-label="월간 모멘텀 스크리너">
       <TabHeader title="월간 모멘텀"
-        description="최근 한 달을 제외한 상승률 상위 종목 중 월말 종가가 52주 최고 종가의 5% 이내인 종목을 추려 상위 10종목을 고릅니다."
+        description="최근 한 달을 제외한 수익률과 52주 고점 근접도를 기준으로 예비 후보 50개를 뽑고, SEC 공시·재무와 가격 위험을 2차 점검해 최대 10개를 표시합니다."
         details={[
           { label: "기준 미국장", date: marketDate, note: "일일 점검 종가" },
           { label: "데이터 갱신 (한국 시간)", timestamp: updatedAt },
