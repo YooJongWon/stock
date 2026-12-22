@@ -1,6 +1,7 @@
 from __future__ import annotations
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
-import json, logging, time
+import json, logging, os, time
 import pandas as pd
 from config import SETTINGS
 from data_provider import UniverseProvider, DataProvider
@@ -39,11 +40,38 @@ def _record_price_failure(stats, ticker, error):
 
 
 class Screener:
-    def __init__(self,universe=None,prices=None,fundamentals=None,instrument_lookup=None):
+    def __init__(self,universe=None,prices=None,fundamentals=None,instrument_lookup=None,price_workers=None):
         self.universe=universe or UniverseProvider()
         self.prices=prices or DataProvider()
         self.fundamentals=fundamentals or FallbackFundamentalProvider()
         self.instrument_lookup=instrument_lookup or YFinanceProvider().instrument_info
+        requested_workers = price_workers
+        if requested_workers is None:
+            try:
+                requested_workers = int(os.getenv("SCREENER_PRICE_WORKERS", "4"))
+            except ValueError:
+                requested_workers = 4
+        self.price_workers = max(1, min(8, requested_workers))
+
+    def _price_history_results(self, members, reference_date):
+        """Fetch bounded batches concurrently while yielding results in universe order."""
+        if self.price_workers == 1:
+            for member in members:
+                yield member, self.prices.history(member["ticker"], reference_date)
+            return
+
+        # Keep queued work bounded; Yahoo can throttle large bursts and a full
+        # universe should not create thousands of pending futures at once.
+        batch_size = self.price_workers * 4
+        with ThreadPoolExecutor(max_workers=self.price_workers) as executor:
+            for start in range(0, len(members), batch_size):
+                batch = members[start:start + batch_size]
+                futures = [
+                    executor.submit(self.prices.history, member["ticker"], reference_date)
+                    for member in batch
+                ]
+                for member, future in zip(batch, futures):
+                    yield member, future.result()
 
     def run(self,reference_date,limit=None,only_ticker=None,monthly_momentum=None,monthly_risk=None):
         started=time.monotonic(); universe_error=None
@@ -85,13 +113,13 @@ class Screener:
 
         stats["sector_performance"] = self._sector_performance(reference_date)
 
-        for index,member in enumerate(members,1):
+        LOG.info("Price-history workers: %d", self.price_workers)
+        for index,(member,result) in enumerate(self._price_history_results(members,reference_date),1):
             ticker=member["ticker"]
             if index==1 or index%100==0 or index==len(members):
                 LOG.info("Progress: %d/%d (%.1f%%), %s; %.1fs",index,len(members),100*index/max(1,len(members)),ticker,time.monotonic()-started)
             stats["universe_scanned_count"]+=1
             try:
-                result=self.prices.history(ticker,reference_date)
                 if result.frame is None:
                     error_text=str(result.error or "Price provider returned no frame")
                     _record_price_failure(stats,ticker,error_text)
