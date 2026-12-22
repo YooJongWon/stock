@@ -1,6 +1,7 @@
 from __future__ import annotations
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
-import json, logging, time
+import json, logging, os, time
 import pandas as pd
 from config import SETTINGS
 from data_provider import UniverseProvider, DataProvider
@@ -39,11 +40,41 @@ def _record_price_failure(stats, ticker, error):
 
 
 class Screener:
-    def __init__(self,universe=None,prices=None,fundamentals=None,instrument_lookup=None):
+    def __init__(self,universe=None,prices=None,fundamentals=None,instrument_lookup=None,price_workers=None):
         self.universe=universe or UniverseProvider()
         self.prices=prices or DataProvider()
         self.fundamentals=fundamentals or FallbackFundamentalProvider()
         self.instrument_lookup=instrument_lookup or YFinanceProvider().instrument_info
+        requested_workers = price_workers
+        if requested_workers is None:
+            try:
+                requested_workers = int(os.getenv("SCREENER_PRICE_WORKERS", "4"))
+            except ValueError:
+                requested_workers = 4
+        self.price_workers = max(1, min(8, requested_workers))
+
+    def _price_history_results(self, members, reference_date):
+        """Fetch bounded batches concurrently while yielding results in universe order."""
+        def fetch(member):
+            try:
+                return self.prices.history(member["ticker"], reference_date), None
+            except Exception as exc:
+                return None, exc
+
+        if self.price_workers == 1:
+            for member in members:
+                yield member, fetch(member)
+            return
+
+        # Keep queued work bounded; Yahoo can throttle large bursts and a full
+        # universe should not create thousands of pending futures at once.
+        batch_size = self.price_workers * 4
+        with ThreadPoolExecutor(max_workers=self.price_workers) as executor:
+            for start in range(0, len(members), batch_size):
+                batch = members[start:start + batch_size]
+                futures = [executor.submit(fetch, member) for member in batch]
+                for member, future in zip(batch, futures):
+                    yield member, future.result()
 
     def run(self,reference_date,limit=None,only_ticker=None,monthly_momentum=None,monthly_risk=None):
         started=time.monotonic(); universe_error=None
@@ -66,6 +97,7 @@ class Screener:
                "fundamental_missing_fields":{}, "fundamental_failure_examples":[],
                "fundamental_diagnostics":[],
                "data_failures":0,"price_history_failures":0,"instrument_lookup_failures":0,
+               "price_history_workers":self.price_workers,
                "instrument_rejections":0,"instrument_lookup_examples":[],
                "data_failure_examples":[],"data_failure_categories":{},
                "spy_regime":"UNKNOWN","spy_roc63":None}
@@ -85,13 +117,17 @@ class Screener:
 
         stats["sector_performance"] = self._sector_performance(reference_date)
 
-        for index,member in enumerate(members,1):
+        price_stage_started = time.monotonic()
+        LOG.info("Price-history workers: %d", self.price_workers)
+        for index,(member,result) in enumerate(self._price_history_results(members,reference_date),1):
             ticker=member["ticker"]
             if index==1 or index%100==0 or index==len(members):
                 LOG.info("Progress: %d/%d (%.1f%%), %s; %.1fs",index,len(members),100*index/max(1,len(members)),ticker,time.monotonic()-started)
             stats["universe_scanned_count"]+=1
             try:
-                result=self.prices.history(ticker,reference_date)
+                result, history_error = result
+                if history_error is not None:
+                    raise history_error
                 if result.frame is None:
                     error_text=str(result.error or "Price provider returned no frame")
                     _record_price_failure(stats,ticker,error_text)
@@ -132,6 +168,8 @@ class Screener:
                 LOG.warning("%s price screening failed: %s",ticker,error_text)
                 rows.append(_data_error_row(ticker,reference_date,member,error_text))
 
+        stats["price_and_technical_seconds"] = round(time.monotonic() - price_stage_started, 3)
+        fundamentals_started = time.monotonic()
         for index,(member,data_source,tech) in enumerate(candidates,1):
             ticker=member["ticker"]
             try:
@@ -328,6 +366,7 @@ class Screener:
                 row["Technical Prefilter Pass"]=True; row["Fundamental Error"]=error_text
                 rows.append(row)
 
+        stats["fundamental_stage_seconds"] = round(time.monotonic() - fundamentals_started, 3)
         # Required order: BUY, WATCH, REJECT; BUY ranking follows requested tie-breakers.
         def sort_key(row):
             return ({"BUY":0,"WATCH":1,"REJECT":2}.get(row.get("Final"),3),
