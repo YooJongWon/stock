@@ -55,9 +55,15 @@ class Screener:
 
     def _price_history_results(self, members, reference_date):
         """Fetch bounded batches concurrently while yielding results in universe order."""
+        def fetch(member):
+            try:
+                return self.prices.history(member["ticker"], reference_date), None
+            except Exception as exc:
+                return None, exc
+
         if self.price_workers == 1:
             for member in members:
-                yield member, self.prices.history(member["ticker"], reference_date)
+                yield member, fetch(member)
             return
 
         # Keep queued work bounded; Yahoo can throttle large bursts and a full
@@ -66,10 +72,7 @@ class Screener:
         with ThreadPoolExecutor(max_workers=self.price_workers) as executor:
             for start in range(0, len(members), batch_size):
                 batch = members[start:start + batch_size]
-                futures = [
-                    executor.submit(self.prices.history, member["ticker"], reference_date)
-                    for member in batch
-                ]
+                futures = [executor.submit(fetch, member) for member in batch]
                 for member, future in zip(batch, futures):
                     yield member, future.result()
 
@@ -120,6 +123,9 @@ class Screener:
                 LOG.info("Progress: %d/%d (%.1f%%), %s; %.1fs",index,len(members),100*index/max(1,len(members)),ticker,time.monotonic()-started)
             stats["universe_scanned_count"]+=1
             try:
+                result, history_error = result
+                if history_error is not None:
+                    raise history_error
                 if result.frame is None:
                     error_text=str(result.error or "Price provider returned no frame")
                     _record_price_failure(stats,ticker,error_text)
