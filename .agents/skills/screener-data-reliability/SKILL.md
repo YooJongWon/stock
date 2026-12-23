@@ -1,12 +1,12 @@
 ---
 name: screener-data-reliability
-description: Diagnose and repair stale Yahoo daily closes, SEC EDGAR retrieval failures, and missing US stock screener data while preserving the screening strategy.
+description: 스크리닝 전략을 유지하면서 오래된 Yahoo 일봉 종가, SEC EDGAR 조회 실패, 미국 주식 스크리너의 데이터 누락을 진단하고 수정합니다.
 ---
 
-Use the screener run's reference date and published diagnostics to reproduce failures. Group price failures by exchange, returned session and provider error before inferring a common cause. Compare the run time against the exchange calendar and check whether the listing traded on the target session.
+스크리너 실행의 기준일과 게시된 진단 정보를 사용해 실패를 재현합니다. 공통 원인을 추정하기 전에 가격 데이터 실패를 거래소, 반환된 거래일, 공급자 오류별로 묶습니다. 실행 시각을 거래소 달력과 비교하고 해당 종목이 기준 거래일에 실제로 거래되었는지 확인합니다.
 
-- Require a confirmed regular-session bar on the reference date. Retry only incomplete requests within existing rate limits. For Yahoo, compare the period request with the explicit date-range request. Keep adjustment rules consistent and use a complete history from one request. If the reference bar is still missing, retain the stale-close diagnostic and exclude the ticker from that session's results.
-- For `companyfacts` 404s, confirm ticker and CIK using SEC submissions and look for original reports. Use filing dates and reporting periods available by the reference date. Validate XBRL unit, tag, and reporting context. Do not infer data where the filing lacks usable facts.
-- Preserve validated SEC fields even if earnings periods are incomplete. Apply the existing Yahoo point-in-time guard. Report unresolved values by field and keep them missing. A five-year growth recovery requires annual revenue with a comparable tag and currency over a 4–6 year span.
-- Reproduce with saved responses for stale and recovered bars, missing earnings periods, and SEC 404s with and without usable filings. Compare classifications and scores on unchanged inputs. New validated inputs may change candidate membership and relative rank.
-- Run `python -m pytest -q` only when the user asks to verify code changes. If dashboard labels or controls change, browser/build verification also requires an explicit test request.
+- 기준일의 정규장 봉이 확인되어야 합니다. 기존 요청 제한 안에서 불완전한 요청만 재시도합니다. Yahoo 데이터는 기간 요청과 명시적 날짜 범위 요청을 비교합니다. 가격 조정 규칙을 일관되게 유지하고, 한 번의 요청으로 받은 완전한 이력을 사용합니다. 기준일 봉을 끝내 확인하지 못하면 오래된 종가 진단을 유지하고 해당 기준일 결과에서 종목을 제외합니다.
+- `companyfacts`가 404를 반환하면 SEC 제출 자료에서 티커와 CIK를 확인하고 원본 보고서를 찾습니다. 기준일까지 공개된 공시일과 보고 기간을 사용합니다. XBRL 단위, 태그, 보고 문맥을 검증합니다. 공시에 쓸 수 있는 사실이 없으면 데이터를 추정하지 않습니다.
+- 실적 기간이 불완전해도 검증된 SEC 필드는 보존합니다. 기존 Yahoo 시점 일치 검사를 적용합니다. 확인되지 않은 값은 필드별로 보고하고 계속 누락 상태로 둡니다. 5년 성장률을 복구하려면 서로 비교할 수 있는 태그와 통화를 가진 연간 매출 자료가 4~6년 구간에 있어야 합니다.
+- 오래된 봉과 복구된 봉, 실적 기간 누락, 사용 가능한 공시가 있는 경우와 없는 경우의 SEC 404 응답을 저장된 응답으로 재현합니다. 입력이 바뀌지 않았을 때 판정과 점수가 같은지 비교합니다. 새로 검증된 데이터가 들어오면 후보 구성과 상대 순위는 바뀔 수 있습니다.
+- 사용자가 코드 변경 검증을 요청한 경우에만 `python -m pytest -q`를 실행합니다. 대시보드 라벨이나 컨트롤을 바꿨다면 브라우저 및 빌드 검증도 사용자가 명시적으로 요청한 경우에만 수행합니다.
