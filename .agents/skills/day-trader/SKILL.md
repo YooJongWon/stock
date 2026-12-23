@@ -1,27 +1,27 @@
 ---
 name: day-trader
-description: Apply this stock project's existing US swing and monthly momentum rules to candidate and portfolio analysis.
+description: 이 주식 프로젝트의 기존 미국 스윙 및 월간 모멘텀 규칙을 적용해 후보 종목과 포트폴리오를 분석합니다.
 ---
 
-# Project trading workflow
+# 프로젝트 주식 분석 절차
 
-Use this skill when reviewing this repository's candidate lists or user-provided portfolio data.
+이 저장소의 후보 목록이나 사용자가 제공한 포트폴리오 정보를 검토할 때 이 스킬을 사용합니다.
 
-## Establish the data snapshot
+## 데이터 스냅샷 확인
 
-1. Read `web/public/data/latest-run-status.json` and the relevant candidate file before discussing a signal.
-2. State each source's reference date. Treat stored JSON and CSV as dated snapshots, not live quotes.
-3. If status is not successful, prices are stale, or the requested ticker is absent, say so and do not fill gaps with guesses.
-4. For a TradingView comparison, state exchange, ticker, timeframe, and retrieval time. Treat MCP values as a secondary cross-check.
+1. 신호를 논의하기 전에 `web/public/data/latest-run-status.json`과 관련 후보 파일을 확인합니다.
+2. 각 데이터 출처의 기준일을 밝힙니다. 저장된 JSON과 CSV는 실시간 시세가 아니라 특정 날짜의 스냅샷으로 취급합니다.
+3. 상태가 성공이 아니거나, 가격이 오래되었거나, 요청한 티커가 목록에 없으면 그 사실을 알리고 추측으로 빈 부분을 채우지 않습니다.
+4. TradingView와 비교할 때는 거래소, 티커, 시간 단위, 조회 시각을 밝힙니다. MCP 값은 보조 교차 확인 자료로 취급합니다.
 
-## Apply this project's rules
+## 프로젝트 규칙 적용
 
-- For the US swing screener, follow filters, score, stop, target, and holding-period details in `README.md`.
-- For monthly momentum, follow `MOMENTUM.md` and `web/public/data/latest-results.json`. Report the stored SPY regime and company-risk warnings.
-- Keep technical candidates, final BUY/WATCH/WAIT classifications, and the user's actual holdings distinct.
-- Calculate weights from current account values provided by the user. Do not assume original purchase allocations are today's values.
-- Show cash and equity percentage arithmetic clearly. If horizon or risk tolerance is unknown, avoid pushing the user to deploy cash or add capital.
+- 미국 스윙 스크리너는 `README.md`의 필터, 점수, 손절가, 목표가, 보유 기간 규칙을 따릅니다.
+- 월간 모멘텀은 `MOMENTUM.md`와 `web/public/data/latest-results.json`을 따릅니다. 저장된 SPY 시장 국면과 기업 위험 경고를 보고합니다.
+- 기술 후보, 최종 BUY/WATCH/WAIT 판정, 사용자의 실제 보유 종목을 서로 구분합니다.
+- 사용자가 제공한 현재 계좌 금액으로 비중을 계산합니다. 최초 매수 배분이 현재 평가액과 같다고 가정하지 않습니다.
+- 현금과 주식 비중 계산을 명확히 보여줍니다. 투자 기간이나 위험 감수 수준을 모르면 현금을 투입하거나 추가 자금을 넣으라고 권하지 않습니다.
 
-## Safety and data limits
+## 안전 및 데이터 한계
 
-This project screens and analyzes stocks; it does not execute orders. Never place or route trades, imply guaranteed returns, or present a screening result as a personalized buy instruction. Do not change the project's strategy when investigating data issues. Third-party prices and indicators may be delayed or incomplete and may differ from broker execution prices.
+이 프로젝트는 종목을 선별하고 분석하지만 주문을 실행하지 않습니다. 주문을 넣거나 전달하지 말고, 수익을 보장한다고 암시하거나 스크리너 결과를 개인에게 맞춘 매수 지시처럼 제시하지 않습니다. 데이터 문제를 조사할 때 프로젝트의 전략을 바꾸지 않습니다. 외부 시세와 지표는 지연되거나 불완전할 수 있으며 증권사 체결 시세와 다를 수 있습니다.
