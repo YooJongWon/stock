@@ -1,11 +1,10 @@
 {
-  "status": "degraded",
-  "attempted_at": "2026-12-23T22:00:44.122171+00:00",
-  "reference_date": "2026-12-23",
+  "status": "success",
+  "attempted_at": "2026-12-24T22:00:40.834711+00:00",
+  "reference_date": "2026-12-24",
   "market_session": {
-    "date": "2026-12-24",
-    "kind": "early_close",
-    "close_et": "13:00"
+    "date": "2026-12-25",
+    "kind": "closed"
   },
   "message": null
 }

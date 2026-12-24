@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "status": "degraded",
-  "last_successful_run_at": "2026-12-23T22:01:24.863223+00:00",
-  "data_date": "2026-12-23",
+  "status": "success",
+  "last_successful_run_at": "2026-12-24T22:01:21.023886+00:00",
+  "data_date": "2026-12-24",
   "spy_regime": "RISK_OFF",
-  "spy_reference_date": "2026-12-23",
+  "spy_reference_date": "2026-12-24",
   "monthly_momentum": {
     "reference_date": "2026-11-30",
     "ranking_rule_version": 3,
@@ -368,7 +368,78 @@
         "high52_distance_pct": 4.4353
       }
     ],
-    "items": [],
+    "items": [
+      {
+        "ticker": "SYRE",
+        "name": "Spyre Therapeutics, Inc. - Common Stock",
+        "exchange": "NASDAQ",
+        "return_pct": 232.63865238478206,
+        "high52_distance_pct": 2.5688
+      },
+      {
+        "ticker": "ETON",
+        "name": "Eton Pharmaceuticals, Inc. - Common Stock",
+        "exchange": "NASDAQ",
+        "return_pct": 231.50090425286893,
+        "high52_distance_pct": 4.7807
+      },
+      {
+        "ticker": "LIND",
+        "name": "Lindblad Expeditions Holdings Inc.  - Common Stock",
+        "exchange": "NASDAQ",
+        "return_pct": 214.9115537363345,
+        "high52_distance_pct": 0.0
+      },
+      {
+        "ticker": "SLN",
+        "name": "Silence Therapeutics Plc - American Depository Share",
+        "exchange": "NASDAQ",
+        "return_pct": 189.47366659881263,
+        "high52_distance_pct": 0.0999
+      },
+      {
+        "ticker": "GKOS",
+        "name": "Glaukos Corporation Common Stock",
+        "exchange": "NYSE",
+        "return_pct": 130.07875237862066,
+        "high52_distance_pct": 0.7006
+      },
+      {
+        "ticker": "KNSA",
+        "name": "Kiniksa Pharmaceuticals International, plc - Class A Ordinary Shares",
+        "exchange": "NASDAQ",
+        "return_pct": 129.3370838245182,
+        "high52_distance_pct": 0.993
+      },
+      {
+        "ticker": "FIGS",
+        "name": "FIGS, Inc. Class A Common Stock",
+        "exchange": "NYSE",
+        "return_pct": 121.58273874889684,
+        "high52_distance_pct": 2.906
+      },
+      {
+        "ticker": "SN",
+        "name": "SharkNinja, Inc. Ordinary Shares",
+        "exchange": "NYSE",
+        "return_pct": 117.47086850370887,
+        "high52_distance_pct": 0.5401
+      },
+      {
+        "ticker": "PRCH",
+        "name": "Porch Group, Inc. - Common Stock",
+        "exchange": "NASDAQ",
+        "return_pct": 113.59918159529437,
+        "high52_distance_pct": 2.6553
+      },
+      {
+        "ticker": "RXO",
+        "name": "RXO, Inc. Common Stock",
+        "exchange": "NYSE",
+        "return_pct": 112.5288173104567,
+        "high52_distance_pct": 1.0858
+      }
+    ],
     "previous": {
       "reference_date": "2026-10-30",
       "items": [
@@ -435,194 +506,550 @@
       ]
     },
     "daily_risk": {
-      "reference_date": "2026-12-23",
+      "reference_date": "2026-12-24",
       "start_date": "2026-12-01",
       "items": {
         "KOD": {
-          "status": "unavailable"
+          "status": "severe",
+          "drawdown_pct": -15.1116,
+          "rebalance_return_pct": -3.4772
         },
         "SYRE": {
-          "status": "unavailable"
+          "status": "normal",
+          "drawdown_pct": -4.3431,
+          "rebalance_return_pct": -0.1511
         },
         "ETON": {
-          "status": "unavailable"
+          "status": "normal",
+          "drawdown_pct": -6.4037,
+          "rebalance_return_pct": 6.7653
         },
         "LIND": {
-          "status": "unavailable"
+          "status": "normal",
+          "drawdown_pct": -0.3456,
+          "rebalance_return_pct": -0.3456
         },
         "SLN": {
-          "status": "unavailable"
+          "status": "normal",
+          "drawdown_pct": -0.35,
+          "rebalance_return_pct": -0.35
         },
         "CBRL": {
-          "status": "unavailable"
+          "status": "severe",
+          "drawdown_pct": -17.2751,
+          "rebalance_return_pct": -15.5913
         },
         "GKOS": {
-          "status": "unavailable"
+          "status": "normal",
+          "drawdown_pct": -0.0823,
+          "rebalance_return_pct": 5.7611
         },
         "KNSA": {
-          "status": "unavailable"
+          "status": "normal",
+          "drawdown_pct": -4.9689,
+          "rebalance_return_pct": 3.6083
         },
         "FIGS": {
-          "status": "unavailable"
+          "status": "normal",
+          "drawdown_pct": 0.0,
+          "rebalance_return_pct": 1.2742
         },
         "SN": {
-          "status": "unavailable"
+          "status": "normal",
+          "drawdown_pct": -6.9258,
+          "rebalance_return_pct": 4.2032
         },
         "PRCH": {
-          "status": "unavailable"
+          "status": "normal",
+          "drawdown_pct": -2.2623,
+          "rebalance_return_pct": 8.6633
         },
         "RXO": {
-          "status": "unavailable"
+          "status": "normal",
+          "drawdown_pct": -0.0672,
+          "rebalance_return_pct": 0.9851
         },
         "LFST": {
-          "status": "unavailable"
+          "status": "normal",
+          "drawdown_pct": -2.0449,
+          "rebalance_return_pct": 6.0336
         },
         "PANW": {
-          "status": "unavailable"
+          "status": "normal",
+          "drawdown_pct": 0.0,
+          "rebalance_return_pct": 26.9964
         },
         "CON": {
-          "status": "unavailable"
+          "status": "normal",
+          "drawdown_pct": 0.0,
+          "rebalance_return_pct": 5.5298
         },
         "VTRS": {
-          "status": "unavailable"
+          "status": "normal",
+          "drawdown_pct": -4.4878,
+          "rebalance_return_pct": -3.5468
         },
         "VCTR": {
-          "status": "unavailable"
+          "status": "severe",
+          "drawdown_pct": -15.1206,
+          "rebalance_return_pct": -11.6689
         },
         "GEO": {
-          "status": "unavailable"
+          "status": "normal",
+          "drawdown_pct": -5.075,
+          "rebalance_return_pct": 2.5226
         },
         "MSGK": {
-          "status": "unavailable"
+          "status": "normal",
+          "drawdown_pct": 0.0,
+          "rebalance_return_pct": 6.7311
         },
         "KYMR": {
-          "status": "unavailable"
+          "status": "severe",
+          "drawdown_pct": -14.2625,
+          "rebalance_return_pct": -12.9375
         },
         "ROIV": {
-          "status": "unavailable"
+          "status": "normal",
+          "drawdown_pct": -7.5652,
+          "rebalance_return_pct": -2.3287
         },
         "SAIC": {
-          "status": "unavailable"
+          "status": "severe",
+          "drawdown_pct": -12.8544,
+          "rebalance_return_pct": 0.8045
         },
         "TBBB": {
-          "status": "unavailable"
+          "status": "normal",
+          "drawdown_pct": -5.09,
+          "rebalance_return_pct": -3.899
         },
         "SLAB": {
-          "status": "unavailable"
+          "status": "normal",
+          "drawdown_pct": -0.5531,
+          "rebalance_return_pct": 1.0657
         },
         "CROX": {
-          "status": "unavailable"
+          "status": "severe",
+          "drawdown_pct": -13.6626,
+          "rebalance_return_pct": -12.0109
         },
         "ANF": {
-          "status": "unavailable"
+          "status": "normal",
+          "drawdown_pct": -2.6023,
+          "rebalance_return_pct": 1.4809
         },
         "TGTX": {
-          "status": "unavailable"
+          "status": "normal",
+          "drawdown_pct": -6.4841,
+          "rebalance_return_pct": -3.5275
         },
         "AXGN": {
-          "status": "unavailable"
+          "status": "normal",
+          "drawdown_pct": 0.0,
+          "rebalance_return_pct": 9.6098
         },
         "TGT": {
-          "status": "unavailable"
+          "status": "warning",
+          "drawdown_pct": -11.6116,
+          "rebalance_return_pct": -7.5451
         },
         "REPL": {
-          "status": "unavailable"
+          "status": "severe",
+          "drawdown_pct": -12.5651,
+          "rebalance_return_pct": -3.843
         },
         "AMRX": {
-          "status": "unavailable"
+          "status": "normal",
+          "drawdown_pct": -4.0921,
+          "rebalance_return_pct": 3.4959
         },
         "AMPL": {
-          "status": "unavailable"
+          "status": "normal",
+          "drawdown_pct": -5.6594,
+          "rebalance_return_pct": 10.2358
         },
         "XNCR": {
-          "status": "unavailable"
+          "status": "severe",
+          "drawdown_pct": -14.3657,
+          "rebalance_return_pct": -7.8082
         },
         "RPRX": {
-          "status": "unavailable"
+          "status": "normal",
+          "drawdown_pct": -7.4079,
+          "rebalance_return_pct": -2.8691
         },
         "APLE": {
-          "status": "unavailable"
+          "status": "warning",
+          "drawdown_pct": -8.6122,
+          "rebalance_return_pct": -5.736
         },
         "DRH": {
-          "status": "unavailable"
+          "status": "normal",
+          "drawdown_pct": -7.5247,
+          "rebalance_return_pct": -2.028
         },
         "R": {
-          "status": "unavailable"
+          "status": "warning",
+          "drawdown_pct": -8.8194,
+          "rebalance_return_pct": -4.244
         },
         "LTH": {
-          "status": "unavailable"
+          "status": "warning",
+          "drawdown_pct": -11.4268,
+          "rebalance_return_pct": -9.3254
         },
         "GCT": {
-          "status": "unavailable"
+          "status": "warning",
+          "drawdown_pct": -8.9109,
+          "rebalance_return_pct": -2.9709
         },
         "FROG": {
-          "status": "unavailable"
+          "status": "normal",
+          "drawdown_pct": -2.7649,
+          "rebalance_return_pct": 0.3932
         },
         "BRZE": {
-          "status": "unavailable"
+          "status": "normal",
+          "drawdown_pct": -0.1283,
+          "rebalance_return_pct": 0.387
         },
         "S": {
-          "status": "unavailable"
+          "status": "normal",
+          "drawdown_pct": 0.0,
+          "rebalance_return_pct": 35.5686
         },
         "HST": {
-          "status": "unavailable"
+          "status": "normal",
+          "drawdown_pct": -7.8725,
+          "rebalance_return_pct": -4.04
         },
         "TTC": {
-          "status": "unavailable"
+          "status": "severe",
+          "drawdown_pct": -14.7791,
+          "rebalance_return_pct": -12.5942
         },
         "LGND": {
-          "status": "unavailable"
+          "status": "warning",
+          "drawdown_pct": -8.4715,
+          "rebalance_return_pct": -6.115
         },
         "ZIM": {
-          "status": "unavailable"
+          "status": "normal",
+          "drawdown_pct": -0.9215,
+          "rebalance_return_pct": 12.0713
         },
         "PRAX": {
-          "status": "unavailable"
+          "status": "severe",
+          "drawdown_pct": -16.3576,
+          "rebalance_return_pct": -9.1892
         },
         "EWTX": {
-          "status": "unavailable"
+          "status": "warning",
+          "drawdown_pct": -11.093,
+          "rebalance_return_pct": -8.8491
         },
         "VRNS": {
-          "status": "unavailable"
+          "status": "normal",
+          "drawdown_pct": -0.5798,
+          "rebalance_return_pct": 0.6069
         },
         "BEN": {
-          "status": "unavailable"
+          "status": "warning",
+          "drawdown_pct": -10.3655,
+          "rebalance_return_pct": -10.3143
         }
       }
     },
     "company_risk": {
-      "checked_at": "2026-12-23T22:00:44.122171+00:00",
-      "price_date": "2026-12-23",
-      "price_context": {},
+      "checked_at": "2026-12-24T22:00:40.834711+00:00",
+      "price_date": "2026-12-24",
+      "price_context": {
+        "KOD": {
+          "daily_return_pct": -0.07,
+          "spy_change": 0.79,
+          "sector_change": 0.96
+        },
+        "SYRE": {
+          "daily_return_pct": 1.28,
+          "spy_change": 0.79,
+          "sector_change": null
+        },
+        "ETON": {
+          "daily_return_pct": 2.27,
+          "spy_change": 0.79,
+          "sector_change": null
+        },
+        "LIND": {
+          "daily_return_pct": 0.02,
+          "spy_change": 0.79,
+          "sector_change": null
+        },
+        "SLN": {
+          "daily_return_pct": 0.25,
+          "spy_change": 0.79,
+          "sector_change": null
+        },
+        "CBRL": {
+          "daily_return_pct": 1.24,
+          "spy_change": 0.79,
+          "sector_change": null
+        },
+        "GKOS": {
+          "daily_return_pct": -0.08,
+          "spy_change": 0.79,
+          "sector_change": null
+        },
+        "KNSA": {
+          "daily_return_pct": 0.38,
+          "spy_change": 0.79,
+          "sector_change": null
+        },
+        "FIGS": {
+          "daily_return_pct": 1.14,
+          "spy_change": 0.79,
+          "sector_change": null
+        },
+        "SN": {
+          "daily_return_pct": 0.52,
+          "spy_change": 0.79,
+          "sector_change": null
+        },
+        "PRCH": {
+          "daily_return_pct": 1.5,
+          "spy_change": 0.79,
+          "sector_change": null
+        },
+        "RXO": {
+          "daily_return_pct": -0.07,
+          "spy_change": 0.79,
+          "sector_change": null
+        },
+        "LFST": {
+          "daily_return_pct": -0.74,
+          "spy_change": 0.79,
+          "sector_change": null
+        },
+        "PANW": {
+          "daily_return_pct": 0.88,
+          "spy_change": 0.79,
+          "sector_change": null
+        },
+        "CON": {
+          "daily_return_pct": 0.26,
+          "spy_change": 0.79,
+          "sector_change": null
+        },
+        "VTRS": {
+          "daily_return_pct": 0.31,
+          "spy_change": 0.79,
+          "sector_change": null
+        },
+        "VCTR": {
+          "daily_return_pct": 0.63,
+          "spy_change": 0.79,
+          "sector_change": null
+        },
+        "GEO": {
+          "daily_return_pct": -4.14,
+          "spy_change": 0.79,
+          "sector_change": null
+        },
+        "MSGK": {
+          "daily_return_pct": 0.68,
+          "spy_change": 0.79,
+          "sector_change": null
+        },
+        "KYMR": {
+          "daily_return_pct": -0.21,
+          "spy_change": 0.79,
+          "sector_change": null
+        },
+        "ROIV": {
+          "daily_return_pct": 0.88,
+          "spy_change": 0.79,
+          "sector_change": null
+        },
+        "SAIC": {
+          "daily_return_pct": -0.04,
+          "spy_change": 0.79,
+          "sector_change": null
+        },
+        "TBBB": {
+          "daily_return_pct": -1.23,
+          "spy_change": 0.79,
+          "sector_change": null
+        },
+        "SLAB": {
+          "daily_return_pct": 0.16,
+          "spy_change": 0.79,
+          "sector_change": null
+        },
+        "CROX": {
+          "daily_return_pct": 0.18,
+          "spy_change": 0.79,
+          "sector_change": null
+        },
+        "ANF": {
+          "daily_return_pct": -1.08,
+          "spy_change": 0.79,
+          "sector_change": null
+        },
+        "TGTX": {
+          "daily_return_pct": -0.18,
+          "spy_change": 0.79,
+          "sector_change": null
+        },
+        "AXGN": {
+          "daily_return_pct": 0.54,
+          "spy_change": 0.79,
+          "sector_change": null
+        },
+        "TGT": {
+          "daily_return_pct": -1.52,
+          "spy_change": 0.79,
+          "sector_change": null
+        },
+        "REPL": {
+          "daily_return_pct": 0.38,
+          "spy_change": 0.79,
+          "sector_change": null
+        },
+        "AMRX": {
+          "daily_return_pct": -2.13,
+          "spy_change": 0.79,
+          "sector_change": null
+        },
+        "AMPL": {
+          "daily_return_pct": 1.37,
+          "spy_change": 0.79,
+          "sector_change": null
+        },
+        "XNCR": {
+          "daily_return_pct": 2.06,
+          "spy_change": 0.79,
+          "sector_change": null
+        },
+        "RPRX": {
+          "daily_return_pct": 0.48,
+          "spy_change": 0.79,
+          "sector_change": null
+        },
+        "APLE": {
+          "daily_return_pct": -0.38,
+          "spy_change": 0.79,
+          "sector_change": null
+        },
+        "DRH": {
+          "daily_return_pct": -0.21,
+          "spy_change": 0.79,
+          "sector_change": null
+        },
+        "R": {
+          "daily_return_pct": 0.19,
+          "spy_change": 0.79,
+          "sector_change": null
+        },
+        "LTH": {
+          "daily_return_pct": 0.76,
+          "spy_change": 0.79,
+          "sector_change": null
+        },
+        "GCT": {
+          "daily_return_pct": -2.36,
+          "spy_change": 0.79,
+          "sector_change": null
+        },
+        "FROG": {
+          "daily_return_pct": 0.01,
+          "spy_change": 0.79,
+          "sector_change": null
+        },
+        "BRZE": {
+          "daily_return_pct": 0.19,
+          "spy_change": 0.79,
+          "sector_change": null
+        },
+        "S": {
+          "daily_return_pct": 0.73,
+          "spy_change": 0.79,
+          "sector_change": null
+        },
+        "HST": {
+          "daily_return_pct": -0.21,
+          "spy_change": 0.79,
+          "sector_change": null
+        },
+        "TTC": {
+          "daily_return_pct": 0.79,
+          "spy_change": 0.79,
+          "sector_change": null
+        },
+        "LGND": {
+          "daily_return_pct": -0.59,
+          "spy_change": 0.79,
+          "sector_change": null
+        },
+        "ZIM": {
+          "daily_return_pct": -0.92,
+          "spy_change": 0.79,
+          "sector_change": null
+        },
+        "PRAX": {
+          "daily_return_pct": -0.59,
+          "spy_change": 0.79,
+          "sector_change": null
+        },
+        "EWTX": {
+          "daily_return_pct": -0.89,
+          "spy_change": 0.79,
+          "sector_change": null
+        },
+        "VRNS": {
+          "daily_return_pct": -0.02,
+          "spy_change": 0.79,
+          "sector_change": null
+        },
+        "BEN": {
+          "daily_return_pct": 0.48,
+          "spy_change": 0.79,
+          "sector_change": null
+        }
+      },
       "items": {
         "KOD": {
-          "status": "unavailable",
+          "status": "watch",
           "details": [
-            "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다.",
-            "고점 대비 하락률은 확인 불가입니다."
+            "리밸런싱 이후 고점 대비 -15.11%.",
+            "당일 -0.07% · SPY 대비 -0.86%p · 섹터 ETF 대비 -1.03%p.",
+            "확인된 공시에서 하락 원인을 특정할 수 없습니다.",
+            "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다."
           ],
           "evidence": []
         },
         "SYRE": {
-          "status": "unavailable",
+          "status": "observe",
           "details": [
-            "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다.",
-            "고점 대비 하락률은 확인 불가입니다."
+            "리밸런싱 이후 고점 대비 -4.34%.",
+            "당일 +1.28% · SPY 대비 +0.49%p.",
+            "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다."
           ],
           "evidence": []
         },
         "ETON": {
-          "status": "unavailable",
+          "status": "observe",
           "details": [
-            "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다.",
-            "고점 대비 하락률은 확인 불가입니다."
+            "리밸런싱 이후 고점 대비 -6.40%.",
+            "당일 +2.27% · SPY 대비 +1.48%p.",
+            "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다."
           ],
           "evidence": []
         },
         "LIND": {
           "status": "watch",
           "details": [
-            "고점 대비 하락률은 확인 불가입니다."
+            "리밸런싱 이후 고점 대비 -0.35%.",
+            "당일 +0.02% · SPY 대비 -0.77%p."
           ],
           "evidence": [
             {
@@ -642,17 +1069,19 @@
           ]
         },
         "SLN": {
-          "status": "unavailable",
+          "status": "observe",
           "details": [
-            "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다.",
-            "고점 대비 하락률은 확인 불가입니다."
+            "리밸런싱 이후 고점 대비 -0.35%.",
+            "당일 +0.25% · SPY 대비 -0.54%p.",
+            "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다."
           ],
           "evidence": []
         },
         "CBRL": {
           "status": "watch",
           "details": [
-            "고점 대비 하락률은 확인 불가입니다."
+            "리밸런싱 이후 고점 대비 -17.28%.",
+            "당일 +1.24% · SPY 대비 +0.45%p."
           ],
           "evidence": [
             {
@@ -675,65 +1104,76 @@
           ]
         },
         "GKOS": {
-          "status": "unavailable",
+          "status": "observe",
           "details": [
-            "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다.",
-            "고점 대비 하락률은 확인 불가입니다."
+            "리밸런싱 이후 고점 대비 -0.08%.",
+            "당일 -0.08% · SPY 대비 -0.87%p.",
+            "확인된 공시에서 하락 원인을 특정할 수 없습니다.",
+            "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다."
           ],
           "evidence": []
         },
         "KNSA": {
-          "status": "unavailable",
+          "status": "observe",
           "details": [
-            "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다.",
-            "고점 대비 하락률은 확인 불가입니다."
+            "리밸런싱 이후 고점 대비 -4.97%.",
+            "당일 +0.38% · SPY 대비 -0.41%p.",
+            "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다."
           ],
           "evidence": []
         },
         "FIGS": {
-          "status": "unavailable",
+          "status": "observe",
           "details": [
-            "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다.",
-            "고점 대비 하락률은 확인 불가입니다."
+            "리밸런싱 이후 고점 대비 +0.00%.",
+            "당일 +1.14% · SPY 대비 +0.35%p.",
+            "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다."
           ],
           "evidence": []
         },
         "SN": {
-          "status": "unavailable",
+          "status": "observe",
           "details": [
-            "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다.",
-            "고점 대비 하락률은 확인 불가입니다."
+            "리밸런싱 이후 고점 대비 -6.93%.",
+            "당일 +0.52% · SPY 대비 -0.27%p.",
+            "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다."
           ],
           "evidence": []
         },
         "PRCH": {
-          "status": "unavailable",
+          "status": "observe",
           "details": [
-            "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다.",
-            "고점 대비 하락률은 확인 불가입니다."
+            "리밸런싱 이후 고점 대비 -2.26%.",
+            "당일 +1.50% · SPY 대비 +0.71%p.",
+            "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다."
           ],
           "evidence": []
         },
         "RXO": {
-          "status": "unavailable",
+          "status": "observe",
           "details": [
-            "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다.",
-            "고점 대비 하락률은 확인 불가입니다."
+            "리밸런싱 이후 고점 대비 -0.07%.",
+            "당일 -0.07% · SPY 대비 -0.86%p.",
+            "확인된 공시에서 하락 원인을 특정할 수 없습니다.",
+            "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다."
           ],
           "evidence": []
         },
         "LFST": {
-          "status": "unavailable",
+          "status": "observe",
           "details": [
-            "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다.",
-            "고점 대비 하락률은 확인 불가입니다."
+            "리밸런싱 이후 고점 대비 -2.04%.",
+            "당일 -0.74% · SPY 대비 -1.53%p.",
+            "확인된 공시에서 하락 원인을 특정할 수 없습니다.",
+            "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다."
           ],
           "evidence": []
         },
         "PANW": {
           "status": "watch",
           "details": [
-            "고점 대비 하락률은 확인 불가입니다."
+            "리밸런싱 이후 고점 대비 +0.00%.",
+            "당일 +0.88% · SPY 대비 +0.09%p."
           ],
           "evidence": [
             {
@@ -746,43 +1186,49 @@
           ]
         },
         "CON": {
-          "status": "unavailable",
+          "status": "observe",
           "details": [
-            "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다.",
-            "고점 대비 하락률은 확인 불가입니다."
+            "리밸런싱 이후 고점 대비 +0.00%.",
+            "당일 +0.26% · SPY 대비 -0.53%p.",
+            "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다."
           ],
           "evidence": []
         },
         "VTRS": {
           "status": "unavailable",
           "details": [
+            "리밸런싱 이후 고점 대비 -4.49%.",
+            "당일 +0.31% · SPY 대비 -0.48%p.",
             "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다.",
-            "최신 보고서의 재무 수치는 일부 또는 전부 확인 불가.",
-            "고점 대비 하락률은 확인 불가입니다."
+            "최신 보고서의 재무 수치는 일부 또는 전부 확인 불가."
           ],
           "evidence": []
         },
         "VCTR": {
-          "status": "unavailable",
+          "status": "watch",
           "details": [
+            "리밸런싱 이후 고점 대비 -15.12%.",
+            "당일 +0.63% · SPY 대비 -0.16%p.",
             "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다.",
-            "최신 보고서의 재무 수치는 일부 또는 전부 확인 불가.",
-            "고점 대비 하락률은 확인 불가입니다."
+            "최신 보고서의 재무 수치는 일부 또는 전부 확인 불가."
           ],
           "evidence": []
         },
         "GEO": {
-          "status": "unavailable",
+          "status": "observe",
           "details": [
-            "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다.",
-            "고점 대비 하락률은 확인 불가입니다."
+            "리밸런싱 이후 고점 대비 -5.08%.",
+            "당일 -4.14% · SPY 대비 -4.93%p.",
+            "확인된 공시에서 하락 원인을 특정할 수 없습니다.",
+            "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다."
           ],
           "evidence": []
         },
         "MSGK": {
           "status": "watch",
           "details": [
-            "고점 대비 하락률은 확인 불가입니다."
+            "리밸런싱 이후 고점 대비 +0.00%.",
+            "당일 +0.68% · SPY 대비 -0.11%p."
           ],
           "evidence": [
             {
@@ -802,25 +1248,30 @@
           ]
         },
         "KYMR": {
-          "status": "unavailable",
+          "status": "watch",
           "details": [
-            "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다.",
-            "고점 대비 하락률은 확인 불가입니다."
+            "리밸런싱 이후 고점 대비 -14.26%.",
+            "당일 -0.21% · SPY 대비 -1.00%p.",
+            "확인된 공시에서 하락 원인을 특정할 수 없습니다.",
+            "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다."
           ],
           "evidence": []
         },
         "ROIV": {
-          "status": "unavailable",
+          "status": "observe",
           "details": [
-            "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다.",
-            "고점 대비 하락률은 확인 불가입니다."
+            "리밸런싱 이후 고점 대비 -7.57%.",
+            "당일 +0.88% · SPY 대비 +0.09%p.",
+            "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다."
           ],
           "evidence": []
         },
         "SAIC": {
-          "status": "unavailable",
+          "status": "watch",
           "details": [
-            "고점 대비 하락률은 확인 불가입니다."
+            "리밸런싱 이후 고점 대비 -12.85%.",
+            "당일 -0.04% · SPY 대비 -0.83%p.",
+            "공시와 주가 하락의 인과관계는 확인되지 않았습니다."
           ],
           "evidence": [
             {
@@ -838,32 +1289,38 @@
         "TBBB": {
           "status": "unavailable",
           "details": [
+            "리밸런싱 이후 고점 대비 -5.09%.",
+            "당일 -1.23% · SPY 대비 -2.02%p.",
+            "확인된 공시에서 하락 원인을 특정할 수 없습니다.",
             "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다.",
-            "최신 보고서의 재무 수치는 일부 또는 전부 확인 불가.",
-            "고점 대비 하락률은 확인 불가입니다."
+            "최신 보고서의 재무 수치는 일부 또는 전부 확인 불가."
           ],
           "evidence": []
         },
         "SLAB": {
-          "status": "unavailable",
+          "status": "observe",
           "details": [
-            "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다.",
-            "고점 대비 하락률은 확인 불가입니다."
+            "리밸런싱 이후 고점 대비 -0.55%.",
+            "당일 +0.16% · SPY 대비 -0.63%p.",
+            "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다."
           ],
           "evidence": []
         },
         "CROX": {
-          "status": "unavailable",
+          "status": "watch",
           "details": [
-            "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다.",
-            "고점 대비 하락률은 확인 불가입니다."
+            "리밸런싱 이후 고점 대비 -13.66%.",
+            "당일 +0.18% · SPY 대비 -0.61%p.",
+            "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다."
           ],
           "evidence": []
         },
         "ANF": {
-          "status": "unavailable",
+          "status": "observe",
           "details": [
-            "고점 대비 하락률은 확인 불가입니다."
+            "리밸런싱 이후 고점 대비 -2.60%.",
+            "당일 -1.08% · SPY 대비 -1.87%p.",
+            "공시와 주가 하락의 인과관계는 확인되지 않았습니다."
           ],
           "evidence": [
             {
@@ -879,25 +1336,30 @@
           ]
         },
         "TGTX": {
-          "status": "unavailable",
+          "status": "observe",
           "details": [
-            "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다.",
-            "고점 대비 하락률은 확인 불가입니다."
+            "리밸런싱 이후 고점 대비 -6.48%.",
+            "당일 -0.18% · SPY 대비 -0.97%p.",
+            "확인된 공시에서 하락 원인을 특정할 수 없습니다.",
+            "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다."
           ],
           "evidence": []
         },
         "AXGN": {
-          "status": "unavailable",
+          "status": "observe",
           "details": [
-            "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다.",
-            "고점 대비 하락률은 확인 불가입니다."
+            "리밸런싱 이후 고점 대비 +0.00%.",
+            "당일 +0.54% · SPY 대비 -0.25%p.",
+            "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다."
           ],
           "evidence": []
         },
         "TGT": {
           "status": "watch",
           "details": [
-            "고점 대비 하락률은 확인 불가입니다."
+            "리밸런싱 이후 고점 대비 -11.61%.",
+            "당일 -1.52% · SPY 대비 -2.31%p.",
+            "공시와 주가 하락의 인과관계는 확인되지 않았습니다."
           ],
           "evidence": [
             {
@@ -910,69 +1372,80 @@
           ]
         },
         "REPL": {
-          "status": "unavailable",
+          "status": "watch",
           "details": [
+            "리밸런싱 이후 고점 대비 -12.57%.",
+            "당일 +0.38% · SPY 대비 -0.41%p.",
             "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다.",
-            "최신 보고서의 재무 수치는 일부 또는 전부 확인 불가.",
-            "고점 대비 하락률은 확인 불가입니다."
+            "최신 보고서의 재무 수치는 일부 또는 전부 확인 불가."
           ],
           "evidence": []
         },
         "AMRX": {
-          "status": "unavailable",
+          "status": "observe",
           "details": [
-            "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다.",
-            "고점 대비 하락률은 확인 불가입니다."
+            "리밸런싱 이후 고점 대비 -4.09%.",
+            "당일 -2.13% · SPY 대비 -2.92%p.",
+            "확인된 공시에서 하락 원인을 특정할 수 없습니다.",
+            "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다."
           ],
           "evidence": []
         },
         "AMPL": {
-          "status": "unavailable",
+          "status": "observe",
           "details": [
-            "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다.",
-            "고점 대비 하락률은 확인 불가입니다."
+            "리밸런싱 이후 고점 대비 -5.66%.",
+            "당일 +1.37% · SPY 대비 +0.58%p.",
+            "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다."
           ],
           "evidence": []
         },
         "XNCR": {
-          "status": "unavailable",
+          "status": "watch",
           "details": [
-            "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다.",
-            "고점 대비 하락률은 확인 불가입니다."
+            "리밸런싱 이후 고점 대비 -14.37%.",
+            "당일 +2.06% · SPY 대비 +1.27%p.",
+            "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다."
           ],
           "evidence": []
         },
         "RPRX": {
           "status": "unavailable",
           "details": [
+            "리밸런싱 이후 고점 대비 -7.41%.",
+            "당일 +0.48% · SPY 대비 -0.31%p.",
             "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다.",
-            "최신 보고서의 재무 수치는 일부 또는 전부 확인 불가.",
-            "고점 대비 하락률은 확인 불가입니다."
+            "최신 보고서의 재무 수치는 일부 또는 전부 확인 불가."
           ],
           "evidence": []
         },
         "APLE": {
-          "status": "unavailable",
+          "status": "watch",
           "details": [
+            "리밸런싱 이후 고점 대비 -8.61%.",
+            "당일 -0.38% · SPY 대비 -1.17%p.",
+            "확인된 공시에서 하락 원인을 특정할 수 없습니다.",
             "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다.",
-            "최신 보고서의 재무 수치는 일부 또는 전부 확인 불가.",
-            "고점 대비 하락률은 확인 불가입니다."
+            "최신 보고서의 재무 수치는 일부 또는 전부 확인 불가."
           ],
           "evidence": []
         },
         "DRH": {
           "status": "unavailable",
           "details": [
+            "리밸런싱 이후 고점 대비 -7.52%.",
+            "당일 -0.21% · SPY 대비 -1.00%p.",
+            "확인된 공시에서 하락 원인을 특정할 수 없습니다.",
             "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다.",
-            "최신 보고서의 재무 수치는 일부 또는 전부 확인 불가.",
-            "고점 대비 하락률은 확인 불가입니다."
+            "최신 보고서의 재무 수치는 일부 또는 전부 확인 불가."
           ],
           "evidence": []
         },
         "R": {
           "status": "watch",
           "details": [
-            "고점 대비 하락률은 확인 불가입니다."
+            "리밸런싱 이후 고점 대비 -8.82%.",
+            "당일 +0.19% · SPY 대비 -0.60%p."
           ],
           "evidence": [
             {
@@ -987,7 +1460,8 @@
         "LTH": {
           "status": "watch",
           "details": [
-            "고점 대비 하락률은 확인 불가입니다."
+            "리밸런싱 이후 고점 대비 -11.43%.",
+            "당일 +0.76% · SPY 대비 -0.03%p."
           ],
           "evidence": [
             {
@@ -1000,25 +1474,29 @@
           ]
         },
         "GCT": {
-          "status": "unavailable",
+          "status": "watch",
           "details": [
-            "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다.",
-            "고점 대비 하락률은 확인 불가입니다."
+            "리밸런싱 이후 고점 대비 -8.91%.",
+            "당일 -2.36% · SPY 대비 -3.15%p.",
+            "확인된 공시에서 하락 원인을 특정할 수 없습니다.",
+            "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다."
           ],
           "evidence": []
         },
         "FROG": {
-          "status": "unavailable",
+          "status": "observe",
           "details": [
-            "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다.",
-            "고점 대비 하락률은 확인 불가입니다."
+            "리밸런싱 이후 고점 대비 -2.76%.",
+            "당일 +0.01% · SPY 대비 -0.78%p.",
+            "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다."
           ],
           "evidence": []
         },
         "BRZE": {
-          "status": "unavailable",
+          "status": "observe",
           "details": [
-            "고점 대비 하락률은 확인 불가입니다."
+            "리밸런싱 이후 고점 대비 -0.13%.",
+            "당일 +0.19% · SPY 대비 -0.60%p."
           ],
           "evidence": [
             {
@@ -1034,9 +1512,10 @@
           ]
         },
         "S": {
-          "status": "unavailable",
+          "status": "observe",
           "details": [
-            "고점 대비 하락률은 확인 불가입니다."
+            "리밸런싱 이후 고점 대비 +0.00%.",
+            "당일 +0.73% · SPY 대비 -0.06%p."
           ],
           "evidence": [
             {
@@ -1054,16 +1533,19 @@
         "HST": {
           "status": "unavailable",
           "details": [
+            "리밸런싱 이후 고점 대비 -7.87%.",
+            "당일 -0.21% · SPY 대비 -1.00%p.",
+            "확인된 공시에서 하락 원인을 특정할 수 없습니다.",
             "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다.",
-            "최신 보고서의 재무 수치는 일부 또는 전부 확인 불가.",
-            "고점 대비 하락률은 확인 불가입니다."
+            "최신 보고서의 재무 수치는 일부 또는 전부 확인 불가."
           ],
           "evidence": []
         },
         "TTC": {
-          "status": "unavailable",
+          "status": "watch",
           "details": [
-            "고점 대비 하락률은 확인 불가입니다."
+            "리밸런싱 이후 고점 대비 -14.78%.",
+            "당일 +0.79% · SPY 대비 +0.00%p."
           ],
           "evidence": [
             {
@@ -1079,18 +1561,22 @@
           ]
         },
         "LGND": {
-          "status": "unavailable",
+          "status": "watch",
           "details": [
-            "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다.",
-            "고점 대비 하락률은 확인 불가입니다."
+            "리밸런싱 이후 고점 대비 -8.47%.",
+            "당일 -0.59% · SPY 대비 -1.38%p.",
+            "확인된 공시에서 하락 원인을 특정할 수 없습니다.",
+            "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다."
           ],
           "evidence": []
         },
         "ZIM": {
           "status": "unavailable",
           "details": [
-            "최신 보고서의 재무 수치는 일부 또는 전부 확인 불가.",
-            "고점 대비 하락률은 확인 불가입니다."
+            "리밸런싱 이후 고점 대비 -0.92%.",
+            "당일 -0.92% · SPY 대비 -1.71%p.",
+            "공시와 주가 하락의 인과관계는 확인되지 않았습니다.",
+            "최신 보고서의 재무 수치는 일부 또는 전부 확인 불가."
           ],
           "evidence": [
             {
@@ -1120,391 +1606,73 @@
           ]
         },
         "PRAX": {
-          "status": "unavailable",
+          "status": "watch",
           "details": [
-            "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다.",
-            "고점 대비 하락률은 확인 불가입니다."
+            "리밸런싱 이후 고점 대비 -16.36%.",
+            "당일 -0.59% · SPY 대비 -1.38%p.",
+            "확인된 공시에서 하락 원인을 특정할 수 없습니다.",
+            "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다."
           ],
           "evidence": []
         },
         "EWTX": {
-          "status": "unavailable",
+          "status": "watch",
           "details": [
-            "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다.",
-            "고점 대비 하락률은 확인 불가입니다."
+            "리밸런싱 이후 고점 대비 -11.09%.",
+            "당일 -0.89% · SPY 대비 -1.68%p.",
+            "확인된 공시에서 하락 원인을 특정할 수 없습니다.",
+            "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다."
           ],
           "evidence": []
         },
         "VRNS": {
-          "status": "unavailable",
+          "status": "observe",
           "details": [
-            "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다.",
-            "고점 대비 하락률은 확인 불가입니다."
+            "리밸런싱 이후 고점 대비 -0.58%.",
+            "당일 -0.02% · SPY 대비 -0.81%p.",
+            "확인된 공시에서 하락 원인을 특정할 수 없습니다.",
+            "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다."
           ],
           "evidence": []
         },
         "BEN": {
-          "status": "unavailable",
+          "status": "watch",
           "details": [
+            "리밸런싱 이후 고점 대비 -10.37%.",
+            "당일 +0.48% · SPY 대비 -0.31%p.",
             "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다.",
-            "최신 보고서의 재무 수치는 일부 또는 전부 확인 불가.",
-            "고점 대비 하락률은 확인 불가입니다."
+            "최신 보고서의 재무 수치는 일부 또는 전부 확인 불가."
           ],
           "evidence": []
         }
       }
     },
     "risk_screen": {
-      "status": "underfilled",
+      "status": "passed",
       "candidate_pool_size": 50,
-      "screened_count": 50,
-      "selected_count": 0,
+      "screened_count": 12,
+      "selected_count": 10,
       "excluded": [
         {
           "ticker": "KOD",
           "reasons": [
-            "company_unavailable",
-            "price_unavailable"
-          ]
-        },
-        {
-          "ticker": "SYRE",
-          "reasons": [
-            "company_unavailable",
-            "price_unavailable"
-          ]
-        },
-        {
-          "ticker": "ETON",
-          "reasons": [
-            "company_unavailable",
-            "price_unavailable"
-          ]
-        },
-        {
-          "ticker": "LIND",
-          "reasons": [
-            "price_unavailable"
-          ]
-        },
-        {
-          "ticker": "SLN",
-          "reasons": [
-            "company_unavailable",
-            "price_unavailable"
+            "price_severe"
           ]
         },
         {
           "ticker": "CBRL",
           "reasons": [
-            "price_unavailable"
-          ]
-        },
-        {
-          "ticker": "GKOS",
-          "reasons": [
-            "company_unavailable",
-            "price_unavailable"
-          ]
-        },
-        {
-          "ticker": "KNSA",
-          "reasons": [
-            "company_unavailable",
-            "price_unavailable"
-          ]
-        },
-        {
-          "ticker": "FIGS",
-          "reasons": [
-            "company_unavailable",
-            "price_unavailable"
-          ]
-        },
-        {
-          "ticker": "SN",
-          "reasons": [
-            "company_unavailable",
-            "price_unavailable"
-          ]
-        },
-        {
-          "ticker": "PRCH",
-          "reasons": [
-            "company_unavailable",
-            "price_unavailable"
-          ]
-        },
-        {
-          "ticker": "RXO",
-          "reasons": [
-            "company_unavailable",
-            "price_unavailable"
-          ]
-        },
-        {
-          "ticker": "LFST",
-          "reasons": [
-            "company_unavailable",
-            "price_unavailable"
-          ]
-        },
-        {
-          "ticker": "PANW",
-          "reasons": [
-            "price_unavailable"
-          ]
-        },
-        {
-          "ticker": "CON",
-          "reasons": [
-            "company_unavailable",
-            "price_unavailable"
-          ]
-        },
-        {
-          "ticker": "VTRS",
-          "reasons": [
-            "company_unavailable",
-            "price_unavailable"
-          ]
-        },
-        {
-          "ticker": "VCTR",
-          "reasons": [
-            "company_unavailable",
-            "price_unavailable"
-          ]
-        },
-        {
-          "ticker": "GEO",
-          "reasons": [
-            "company_unavailable",
-            "price_unavailable"
-          ]
-        },
-        {
-          "ticker": "MSGK",
-          "reasons": [
-            "price_unavailable"
-          ]
-        },
-        {
-          "ticker": "KYMR",
-          "reasons": [
-            "company_unavailable",
-            "price_unavailable"
-          ]
-        },
-        {
-          "ticker": "ROIV",
-          "reasons": [
-            "company_unavailable",
-            "price_unavailable"
-          ]
-        },
-        {
-          "ticker": "SAIC",
-          "reasons": [
-            "company_unavailable",
-            "price_unavailable"
-          ]
-        },
-        {
-          "ticker": "TBBB",
-          "reasons": [
-            "company_unavailable",
-            "price_unavailable"
-          ]
-        },
-        {
-          "ticker": "SLAB",
-          "reasons": [
-            "company_unavailable",
-            "price_unavailable"
-          ]
-        },
-        {
-          "ticker": "CROX",
-          "reasons": [
-            "company_unavailable",
-            "price_unavailable"
-          ]
-        },
-        {
-          "ticker": "ANF",
-          "reasons": [
-            "company_unavailable",
-            "price_unavailable"
-          ]
-        },
-        {
-          "ticker": "TGTX",
-          "reasons": [
-            "company_unavailable",
-            "price_unavailable"
-          ]
-        },
-        {
-          "ticker": "AXGN",
-          "reasons": [
-            "company_unavailable",
-            "price_unavailable"
-          ]
-        },
-        {
-          "ticker": "TGT",
-          "reasons": [
-            "price_unavailable"
-          ]
-        },
-        {
-          "ticker": "REPL",
-          "reasons": [
-            "company_unavailable",
-            "price_unavailable"
-          ]
-        },
-        {
-          "ticker": "AMRX",
-          "reasons": [
-            "company_unavailable",
-            "price_unavailable"
-          ]
-        },
-        {
-          "ticker": "AMPL",
-          "reasons": [
-            "company_unavailable",
-            "price_unavailable"
-          ]
-        },
-        {
-          "ticker": "XNCR",
-          "reasons": [
-            "company_unavailable",
-            "price_unavailable"
-          ]
-        },
-        {
-          "ticker": "RPRX",
-          "reasons": [
-            "company_unavailable",
-            "price_unavailable"
-          ]
-        },
-        {
-          "ticker": "APLE",
-          "reasons": [
-            "company_unavailable",
-            "price_unavailable"
-          ]
-        },
-        {
-          "ticker": "DRH",
-          "reasons": [
-            "company_unavailable",
-            "price_unavailable"
-          ]
-        },
-        {
-          "ticker": "R",
-          "reasons": [
-            "price_unavailable"
-          ]
-        },
-        {
-          "ticker": "LTH",
-          "reasons": [
-            "price_unavailable"
-          ]
-        },
-        {
-          "ticker": "GCT",
-          "reasons": [
-            "company_unavailable",
-            "price_unavailable"
-          ]
-        },
-        {
-          "ticker": "FROG",
-          "reasons": [
-            "company_unavailable",
-            "price_unavailable"
-          ]
-        },
-        {
-          "ticker": "BRZE",
-          "reasons": [
-            "company_unavailable",
-            "price_unavailable"
-          ]
-        },
-        {
-          "ticker": "S",
-          "reasons": [
-            "company_unavailable",
-            "price_unavailable"
-          ]
-        },
-        {
-          "ticker": "HST",
-          "reasons": [
-            "company_unavailable",
-            "price_unavailable"
-          ]
-        },
-        {
-          "ticker": "TTC",
-          "reasons": [
-            "company_unavailable",
-            "price_unavailable"
-          ]
-        },
-        {
-          "ticker": "LGND",
-          "reasons": [
-            "company_unavailable",
-            "price_unavailable"
-          ]
-        },
-        {
-          "ticker": "ZIM",
-          "reasons": [
-            "company_unavailable",
-            "price_unavailable"
-          ]
-        },
-        {
-          "ticker": "PRAX",
-          "reasons": [
-            "company_unavailable",
-            "price_unavailable"
-          ]
-        },
-        {
-          "ticker": "EWTX",
-          "reasons": [
-            "company_unavailable",
-            "price_unavailable"
-          ]
-        },
-        {
-          "ticker": "VRNS",
-          "reasons": [
-            "company_unavailable",
-            "price_unavailable"
-          ]
-        },
-        {
-          "ticker": "BEN",
-          "reasons": [
-            "company_unavailable",
-            "price_unavailable"
+            "price_severe"
           ]
         }
       ],
-      "accepted_warnings": []
+      "accepted_warnings": [
+        {
+          "ticker": "LIND",
+          "company_status": "watch",
+          "price_status": "normal"
+        }
+      ]
     }
   },
   "monthly_ranking_quality": {
@@ -1515,65 +1683,75 @@
     "min_coverage_pct": 75,
     "status": "published"
   },
-  "sector_reference_date": "2026-12-23",
+  "sector_reference_date": "2026-12-24",
   "sector_performance": [
     {
       "symbol": "XLB",
       "sector": "소재",
-      "change_pct": null
+      "change_pct": 0.85
     },
     {
       "symbol": "XLC",
       "sector": "커뮤니케이션 서비스",
-      "change_pct": null
+      "change_pct": 1.21
     },
     {
       "symbol": "XLE",
       "sector": "에너지",
-      "change_pct": null
+      "change_pct": 0.88
     },
     {
       "symbol": "XLF",
       "sector": "금융",
-      "change_pct": null
+      "change_pct": 1.04
     },
     {
       "symbol": "XLI",
       "sector": "산업재",
-      "change_pct": null
+      "change_pct": 0.65
     },
     {
       "symbol": "XLK",
       "sector": "정보기술",
-      "change_pct": null
+      "change_pct": 0.45
     },
     {
       "symbol": "XLP",
       "sector": "필수소비재",
-      "change_pct": null
+      "change_pct": 0.72
     },
     {
       "symbol": "XLRE",
       "sector": "부동산",
-      "change_pct": null
+      "change_pct": 1.19
     },
     {
       "symbol": "XLU",
       "sector": "유틸리티",
-      "change_pct": null
+      "change_pct": 0.78
     },
     {
       "symbol": "XLV",
       "sector": "헬스케어",
-      "change_pct": null
+      "change_pct": 0.96
     },
     {
       "symbol": "XLY",
       "sector": "임의소비재",
-      "change_pct": null
+      "change_pct": 0.52
     }
   ],
   "stock_sectors": {
+    "SYRE": "XLV",
+    "ETON": "XLV",
+    "LIND": "XLY",
+    "SLN": "XLV",
+    "GKOS": "XLV",
+    "KNSA": "XLV",
+    "FIGS": "XLY",
+    "SN": "XLY",
+    "PRCH": "XLF",
+    "RXO": "XLI",
     "AXTI": "XLK",
     "MRNA": "XLV",
     "TXG": "XLV",
