@@ -1,9 +1,9 @@
 {
-  "status": "success",
-  "attempted_at": "2026-12-24T22:00:40.834711+00:00",
-  "reference_date": "2026-12-24",
+  "status": "market_closed",
+  "attempted_at": "2026-12-25T22:00:41.063402+00:00",
+  "reference_date": "2026-12-25",
   "market_session": {
-    "date": "2026-12-25",
+    "date": "2026-12-26",
     "kind": "closed"
   },
   "message": null
