@@ -6,6 +6,7 @@ import TossConnection from "./toss-connection";
 import Momentum from "./momentum";
 import MonthlyAllocationPanel from "./monthly-allocation";
 import TabHeader from "./tab-header";
+import UsMarketStatus from "./us-market-status";
 import StockIdentity from "./stock-identity";
 
 type MonthlyMomentumItem = { ticker: string; name: string | null; exchange: string | null; return_pct: number; high52_distance_pct?: number };
@@ -142,6 +143,7 @@ export default function Dashboard({ result, marketSession, batchReferenceDate, f
           ))}
         </nav>
       </header>
+      <UsMarketStatus />
 
       {tabs.map(({ id }) => (
         <div className="dashboard-tab-panel" role="tabpanel" id={`${id}-panel`} aria-labelledby={`${id}-tab`}
