@@ -1,9 +1,9 @@
 {
   "status": "degraded",
-  "attempted_at": "2026-12-28T22:00:40.442467+00:00",
-  "reference_date": "2026-12-28",
+  "attempted_at": "2026-12-29T22:00:42.766986+00:00",
+  "reference_date": "2026-12-29",
   "market_session": {
-    "date": "2026-12-29",
+    "date": "2026-12-30",
     "kind": "regular",
     "close_et": "16:00"
   },
