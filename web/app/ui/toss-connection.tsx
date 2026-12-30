@@ -264,6 +264,7 @@ export default function TossConnection({ momentum }: {
                           <thead>
                             <tr>
                               <th scope="col">종목</th>
+                              <th scope="col" className="holding-rank-cell">월간 순위</th>
                               <th scope="col">총 매수금액</th>
                               <th scope="col">수익률</th>
                               <th scope="col">평가금액</th>
@@ -284,6 +285,8 @@ export default function TossConnection({ momentum }: {
                                 <tr key={currency + ":" + symbol} className={outside ? "holding-outside" : undefined}>
                                   <td className="holding-identity">
                                     <StockIdentity ticker={symbol} name={name} chartUrl={holdingChartUrl(symbol, currency)} />
+                                  </td>
+                                  <td className="holding-rank-cell">
                                     <span className={rank ? "holding-rank ranked" : "holding-rank"}>{status}</span>
                                   </td>
                                   <td data-label="총 매수금액">
