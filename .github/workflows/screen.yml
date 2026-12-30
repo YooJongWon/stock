@@ -8,6 +8,11 @@ on:
         required: false
         type: boolean
         default: false
+      run_one_day_backtest:
+        description: "Run the one-day breakout walk-forward backtest and upload its report"
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -52,7 +57,19 @@ jobs:
         continue-on-error: true
         env:
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
-        run: python -m momentum.screen --skip-unchanged
+        run: |
+          args=(--skip-unchanged)
+          if [[ "${{ inputs.run_one_day_backtest }}" == "true" ]]; then
+            args+=(--backtest-one-day)
+          fi
+          python -m momentum.screen "${args[@]}"
+      - name: Upload one-day backtest report
+        if: inputs.run_one_day_backtest == true && hashFiles('work/research/one-day-backtest.json') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: one-day-breakout-backtest
+          path: work/research/one-day-backtest.json
+          if-no-files-found: error
       - name: Record independent momentum failure
         if: steps.momentum.outcome == 'failure'
         run: python -m scripts.write_momentum_failure

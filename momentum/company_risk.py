@@ -125,10 +125,9 @@ def review_company(provider, cik, ticker, close, reference, today, halt):
 
 
 def enrich_watchlist(watchlist, reference, now):
-    # The active screener publishes only inside_breakout. Keep filtering older
-    # snapshots that still include rebound so confirmed company exclusions
-    # are applied consistently during migration.
-    candidate_keys = [key for key in ('rebound', 'inside_breakout') if key in watchlist]
+    # The current one-day screen uses `setups`; retain the legacy keys while
+    # older published snapshots are being replaced by the next batch.
+    candidate_keys = [key for key in ('setups', 'rebound', 'inside_breakout') if key in watchlist]
     candidates = {
         row['ticker']: row
         for key in candidate_keys
