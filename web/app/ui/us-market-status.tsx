@@ -109,7 +109,11 @@ export default function UsMarketStatus() {
     const update = () => setNow(new Date());
     update();
     const timer = window.setInterval(update, 30_000);
-    return (
+    return () => window.clearInterval(timer);
+  }, []);
+  const status = now ? getStatus(now) : null;
+  const koreaPlan = now ? getKoreaDatePlan(now) : null;
+  return (
     <div aria-label="미국 증시 거래 일정" style={{
       margin: "12px 0 2px", padding: "12px 16px", border: "1px solid #25384a",
       background: "#101b29", borderRadius: 10, display: "flex", flexDirection: "column",
