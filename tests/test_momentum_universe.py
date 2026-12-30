@@ -70,7 +70,7 @@ def test_daily_scan_replaces_older_snapshot_and_deduplicates_completed_session(m
     assert result['universe_scope']['id'] == US_UNIVERSE_SCOPE
     assert result['universe_scope']['limited'] is False
     assert 'breakout' not in result['bollinger']
-    assert result['bollinger']['inside_breakout'] == []
+    assert result['bollinger']['setups'] == []
     assert result['status'] == 'degraded'
     assert result['scan_complete'] is True
     assert result['bollinger']['risk_version'] == 1
