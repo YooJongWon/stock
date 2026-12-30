@@ -12,6 +12,10 @@ const seoulTime = new Intl.DateTimeFormat("ko-KR", {
   hour: "2-digit", minute: "2-digit", hourCycle: "h23",
 });
 
+const seoulDate = new Intl.DateTimeFormat("en-US", {
+  timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit", weekday: "short",
+});
+
 type TradingStatus = { label: string; detail: string; color: string };
 
 function nthWeekday(year: number, month: number, weekday: number, nth: number) {
@@ -85,6 +89,20 @@ function getStatus(now: Date): TradingStatus {
   return { label: "미국장 마감", detail: `${dateLabel} · ${earlyClose ? "조기 폐장" : "정규장 종료"}`, color: "#a5b4c8" };
 }
 
+function getKoreaDatePlan(now: Date) {
+  const parts = Object.fromEntries(seoulDate.formatToParts(now).map(part => [part.type, part.value]));
+  const year = Number(parts.year), month = Number(parts.month), day = Number(parts.day);
+  const holiday = holidayName(year, month, day, parts.weekday);
+  if (holiday) return { dateLabel: parts.month + "/" + parts.day, label: "휴장 예정 · " + holiday };
+  const thanksgiving = nthWeekday(year, 11, 4, 4);
+  const earlyClose = (month === 11 && day === thanksgiving + 1)
+    || (month === 12 && day === 24)
+    || (month === 7 && day === 3);
+  return {
+    dateLabel: parts.month + "/" + parts.day,
+    label: earlyClose ? "조기 폐장 예정" : "정규장 예정",
+  };
+}
 export default function UsMarketStatus() {
   const [now, setNow] = useState<Date | null>(null);
   useEffect(() => {
@@ -94,6 +112,7 @@ export default function UsMarketStatus() {
     return () => window.clearInterval(timer);
   }, []);
   const status = now ? getStatus(now) : null;
+  const koreaPlan = now ? getKoreaDatePlan(now) : null;
   return (
     <div aria-label="미국 증시 거래 일정" style={{
       margin: "12px 0 2px", padding: "12px 16px", border: "1px solid #25384a",
@@ -110,7 +129,9 @@ export default function UsMarketStatus() {
         {status && <span style={{ fontSize: 12, color: "#b0c0d2" }}>{status.detail}</span>}
       </div>
       <span style={{ fontSize: 11, color: "#91a3b9" }}>
-        {now ? `한국시간 ${seoulTime.format(now)}` : "한국시간 확인 중"}
+        {now && koreaPlan
+          ? "한국시간 " + seoulTime.format(now) + " · 오늘(" + koreaPlan.dateLabel + ") 미국장 " + koreaPlan.label
+          : "한국시간 및 미국장 일정 확인 중"}
         {" · NYSE/Nasdaq 정규거래 일정 기준"}
       </span>
     </div>
