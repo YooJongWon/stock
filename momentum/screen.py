@@ -11,6 +11,9 @@ from momentum.data import US_EXCHANGES, US_UNIVERSE_SCOPE, collect, current_us_u
 
 DEFAULT_OUTPUT = 'web/public/data/latest-momentum.json'
 SCHEMA_VERSION = 2
+# Preserve the legacy public constant used by existing consumers/tests while
+# the serialized outer key remains `bollinger` for dashboard compatibility.
+BOLLINGER_VERSION = RULE_VERSION
 
 
 def main():
