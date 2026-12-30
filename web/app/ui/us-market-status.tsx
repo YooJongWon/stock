@@ -109,17 +109,13 @@ export default function UsMarketStatus() {
     const update = () => setNow(new Date());
     update();
     const timer = window.setInterval(update, 30_000);
-    return () => window.clearInterval(timer);
-  }, []);
-  const status = now ? getStatus(now) : null;
-  const koreaPlan = now ? getKoreaDatePlan(now) : null;
-  return (
+    return (
     <div aria-label="미국 증시 거래 일정" style={{
       margin: "12px 0 2px", padding: "12px 16px", border: "1px solid #25384a",
-      background: "#101b29", borderRadius: 10, display: "flex", alignItems: "center",
-      justifyContent: "space-between", flexWrap: "wrap", gap: "8px 20px",
+      background: "#101b29", borderRadius: 10, display: "flex", flexDirection: "column",
+      alignItems: "flex-start", gap: 9,
     }}>
-      <div style={{ display: "flex", alignItems: "center", gap: 9 }}>
+      <div style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: "4px 9px" }}>
         <span aria-hidden="true" style={{
           width: 8, height: 8, borderRadius: "50%", background: status?.color ?? "#a5b4c8",
         }} />
@@ -128,12 +124,17 @@ export default function UsMarketStatus() {
         </strong>
         {status && <span style={{ fontSize: 12, color: "#b0c0d2" }}>{status.detail}</span>}
       </div>
-      <span style={{ fontSize: 11, color: "#91a3b9" }}>
-        {now && koreaPlan
-          ? "한국시간 " + seoulTime.format(now) + " · 오늘(" + koreaPlan.dateLabel + ") 미국장 " + koreaPlan.label
-          : "한국시간 및 미국장 일정 확인 중"}
-        {" · NYSE/Nasdaq 정규거래 일정 기준"}
-      </span>
+      <div style={{ display: "flex", flexWrap: "wrap", alignItems: "baseline", gap: "6px 22px", fontSize: 12 }}>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: "4px 8px" }}>
+          <span style={{ color: "#91a3b9" }}>한국 현재 시각</span>
+          <strong style={{ color: "#d3deeb" }}>{now ? seoulTime.format(now) : "확인 중"}</strong>
+        </div>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: "4px 8px" }}>
+          <span style={{ color: "#91a3b9" }}>오늘 미국장 · {koreaPlan?.dateLabel ?? "—"}</span>
+          <strong style={{ color: "#d3deeb" }}>{koreaPlan?.label ?? "일정 확인 중"}</strong>
+        </div>
+      </div>
+      <span style={{ fontSize: 10, color: "#91a3b9" }}>NYSE/Nasdaq 정규 거래 일정 기준</span>
     </div>
   );
 }
