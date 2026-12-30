@@ -18,7 +18,7 @@ export default function Momentum() {
     const controller = new AbortController();
     fetch("/data/latest-momentum.json", { cache: "no-store", signal: controller.signal })
       .then((response) => {
-        if (!response.ok) throw new Error("Could not load the Bollinger Band watchlist");
+        if (!response.ok) throw new Error("Could not load the one-day watchlist");
         return response.json() as Promise<Snapshot>;
       })
       .then((data) => { if (!controller.signal.aborted) setSnapshot(data); })
@@ -33,15 +33,15 @@ export default function Momentum() {
   return <section className="momentum-panel">
     <TabHeader
       title="급등 모멘텀"
-      description="장중에 확인할 미국 주식 후보를 볼린저밴드로 미리 추립니다."
+      description="완료된 미국장 종가 신호로 다음 거래일 후보를 미리 추립니다."
       details={[
         { label: "기준 미국장", date: snapshot?.data_date, note: failedScan ? "조회 시도 기준" : "일일 점검 종가" },
         { label: "데이터 갱신 (한국 시간)", timestamp: failedScan ? undefined : snapshot?.generated_at,
           value: failedScan ? "갱신 실패" : undefined, tone: failedScan ? "warning" : undefined },
       ]}
     />
-    {error ? <p role="alert">볼린저밴드 관찰 목록을 불러오지 못했습니다.</p>
+    {error ? <p role="alert">1일 관찰 목록을 불러오지 못했습니다.</p>
       : snapshot ? <MomentumBollinger watchlist={snapshot.bollinger} stale={stale} failed={failedScan} />
-        : <p role="status">볼린저밴드 관찰 목록을 불러오는 중입니다.</p>}
+        : <p role="status">1일 관찰 목록을 불러오는 중입니다.</p>}
   </section>;
 }
