@@ -6,7 +6,7 @@ import type { MonthlyDashboardResult } from "./dashboard";
 import TabHeader from "./tab-header";
 import StockIdentity from "./stock-identity";
 import type { TossHolding, TossSnapshot } from "@/lib/toss";
-import { allocationTicker as tickerKey, MONTHLY_WEIGHT, MONTHLY_CASH_WEIGHT, type AllocationSettings } from "@/lib/monthly-allocation";
+import { allocationTicker as tickerKey, emergencyReviewTickers, MONTHLY_WEIGHT, MONTHLY_CASH_WEIGHT, type AllocationSettings } from "@/lib/monthly-allocation";
 import { holdingChartUrl } from "@/lib/tradingview";
 
 const refreshMs = 30_000;
@@ -25,6 +25,7 @@ export default function TossConnection({ momentum }: {
   const inFlight = useRef(false);
   const hasSnapshot = snapshot !== null;
   const ranked = new Map(momentum?.items.map(({ ticker }, index) => [tickerKey(ticker), index + 1]));
+  const paused = emergencyReviewTickers(momentum);
   const previous = new Set(momentum?.previous?.items.map(({ ticker }) => tickerKey(ticker)));
   const holdings = snapshot?.accounts.flatMap((account) => account.holdings) ?? [];
   const held = new Set(holdings.filter(({ currency }) => currency === "USD").map(({ symbol }) => tickerKey(symbol)));
@@ -32,7 +33,7 @@ export default function TossConnection({ momentum }: {
     currency,
     summary: summarizeReturn(holdings.filter((holding) => holding.currency === currency)),
   }));
-  const missing = momentum?.items.filter(({ ticker }) => !held.has(tickerKey(ticker)));
+  const missing = momentum?.items.filter(({ ticker }) => !held.has(tickerKey(ticker)) && !paused.has(tickerKey(ticker)));
 
   async function checkConnection(event?: FormEvent<HTMLFormElement>) {
     event?.preventDefault();
@@ -204,11 +205,12 @@ export default function TossConnection({ momentum }: {
                     </div>
                   </dl>
                   <p className="toss-overview-note">종목당 {MONTHLY_WEIGHT * 100}% · 목표 현금 {Math.round(MONTHLY_CASH_WEIGHT * 100)}%</p>
+                  {paused.size > 0 && <p className="toss-overview-note monthly-loss"><strong>긴급 검토 · 매수 보류</strong> {Array.from(paused).join(" · ")} · 검토 종목 미보유 시 목표 현금 {Math.round((MONTHLY_CASH_WEIGHT + paused.size * MONTHLY_WEIGHT) * 100)}%</p>}
                   {capital === null && <p className="toss-overview-note">월간 모멘텀 탭에서 배정 자금을 확정해 주세요.</p>}
                   {capital === null && (confirmed || allocation?.legacyCents != null) &&
                     <p className="toss-overview-note">이전 배정 {usd.format((confirmed?.capitalCents ?? allocation?.legacyCents ?? 0) / 100)}</p>}
                   {missing && snapshot.accounts.length > 0 && (
-                    <p className="toss-overview-note"><strong>미보유 상위 종목</strong> · {missing.length ? missing.map(({ ticker }) => ticker).join(" · ") : "모두 보유 중"}</p>
+                    <p className="toss-overview-note"><strong>미보유 매수 검토 종목</strong> · {missing.length ? missing.map(({ ticker }) => ticker).join(" · ") : "없음"}</p>
                   )}
                 </section>
               </div>
@@ -224,7 +226,8 @@ export default function TossConnection({ momentum }: {
                   const rank = isUsd ? ranked.get(ticker) : undefined;
                   const outside = isUsd && ranked.size === 10 && rank === undefined;
                   const exited = outside && previous.has(ticker);
-                  return { holding, rank, outside, exited, order: exited ? 0 : outside ? 1 : 2 };
+                  const urgent = isUsd && paused.has(ticker);
+                  return { holding, rank, outside, exited, urgent, order: urgent ? -1 : exited ? 0 : outside ? 1 : 2 };
                 }).sort((a, b) => a.order - b.order);
                 const outsideCount = holdingRows.filter(({ outside }) => outside).length;
 
@@ -271,26 +274,28 @@ export default function TossConnection({ momentum }: {
                             </tr>
                           </thead>
                           <tbody>
-                            {holdingRows.map(({ holding, rank, outside, exited }) => {
+                            {holdingRows.map(({ holding, rank, outside, exited, urgent }) => {
                               const cost = holdingCost(holding);
                               const { symbol, name, currency, quantity, lastPrice, value, profitLoss } = holding;
                               const rate = readNumber(holding.returnRate) ?? (cost ? divide(profitLoss, cost) : null);
                               const status = rank ? `월간 ${rank}위` : outside
                                 ? exited ? "월간 목록 이탈" : "월간 목록 밖"
                                 : currency === "USD" ? "순위 확인 대기" : "대상 외";
-                              const gap = rank && capital !== null && cost !== null
+                              const gap = rank && !urgent && capital !== null && cost !== null
                                 ? Math.round(capital * MONTHLY_WEIGHT * 100) - Math.round(cost * 100)
                                 : null;
                               return (
-                                <tr key={currency + ":" + symbol} className={outside ? "holding-outside" : undefined}>
+                                <tr key={currency + ":" + symbol} className={urgent ? "holding-urgent" : outside ? "holding-outside" : undefined}>
                                   <td className="holding-identity">
                                     <StockIdentity ticker={symbol} name={name} chartUrl={holdingChartUrl(symbol, currency)} />
                                   </td>
                                   <td className="holding-rank-cell">
                                     <span className={rank ? "holding-rank ranked" : "holding-rank"}>{status}</span>
+                                    {urgent && <small className="holding-urgent-badge">긴급 검토 · 매수 보류</small>}
                                   </td>
                                   <td data-label="총 매수금액">
                                     <strong>{cost === null ? "—" : displayValue(cost, currency)}</strong>
+                                    {urgent && <small>매수원금 목표액 조정 보류</small>}
                                     {gap !== null && <small>{gap === 0 ? "목표액 도달" : gap > 0 ? `매수원금 기준 ${usd.format(gap / 100)} 미달` : `매수원금 기준 ${usd.format(-gap / 100)} 초과`}</small>}
                                   </td>
                                   <td data-label="수익률" className={`toss-return ${profitLossClass(rate)}`}>

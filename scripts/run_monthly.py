@@ -12,7 +12,7 @@ from data_provider import DataProvider, UniverseProvider
 from indicators import spy_market_regime
 from market_calendar import batch_day_us_session, is_exchange_session, latest_completed_session, previous_korea_date
 from monthly_company_risk import review_monthly_companies
-from monthly_momentum import BOOTSTRAP_SOURCE, LIST_SIZE, MonthlyMomentum, MonthlyRiskMonitor, assess_monthly_ranking, freeze_monthly_selection, pending_month_end, publish_monthly
+from monthly_momentum import BOOTSTRAP_SOURCE, LIST_SIZE, MonthlyMomentum, MonthlyRiskMonitor, assess_monthly_ranking, freeze_monthly_selection, pending_month_end, publish_monthly, remember_emergency_reviews
 from sector_performance import daily_price_change, daily_sector_performance, monthly_stock_sectors
 
 
@@ -39,8 +39,8 @@ def main(argv: list[str] | None = None) -> int:
     reference_date = previous_korea_date(attempted_at) if args.scheduled else latest_completed_session(attempted_at)
     current = _read_current_result(result_path)
     monthly = current.get("monthly_momentum")
-    policy_changed = bool(monthly and (not monthly.get("selection_policy") or "risk_screen" in monthly))
-    monthly = freeze_monthly_selection(monthly)
+    policy_changed = bool(monthly and (not monthly.get("selection_policy") or "risk_screen" in monthly or "emergency_review" not in monthly))
+    monthly = remember_emergency_reviews(freeze_monthly_selection(monthly))
     if monthly is not None:
         current["monthly_momentum"] = monthly
     last_review = (monthly or {}).get("company_risk") or {}
@@ -51,6 +51,8 @@ def main(argv: list[str] | None = None) -> int:
                 monthly["company_risk"] = review_monthly_companies(
                     monthly, attempted_at, last_review.get("price_context") or {},
                 )
+                monthly = remember_emergency_reviews(monthly)
+                current["monthly_momentum"] = monthly
             if monthly and (company_check_due or policy_changed):
                 _atomic_write(result_path, json.dumps(current, ensure_ascii=False, indent=2, allow_nan=False) + "\n")
             last = _read_current_result(status_path)
@@ -111,7 +113,8 @@ def main(argv: list[str] | None = None) -> int:
         elif monthly and ranked["reference_date"] == monthly["reference_date"]:
             # A same-month cache repair or rule refresh may rebuild metadata,
             # but cannot move already published holdings or their rank order.
-            ranked = {**ranked, "items": monthly["items"], "selection_policy": monthly["selection_policy"]}
+            ranked = {**ranked, "items": monthly["items"], "selection_policy": monthly["selection_policy"],
+                      "emergency_review": monthly["emergency_review"]}
         monthly = publish_monthly(monthly, ranked)
 
     monitor = MonthlyRiskMonitor(reference_date, monthly)
@@ -150,7 +153,7 @@ def main(argv: list[str] | None = None) -> int:
         review_input = {**monitored, "items": monitored.get("candidate_pool", monitored["items"])}
         monitored["company_risk"] = review_monthly_companies(review_input, attempted_at, price_context)
         # Reviews are attached to the snapshot; they never change membership.
-        monitored = freeze_monthly_selection(monitored)
+        monitored = remember_emergency_reviews(freeze_monthly_selection(monitored))
     now = datetime.now(timezone.utc).isoformat()
     ranking_held = ranking_quality and ranking_quality["status"] == "held"
     basket_underfilled = monitored and len(monitored["items"]) < LIST_SIZE

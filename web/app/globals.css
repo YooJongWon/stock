@@ -803,3 +803,11 @@ body,.portfolio-page{font-variant-numeric:tabular-nums lining-nums;font-feature-
 
 .monthly-heading-with-help{display:flex;align-items:center;gap:4px}
 .monthly-heading-with-help .monthly-risk-help{flex:none;min-width:44px;min-height:44px;margin-inline-start:0}
+
+.monthly-emergency-panel{border-color:#82434a;background:#26191e}
+.monthly-emergency-panel .monthly-panel-heading h2{color:#f9a1a7}
+.monthly-emergency-list{display:grid;gap:8px;margin-top:12px}
+.monthly-emergency-item{display:grid;gap:7px;padding:12px;border:1px solid #66383f;border-radius:8px;background:#151820}
+.monthly-emergency-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.toss-holdings .holding-urgent{background:#27191e;box-shadow:inset 3px 0 #ed8791}
+.toss-holdings .portfolio-table td .holding-urgent-badge{color:#f9a1a7;font-weight:700;white-space:normal}

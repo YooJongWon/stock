@@ -98,6 +98,7 @@ def test_daily_batch_fetches_spy_published_tickers_and_sector_etfs(tmp_path, mon
     assert result["sector_reference_date"] == str(trading_day)
     assert result["stock_sectors"] == {"A": "XLK"}
     assert result["monthly_momentum"]["company_risk"]["items"]["A"]["status"] == "review"
+    assert list(result["monthly_momentum"]["emergency_review"]["items"]) == ["A"]
     sectors = {row["symbol"]: row for row in result["sector_performance"]}
     assert sectors[result["stock_sectors"]["A"]] == {"symbol": "XLK", "sector": "정보기술", "change_pct": -12.0}
     assert sectors["XLV"]["change_pct"] is None

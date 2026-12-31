@@ -8,6 +8,7 @@ import MonthlyAllocationPanel from "./monthly-allocation";
 import TabHeader from "./tab-header";
 import UsMarketStatus from "./us-market-status";
 import StockIdentity from "./stock-identity";
+import { emergencyReviewTickers, allocationTicker } from "@/lib/monthly-allocation";
 
 type MonthlyMomentumItem = { ticker: string; name: string | null; exchange: string | null; return_pct: number; high52_distance_pct?: number };
 type SectorPerformance = { symbol: string; sector: string; change_pct: number | null };
@@ -19,6 +20,8 @@ type CompanyRisk = {
   details: string[];
   evidence: FilingEvidence[];
 };
+
+type EmergencyCompanyRisk = CompanyRisk & { first_detected_at?: string | null; last_detected_at?: string | null };
 
 const companyRiskLabels = {
   review: "중대 기업 위험 · 별도 검토",
@@ -44,6 +47,7 @@ type MonthlyMomentum = {
   items: MonthlyMomentumItem[];
   rebalance_open_at?: string;
   company_risk?: { checked_at: string; price_date: string | null; items: Record<string, CompanyRisk> };
+  emergency_review?: { reference_date: string; items: Record<string, EmergencyCompanyRisk> };
   daily_risk?: { reference_date: string; items: Record<string, { status: "severe" | "warning" | "normal" | "pending" | "unavailable"; drawdown_pct?: number }> };
   next_rebalance?: { ranking_date: string; open_at: string };
   previous?: { reference_date: string; items: MonthlyMomentumItem[] };
@@ -189,6 +193,8 @@ function MonthlyStrategy({ result, marketSession, batchReferenceDate, failedSess
   }, [selectedFiling]);
 
   const previousRank = new Map(momentum?.previous?.items.map(({ ticker }, index) => [ticker, index + 1]));
+  const urgentTickers = emergencyReviewTickers(momentum);
+  const urgentItems = momentum?.items.filter(({ ticker }) => urgentTickers.has(allocationTicker(ticker))) ?? [];
   const tickers = new Set(momentum?.items.map(({ ticker }) => ticker));
   const exits = momentum?.previous?.items.filter(({ ticker }) => !tickers.has(ticker)) ?? [];
   const marketLabel = marketRegime === "BULL" ? "상승 환경" : marketRegime === "RISK_OFF" ? "위험 구간" : "확인 대기";
@@ -198,7 +204,7 @@ function MonthlyStrategy({ result, marketSession, batchReferenceDate, failedSess
   return (
     <section className="monthly-dashboard" aria-label="월간 모멘텀 스크리너">
       <TabHeader title="월간 모멘텀"
-        description="월말 모멘텀 순위 상위 10종목을 월중 유지합니다. 종목당 8% · 목표 현금 20%. 기업·가격 위험은 경고로만 표시합니다."
+        description="월말 모멘텀 순위 상위 10종목을 월중 유지합니다. 종목당 8% · 기본 현금 20%. 가격 위험은 경고, 중대 기업 위험은 매수 보류로 관리합니다."
         details={[
           { label: "기준 미국장", date: marketDate, note: "일일 점검 종가" },
           { label: "데이터 갱신 (한국 시간)", timestamp: updatedAt },
@@ -258,6 +264,29 @@ function MonthlyStrategy({ result, marketSession, batchReferenceDate, failedSess
         </article>
       </div>
 
+      {momentum && (
+        <section className={`monthly-panel${urgentItems.length ? " monthly-emergency-panel" : ""}`} aria-labelledby="monthly-emergency-title">
+          <div className="monthly-panel-heading"><h2 id="monthly-emergency-title">긴급 기업 위험 검토 · {urgentItems.length}종목</h2></div>
+          <p className="monthly-panel-note">{urgentItems.length ? "월간 순위는 유지합니다. 해당 종목의 신규·추가 매수 계산은 보류되며, 별도 확인 후 매도했다면 다음 월간 순위까지 현금으로 유지합니다. 매매 주문은 직접 판단하고 실행해야 합니다." : "현재 등록된 긴급 검토 종목이 없습니다. 공시 미확인 항목은 별도 확인이 필요합니다."}</p>
+          <div className="monthly-emergency-list">
+            {urgentItems.map(({ ticker, name, exchange }) => {
+              const risk = momentum?.emergency_review?.items[ticker] ?? momentum?.company_risk?.items[ticker];
+              return <article key={ticker} className="monthly-emergency-item">
+                <div className="monthly-emergency-heading">
+                  <StockIdentity ticker={ticker} name={name} chartUrl={tradingViewUrl({ Ticker: ticker, Exchange: exchange ?? undefined })} />
+                  <strong className="monthly-loss">긴급 검토 · 매수 보류</strong>
+                </div>
+                {risk?.evidence?.slice(0, 3).map((item, index) => <button key={`${item.date}-${item.form}-${index}`} className="monthly-filing-button" type="button" aria-haspopup="dialog" onClick={(event) => {
+                  filingTrigger.current = event.currentTarget;
+                  setSelectedFiling({ ticker, item });
+                }}><span>{item.message}</span><small>{item.date} · {item.form} · 공시 해석</small></button>)}
+                {!risk?.evidence?.length && <p className="monthly-panel-note">중대 기업 위험 경고가 확인되었습니다. 공시 내용을 추가로 확인하세요.</p>}
+              </article>;
+            })}
+          </div>
+        </section>
+      )}
+
       <MonthlyAllocationPanel key={momentum?.reference_date} ranking={momentum} />
 
       <section className="monthly-panel" aria-labelledby="monthly-current-title">
@@ -314,6 +343,7 @@ function MonthlyStrategy({ result, marketSession, batchReferenceDate, failedSess
                         <td>{sector?.sector ?? "미확인"}</td>
                         <td>{momentum.previous ? <span className={prior ? "monthly-badge" : "monthly-badge monthly-badge-new"}>{prior ? `유지 · 이전 ${prior}위` : "신규 편입"}</span> : "—"}</td>
                         <td className="monthly-company-risk">
+                          {urgentTickers.has(allocationTicker(ticker)) && <strong className="monthly-loss">긴급 검토 · 매수 보류</strong>}
                           {(priceRisk?.status === "severe" || priceRisk?.status === "warning") && (
                             <strong className={priceRisk.status === "severe" ? "monthly-loss" : undefined}>
                               가격 {priceRisk.status === "severe" ? "위험" : "주의"} · 고점 대비 {typeof priceRisk.drawdown_pct === "number" ? momentumPercent.format(priceRisk.drawdown_pct / 100) : "미확인"}
@@ -387,7 +417,7 @@ function MonthlyStrategy({ result, marketSession, batchReferenceDate, failedSess
             </div>
             <div>
               <dt>기업·가격 위험 점검</dt>
-              <dd>최근 30일 SEC 공시와 최신 재무, 리밸런싱 이후 고점 대비 하락률을 계속 점검합니다. 고점 대비 8% 이상 하락은 주의, 12% 이상 하락은 위험 경고입니다. 기업 위험 및 자료 확인 불가도 표시하지만 월중 자동 제외나 예비 종목 교체는 하지 않습니다.</dd>
+              <dd>최근 30일 SEC 공시와 최신 재무, 리밸런싱 이후 고점 대비 하락률을 계속 점검합니다. 고점 대비 8% 이상 하락은 주의, 12% 이상 하락은 위험 경고입니다. 중대 기업 위험은 긴급 검토 및 매수 계산 보류로 관리하며, 월중 자동 제외나 예비 종목 교체는 하지 않습니다.</dd>
             </div>
             <div>
               <dt>배치 갱신 시점</dt>
@@ -407,7 +437,7 @@ function MonthlyStrategy({ result, marketSession, batchReferenceDate, failedSess
           <form method="dialog"><button type="submit">닫기</button></form>
         </header>
         <div className="monthly-filing-body">
-          <p className="monthly-panel-note">이 정보는 별도 검토용이며 월중 순위나 종목 목록을 변경하지 않습니다.</p>
+          <p className="monthly-panel-note">중대 기업 위험은 이번 월간 순위에서 매수 계산을 보류합니다. 실제 매도 여부는 별도 검토 대상이며 월중 순위나 종목 목록은 변경하지 않습니다.</p>
           <dl className="monthly-risk-help-list">
             {(Object.keys(companyRiskLabels) as CompanyRisk["status"][]).map((status) => (
               <div key={status}>

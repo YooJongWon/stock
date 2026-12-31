@@ -106,3 +106,16 @@ def test_daily_risk_resets_when_new_monthly_list_is_published():
     risk = monitor.result(ranking)["daily_risk"]
     assert risk["start_date"] == "2026-12-01"
     assert risk["items"] == {"NEW": {"status": "pending"}}
+
+
+def test_emergency_review_persists_in_month_without_replacing_or_rebuying():
+    from monthly_momentum import remember_emergency_reviews
+    month = {"reference_date": "2026-11-30", "items": [{"ticker": "A"}, {"ticker": "B"}],
+             "company_risk": {"checked_at": "2026-12-03", "items": {"A": {"status": "review"}, "B": {"status": "watch"}, "RESERVE": {"status": "review"}}}}
+    recorded = remember_emergency_reviews(month)
+    assert recorded["items"] == month["items"]
+    assert list(recorded["emergency_review"]["items"]) == ["A"]
+    recovered = remember_emergency_reviews({**recorded, "company_risk": {"items": {"A": {"status": "observe"}}}})
+    assert recovered["emergency_review"] == recorded["emergency_review"]
+    new_month = remember_emergency_reviews({**recovered, "reference_date": "2026-12-31"})
+    assert new_month["emergency_review"]["items"] == {}

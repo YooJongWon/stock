@@ -18,6 +18,25 @@ export function allocationTicker(symbol: string) {
   return symbol.trim().toUpperCase().replace(/\./g, "-");
 }
 
+type RiskRanking = { reference_date: string; items: { ticker: string }[];
+  emergency_review?: { reference_date: string; items: Record<string, { status: string }> };
+  company_risk?: { items: Record<string, { status: string }> } };
+
+export function emergencyReviewTickers(ranking: RiskRanking | null | undefined) {
+  const selected = new Set(ranking?.items.map(({ ticker }) => allocationTicker(ticker)));
+  const paused = new Set<string>();
+  const remembered = ranking?.emergency_review;
+  if (remembered && remembered.reference_date === ranking?.reference_date) {
+    for (const ticker of Object.keys(remembered.items)) {
+      if (selected.has(allocationTicker(ticker))) paused.add(allocationTicker(ticker));
+    }
+  }
+  for (const [ticker, item] of Object.entries(ranking?.company_risk?.items ?? {})) {
+    if (item.status === "review" && selected.has(allocationTicker(ticker))) paused.add(allocationTicker(ticker));
+  }
+  return paused;
+}
+
 export function allocationBalance(snapshot: TossSnapshot) {
   if (!Array.isArray(snapshot.accounts) || !snapshot.accounts.length || snapshot.accountCount !== snapshot.accounts.length) return null;
   let buyingPowerCents = 0;
@@ -42,10 +61,12 @@ export function allocationBalance(snapshot: TossSnapshot) {
 
 export function estimateRebalance(
   balance: NonNullable<ReturnType<typeof allocationBalance>>, targetCents: number,
-  ranked: string[], previous: string[],
+  ranked: string[], previous: string[], paused: ReadonlySet<string> = new Set(),
 ) {
   const targetTickers = new Set(ranked.map(allocationTicker));
-  const changes = [...targetTickers].map((ticker) => {
+  // A pending urgent review excludes buys and automatic adjustment estimates.
+  // A held position is not assumed sold, and a sold one stays in cash.
+  const changes = [...targetTickers].filter((ticker) => !paused.has(ticker)).map((ticker) => {
     const value = balance.holdings.get(ticker) ?? 0;
     return { ticker, value, target: targetCents, difference: targetCents - value };
   });

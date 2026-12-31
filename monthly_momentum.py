@@ -209,6 +209,27 @@ def freeze_monthly_selection(monthly):
     return result
 
 
+def remember_emergency_reviews(monthly):
+    """Remember serious company alerts for the current ranking month.
+
+    A later missing/resolved feed must not silently re-enable purchases. This
+    is a review/buy-pause, not a sale instruction or a ranking replacement.
+    A new month-end ranking starts a new record.
+    """
+    if not monthly:
+        return monthly
+    selected = {item["ticker"] for item in monthly["items"]}
+    old = monthly.get("emergency_review") or {}
+    retained = {t: item for t, item in old.get("items", {}).items() if t in selected} if old.get("reference_date") == monthly["reference_date"] else {}
+    company = monthly.get("company_risk") or {}
+    for ticker, item in company.get("items", {}).items():
+        if ticker in selected and item.get("status") == "review":
+            prior = retained.get(ticker, {})
+            retained[ticker] = {**item, "first_detected_at": prior.get("first_detected_at") or company.get("checked_at"),
+                                "last_detected_at": company.get("checked_at")}
+    return {**monthly, "emergency_review": {"reference_date": monthly["reference_date"], "items": retained}}
+
+
 def select_monthly_candidates(monthly, company_risk):
     """Historical daily-selection rule retained for research/tests, not live publishing."""
     if not monthly:

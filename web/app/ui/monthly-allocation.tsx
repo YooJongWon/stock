@@ -2,12 +2,14 @@
 
 import { useEffect, useEffectEvent, useState } from "react";
 import {
-  allocationBalance, estimateRebalance, MONTHLY_WEIGHT, MONTHLY_CASH_WEIGHT,
+  allocationBalance, estimateRebalance, emergencyReviewTickers, MONTHLY_WEIGHT, MONTHLY_CASH_WEIGHT,
   type AllocationQuote, type AllocationSettings,
 } from "@/lib/monthly-allocation";
 import type { TossSnapshot } from "@/lib/toss";
 
-type Ranking = { reference_date: string; items: { ticker: string }[]; previous?: { items: { ticker: string }[] } };
+type Ranking = { reference_date: string; items: { ticker: string }[]; previous?: { items: { ticker: string }[] };
+  emergency_review?: { reference_date: string; items: Record<string, { status: string }> };
+  company_risk?: { items: Record<string, { status: string }> } };
 type Preview = { quote: AllocationQuote; balance: NonNullable<ReturnType<typeof allocationBalance>> };
 const dollars = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
 const signedDollars = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", signDisplay: "exceptZero" });
@@ -50,9 +52,11 @@ export default function MonthlyAllocationPanel({ ranking }: { ranking: Ranking |
   const priorCents = saved?.capitalCents ?? settings?.legacyCents ?? null;
   const draftTarget = quote ? Math.round(quote.capitalCents * MONTHLY_WEIGHT) : null;
   const planTarget = forThisRank ? Math.round(forThisRank.capitalCents * MONTHLY_WEIGHT) : draftTarget;
+  const paused = emergencyReviewTickers(ranking);
+  const cashTarget = MONTHLY_CASH_WEIGHT + paused.size * MONTHLY_WEIGHT;
   const plan = preview && planTarget !== null && ranking
     ? estimateRebalance(preview.balance, planTarget, ranking.items.map(({ ticker }) => ticker),
-      ranking.previous?.items.map(({ ticker }) => ticker) ?? [])
+      ranking.previous?.items.map(({ ticker }) => ticker) ?? [], paused)
     : null;
 
   async function loadToss() {
@@ -119,8 +123,9 @@ export default function MonthlyAllocationPanel({ ranking }: { ranking: Ranking |
       <dl className="monthly-allocation-metrics">
         <div><dt>이번 달 확정 배정</dt><dd>{forThisRank ? format(forThisRank.capitalCents) : "확정 대기"}</dd></div>
         <div><dt>확정 종목당 목표</dt><dd>{forThisRank ? format(Math.round(forThisRank.capitalCents * MONTHLY_WEIGHT)) : "—"}</dd></div>
-        <div><dt>목표 현금 · {Math.round(MONTHLY_CASH_WEIGHT * 100)}%</dt><dd>{forThisRank ? format(Math.round(forThisRank.capitalCents * MONTHLY_CASH_WEIGHT)) : "—"}</dd></div>
+        <div><dt>{paused.size ? "검토 종목 미보유 시 목표 현금" : "목표 현금"} · {Math.round(cashTarget * 100)}%</dt><dd>{forThisRank ? format(Math.round(forThisRank.capitalCents * cashTarget)) : "—"}</dd></div>
       </dl>
+      {paused.size > 0 && <p className="monthly-panel-note monthly-allocation-shortfall">긴급 검토 {Array.from(paused).join(" · ")} 매수 보류. 보유 중인 종목의 매도를 가정하지 않으며, 직접 매도 후에는 해당 배정을 현금으로 유지합니다.</p>}
       {forThisRank
         ? <p className="monthly-panel-note">확정 {koreaTime.format(new Date(forThisRank.confirmedAt))} · 다음 월간 순위까지 이 금액을 사용합니다.</p>
         : priorCents !== null && <p className="monthly-panel-note">{saved ? "직전 확정 배정" : "이전에 직접 저장한 배정"} {format(priorCents)}</p>}
