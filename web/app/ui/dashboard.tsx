@@ -274,7 +274,7 @@ function MonthlyStrategy({ result, marketSession, batchReferenceDate, failedSess
               return <article key={ticker} className="monthly-emergency-item">
                 <div className="monthly-emergency-heading">
                   <StockIdentity ticker={ticker} name={name} chartUrl={tradingViewUrl({ Ticker: ticker, Exchange: exchange ?? undefined })} />
-                  <strong className="monthly-loss">긴급 검토 · 매수 보류</strong>
+                  <span className="monthly-risk-badge review">긴급 검토 · 매수 보류</span>
                 </div>
                 {risk?.evidence?.slice(0, 3).map((item, index) => <button key={`${item.date}-${item.form}-${index}`} className="monthly-filing-button" type="button" aria-haspopup="dialog" onClick={(event) => {
                   filingTrigger.current = event.currentTarget;
@@ -343,15 +343,20 @@ function MonthlyStrategy({ result, marketSession, batchReferenceDate, failedSess
                         <td>{sector?.sector ?? "미확인"}</td>
                         <td>{momentum.previous ? <span className={prior ? "monthly-badge" : "monthly-badge monthly-badge-new"}>{prior ? `유지 · 이전 ${prior}위` : "신규 편입"}</span> : "—"}</td>
                         <td className="monthly-company-risk">
-                          {urgentTickers.has(allocationTicker(ticker)) && <strong className="monthly-loss">긴급 검토 · 매수 보류</strong>}
-                          {(priceRisk?.status === "severe" || priceRisk?.status === "warning") && (
-                            <strong className={priceRisk.status === "severe" ? "monthly-loss" : undefined}>
-                              가격 {priceRisk.status === "severe" ? "위험" : "주의"} · 고점 대비 {typeof priceRisk.drawdown_pct === "number" ? momentumPercent.format(priceRisk.drawdown_pct / 100) : "미확인"}
-                            </strong>
-                          )}
+                          <div className="monthly-risk-badges">
+                            {urgentTickers.has(allocationTicker(ticker))
+                              ? <span className="monthly-risk-badge review">긴급 검토 · 매수 보류</span>
+                              : risk
+                                ? <span className={`monthly-risk-badge ${risk.status}`}>{companyRiskLabels[risk.status]}</span>
+                                : <span className="monthly-risk-badge unavailable">배치 점검 대기</span>}
+                            {(priceRisk?.status === "severe" || priceRisk?.status === "warning") && (
+                              <span className={`monthly-risk-badge ${priceRisk.status === "severe" ? "review" : "watch"}`}>
+                                가격 {priceRisk.status === "severe" ? "위험" : "주의"} · 고점 대비 {typeof priceRisk.drawdown_pct === "number" ? momentumPercent.format(priceRisk.drawdown_pct / 100) : "미확인"}
+                              </span>
+                            )}
+                          </div>
                           {risk ? (
                             <>
-                              <strong className={risk.status === "review" ? "monthly-loss" : undefined}>{companyRiskLabels[risk.status]}</strong>
                               {risk.evidence.length > 0 && (
                                 <ul className="monthly-filing-list">
                                   {risk.evidence.map((item, index) => (
@@ -369,7 +374,7 @@ function MonthlyStrategy({ result, marketSession, batchReferenceDate, failedSess
                               )}
                               {risk.details.map((detail) => <small key={detail}>{detail}</small>)}
                             </>
-                          ) : <small>배치 점검 대기</small>}
+                          ) : null}
                         </td>
                       </tr>
                     );
@@ -441,7 +446,7 @@ function MonthlyStrategy({ result, marketSession, batchReferenceDate, failedSess
           <dl className="monthly-risk-help-list">
             {(Object.keys(companyRiskLabels) as CompanyRisk["status"][]).map((status) => (
               <div key={status}>
-                <dt className={status === "review" ? "monthly-loss" : undefined}>{companyRiskLabels[status]}</dt>
+                <dt><span className={`monthly-risk-badge ${status}`}>{companyRiskLabels[status]}</span></dt>
                 <dd>{companyRiskHelp[status]}</dd>
               </div>
             ))}
