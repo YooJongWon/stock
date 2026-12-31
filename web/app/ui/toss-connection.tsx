@@ -6,7 +6,7 @@ import type { MonthlyDashboardResult } from "./dashboard";
 import TabHeader from "./tab-header";
 import StockIdentity from "./stock-identity";
 import type { TossHolding, TossSnapshot } from "@/lib/toss";
-import { allocationTicker as tickerKey, MONTHLY_WEIGHT, type AllocationSettings } from "@/lib/monthly-allocation";
+import { allocationTicker as tickerKey, MONTHLY_WEIGHT, MONTHLY_CASH_WEIGHT, type AllocationSettings } from "@/lib/monthly-allocation";
 import { holdingChartUrl } from "@/lib/tradingview";
 
 const refreshMs = 30_000;
@@ -203,7 +203,7 @@ export default function TossConnection({ momentum }: {
                       <dd>{capital === null ? "확정 대기" : usd.format(capital)}</dd>
                     </div>
                   </dl>
-                  <p className="toss-overview-note">종목당 {MONTHLY_WEIGHT * 100}% · 목표 현금 37.5%</p>
+                  <p className="toss-overview-note">종목당 {MONTHLY_WEIGHT * 100}% · 목표 현금 {Math.round(MONTHLY_CASH_WEIGHT * 100)}%</p>
                   {capital === null && <p className="toss-overview-note">월간 모멘텀 탭에서 배정 자금을 확정해 주세요.</p>}
                   {capital === null && (confirmed || allocation?.legacyCents != null) &&
                     <p className="toss-overview-note">이전 배정 {usd.format((confirmed?.capitalCents ?? allocation?.legacyCents ?? 0) / 100)}</p>}

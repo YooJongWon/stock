@@ -10,6 +10,7 @@ LIST_SIZE = 10
 CANDIDATE_POOL_SIZE = 50
 TRAILING_HIGH_LENGTH = 252
 RANKING_RULE_VERSION = 3
+MONTHLY_SELECTION_POLICY = "month_end_only"
 MIN_PRICE_COVERAGE_PERCENT = 75
 BOOTSTRAP_SOURCE = "existing_momentum_price_cache"
 
@@ -182,6 +183,7 @@ class MonthlyMomentum:
         return {
             "reference_date": self.reference_date.isoformat(),
             "ranking_rule_version": RANKING_RULE_VERSION,
+            "selection_policy": MONTHLY_SELECTION_POLICY,
             "rebalance_open_at": rebalance_open(self.reference_date),
             "next_rebalance": next_rebalance(self.reference_date),
             "period_start": self.start.isoformat(),
@@ -192,8 +194,23 @@ class MonthlyMomentum:
         }
 
 
+def freeze_monthly_selection(monthly):
+    """Preserve the published basket; risk checks are informational only.
+
+    A pre-policy snapshot stays unchanged until the next month-end rather than
+    introducing an unscheduled migration-day rebalance. Remove stale exclusion
+    metadata from the retired daily selection mechanism.
+    """
+    if not monthly:
+        return monthly
+    result = dict(monthly)
+    result.setdefault("selection_policy", "legacy_frozen")
+    result.pop("risk_screen", None)
+    return result
+
+
 def select_monthly_candidates(monthly, company_risk):
-    """Keep the highest-ranked candidates without severe or unknown risk flags."""
+    """Historical daily-selection rule retained for research/tests, not live publishing."""
     if not monthly:
         return monthly
     pool = monthly.get("candidate_pool") or monthly.get("items", [])

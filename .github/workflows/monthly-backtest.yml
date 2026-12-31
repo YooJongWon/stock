@@ -1,0 +1,50 @@
+name: Monthly momentum backtest
+
+on:
+  workflow_dispatch:
+    inputs:
+      years:
+        description: Years of history (1-15)
+        type: number
+        default: 5
+      fee_bps:
+        description: Transaction cost in basis points per side
+        type: number
+        default: 10
+      investment_pct:
+        description: Total target stock allocation percent
+        type: number
+        default: 80
+
+permissions:
+  contents: read
+
+concurrency:
+  group: monthly-momentum-backtest
+  cancel-in-progress: false
+
+jobs:
+  backtest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Run monthly momentum research
+        env:
+          YEARS: ${{ inputs.years }}
+          FEE_BPS: ${{ inputs.fee_bps }}
+          INVESTMENT_PCT: ${{ inputs.investment_pct }}
+        run: python -m scripts.run_monthly_backtest --years "$YEARS" --fee-bps "$FEE_BPS" --investment-pct "$INVESTMENT_PCT"
+      - name: Upload historical report
+        uses: actions/upload-artifact@v4
+        with:
+          name: monthly-momentum-backtest
+          path: work/research/monthly-backtest.json
+          retention-days: 90
+          if-no-files-found: error

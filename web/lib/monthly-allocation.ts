@@ -1,6 +1,8 @@
 import type { TossSnapshot } from "./toss";
 
-export const MONTHLY_WEIGHT = 0.0625;
+export const MONTHLY_WEIGHT = 0.08;
+export const MONTHLY_STOCK_COUNT = 10;
+export const MONTHLY_CASH_WEIGHT = 1 - MONTHLY_WEIGHT * MONTHLY_STOCK_COUNT;
 export const MONTHLY_ALLOCATION_KEY = "monthlyAllocation";
 export type AllocationQuote = { referenceDate: string; capitalCents: number; checkedAt: string; signature: string };
 export type MonthlyAllocation = Omit<AllocationQuote, "signature"> & { confirmedAt: string };

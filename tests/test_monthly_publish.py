@@ -49,6 +49,8 @@ def test_daily_batch_fetches_spy_published_tickers_and_sector_etfs(tmp_path, mon
     initial = {
         "reference_date": "2026-10-30", "items": [{"ticker": "A"}, {"ticker": "MISSING"}],
         "source": "existing_momentum_price_cache", "ranking_rule_version": RANKING_RULE_VERSION,
+        "candidate_pool": [{"ticker": "A"}, {"ticker": "MISSING"}, {"ticker": "RESERVE"}],
+        "risk_screen": {"status": "passed"},
     }
     data.mkdir(parents=True)
     snapshot = data / "latest-results.json"
@@ -60,6 +62,8 @@ def test_daily_batch_fetches_spy_published_tickers_and_sector_etfs(tmp_path, mon
             calls.append((ticker, reference_date))
             if ticker == "MISSING":
                 return PriceResult(None, None, "no close")
+            if ticker == "RESERVE":
+                return quote({date(2026, 11, 2): 100, trading_day: 100})
             if ticker == "XLV":
                 return quote({date(2026, 10, 30): 100, trading_day: 88})
             return quote({date(2026, 11, 2): 100, trading_day: 88})
@@ -77,26 +81,30 @@ def test_daily_batch_fetches_spy_published_tickers_and_sector_etfs(tmp_path, mon
     def review_companies(monthly, attempt, context):
         assert monthly["daily_risk"]["reference_date"] == str(trading_day)
         assert attempt.tzinfo is not None
-        assert context == {"A": {"daily_return_pct": -12.0, "spy_change": -12.0, "sector_change": -12.0}}
-        return {"checked_at": attempt.isoformat(), "items": {"A": {"status": "watch"}}}
+        assert context == {"A": {"daily_return_pct": -12.0, "spy_change": -12.0, "sector_change": -12.0},
+                           "RESERVE": {"daily_return_pct": 0.0, "spy_change": -12.0, "sector_change": None}}
+        return {"checked_at": attempt.isoformat(), "items": {"A": {"status": "review"}, "RESERVE": {"status": "observe"}}}
 
     monkeypatch.setattr(run_monthly, "review_monthly_companies", review_companies)
     assert run_monthly.main([]) == 0
-    assert calls == [(ticker, trading_day) for ticker in ("SPY", "A", "MISSING", *(symbol for symbol, _ in SECTOR_ETFS))]
+    assert calls == [(ticker, trading_day) for ticker in ("SPY", "A", "MISSING", "RESERVE", *(symbol for symbol, _ in SECTOR_ETFS))]
     result = json.loads(snapshot.read_text())
     assert result["status"] == "degraded"
     status = json.loads((data / "latest-run-status.json").read_text())
     assert (status["status"], status["reference_date"]) == ("degraded", str(trading_day))
     assert result["monthly_momentum"]["items"] == initial["items"]
+    assert result["monthly_momentum"]["selection_policy"] == "legacy_frozen"
+    assert "risk_screen" not in result["monthly_momentum"]
     assert result["sector_reference_date"] == str(trading_day)
     assert result["stock_sectors"] == {"A": "XLK"}
-    assert result["monthly_momentum"]["company_risk"]["items"]["A"]["status"] == "watch"
+    assert result["monthly_momentum"]["company_risk"]["items"]["A"]["status"] == "review"
     sectors = {row["symbol"]: row for row in result["sector_performance"]}
     assert sectors[result["stock_sectors"]["A"]] == {"symbol": "XLK", "sector": "정보기술", "change_pct": -12.0}
     assert sectors["XLV"]["change_pct"] is None
     assert result["monthly_momentum"]["daily_risk"]["items"] == {
         "A": {"status": "severe", "drawdown_pct": -12.0, "rebalance_return_pct": -12.0},
         "MISSING": {"status": "unavailable"},
+        "RESERVE": {"status": "normal", "drawdown_pct": 0.0, "rebalance_return_pct": 0.0},
     }
 
 
@@ -150,6 +158,8 @@ def test_month_end_rebuilds_rankings_and_waits_for_first_close(tmp_path, monkeyp
     assert result["monthly_ranking_quality"]["status"] == "published"
     monthly = result["monthly_momentum"]
     assert monthly["previous"] == previous
+    assert monthly["selection_policy"] == "month_end_only"
+    assert [item["ticker"] for item in monthly["items"]] == tickers[:10]
     assert monthly["daily_risk"]["items"] == {ticker: {"status": "pending"} for ticker in tickers[:15]}
 
     calls.clear()

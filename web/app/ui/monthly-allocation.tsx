@@ -2,7 +2,7 @@
 
 import { useEffect, useEffectEvent, useState } from "react";
 import {
-  allocationBalance, estimateRebalance, MONTHLY_WEIGHT,
+  allocationBalance, estimateRebalance, MONTHLY_WEIGHT, MONTHLY_CASH_WEIGHT,
   type AllocationQuote, type AllocationSettings,
 } from "@/lib/monthly-allocation";
 import type { TossSnapshot } from "@/lib/toss";
@@ -109,7 +109,7 @@ export default function MonthlyAllocationPanel({ ranking }: { ranking: Ranking |
       <header className="monthly-panel-heading">
         <div>
           <h2 id="monthly-allocation-title">이번 달 배정과 리밸런싱</h2>
-          <p>{ranking ? `미국장 ${ranking.reference_date} 순위 기준 · 종목당 6.25%` : "월간 순위 게시 후 계산할 수 있습니다."}</p>
+          <p>{ranking ? `미국장 ${ranking.reference_date} 순위 기준 · 종목당 ${MONTHLY_WEIGHT * 100}%` : "월간 순위 게시 후 계산할 수 있습니다."}</p>
         </div>
         <button className="portfolio-primary" type="button" onClick={loadToss}
           disabled={!!pending || needsAuth || ranking?.items.length !== 10}>
@@ -119,7 +119,7 @@ export default function MonthlyAllocationPanel({ ranking }: { ranking: Ranking |
       <dl className="monthly-allocation-metrics">
         <div><dt>이번 달 확정 배정</dt><dd>{forThisRank ? format(forThisRank.capitalCents) : "확정 대기"}</dd></div>
         <div><dt>확정 종목당 목표</dt><dd>{forThisRank ? format(Math.round(forThisRank.capitalCents * MONTHLY_WEIGHT)) : "—"}</dd></div>
-        <div><dt>목표 현금 · 37.5%</dt><dd>{forThisRank ? format(Math.round(forThisRank.capitalCents * 0.375)) : "—"}</dd></div>
+        <div><dt>목표 현금 · {Math.round(MONTHLY_CASH_WEIGHT * 100)}%</dt><dd>{forThisRank ? format(Math.round(forThisRank.capitalCents * MONTHLY_CASH_WEIGHT)) : "—"}</dd></div>
       </dl>
       {forThisRank
         ? <p className="monthly-panel-note">확정 {koreaTime.format(new Date(forThisRank.confirmedAt))} · 다음 월간 순위까지 이 금액을 사용합니다.</p>

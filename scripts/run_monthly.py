@@ -12,7 +12,7 @@ from data_provider import DataProvider, UniverseProvider
 from indicators import spy_market_regime
 from market_calendar import batch_day_us_session, is_exchange_session, latest_completed_session, previous_korea_date
 from monthly_company_risk import review_monthly_companies
-from monthly_momentum import BOOTSTRAP_SOURCE, MonthlyMomentum, MonthlyRiskMonitor, assess_monthly_ranking, pending_month_end, publish_monthly, select_monthly_candidates
+from monthly_momentum import BOOTSTRAP_SOURCE, LIST_SIZE, MonthlyMomentum, MonthlyRiskMonitor, assess_monthly_ranking, freeze_monthly_selection, pending_month_end, publish_monthly
 from sector_performance import daily_price_change, daily_sector_performance, monthly_stock_sectors
 
 
@@ -39,6 +39,10 @@ def main(argv: list[str] | None = None) -> int:
     reference_date = previous_korea_date(attempted_at) if args.scheduled else latest_completed_session(attempted_at)
     current = _read_current_result(result_path)
     monthly = current.get("monthly_momentum")
+    policy_changed = bool(monthly and (not monthly.get("selection_policy") or "risk_screen" in monthly))
+    monthly = freeze_monthly_selection(monthly)
+    if monthly is not None:
+        current["monthly_momentum"] = monthly
     last_review = (monthly or {}).get("company_risk") or {}
     company_check_due = not str(last_review.get("checked_at", "")).startswith(attempted_at.date().isoformat())
     if not is_exchange_session(reference_date):
@@ -47,6 +51,7 @@ def main(argv: list[str] | None = None) -> int:
                 monthly["company_risk"] = review_monthly_companies(
                     monthly, attempted_at, last_review.get("price_context") or {},
                 )
+            if monthly and (company_check_due or policy_changed):
                 _atomic_write(result_path, json.dumps(current, ensure_ascii=False, indent=2, allow_nan=False) + "\n")
             last = _read_current_result(status_path)
             if (last.get("status"), last.get("reference_date"), last.get("market_session")) != (
@@ -65,6 +70,7 @@ def main(argv: list[str] | None = None) -> int:
         and current.get("sector_reference_date") == str(reference_date)
         and current.get("status") == "success"
         and not company_check_due
+        and not policy_changed
     ):
         last = _read_current_result(status_path)
         if (last.get("status"), last.get("reference_date"), last.get("market_session")) != (
@@ -102,6 +108,10 @@ def main(argv: list[str] | None = None) -> int:
         ranked, ranking_quality = assess_monthly_ranking(ranking, len(members))
         if ranked is None:
             print(f"Holding month-end ranking: {ranking_quality}")
+        elif monthly and ranked["reference_date"] == monthly["reference_date"]:
+            # A same-month cache repair or rule refresh may rebuild metadata,
+            # but cannot move already published holdings or their rank order.
+            ranked = {**ranked, "items": monthly["items"], "selection_policy": monthly["selection_policy"]}
         monthly = publish_monthly(monthly, ranked)
 
     monitor = MonthlyRiskMonitor(reference_date, monthly)
@@ -139,19 +149,14 @@ def main(argv: list[str] | None = None) -> int:
             }
         review_input = {**monitored, "items": monitored.get("candidate_pool", monitored["items"])}
         monitored["company_risk"] = review_monthly_companies(review_input, attempted_at, price_context)
-        if monitored.get("candidate_pool") and all(
-            item.get("status") != "pending" for item in risk_items.values()
-        ):
-            monitored = select_monthly_candidates(monitored, monitored["company_risk"])
-            # Resolve sectors again after risk screening so newly promoted reserve
-            # candidates are included in the dashboard's sector mapping.
-            stock_sectors = monthly_stock_sectors(monitored, stock_sectors)
+        # Reviews are attached to the snapshot; they never change membership.
+        monitored = freeze_monthly_selection(monitored)
     now = datetime.now(timezone.utc).isoformat()
     ranking_held = ranking_quality and ranking_quality["status"] == "held"
-    risk_screen_underfilled = monitored and monitored.get("risk_screen", {}).get("status") == "underfilled"
+    basket_underfilled = monitored and len(monitored["items"]) < LIST_SIZE
     payload = {
         "schema_version": 1,
-        "status": "degraded" if unchecked or ranking_held or risk_screen_underfilled else "success",
+        "status": "degraded" if unchecked or ranking_held or basket_underfilled else "success",
         "last_successful_run_at": now,
         "data_date": str(reference_date),
         "spy_regime": market["market_regime"],

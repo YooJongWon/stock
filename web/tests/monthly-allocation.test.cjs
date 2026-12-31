@@ -8,7 +8,7 @@ const source = fs.readFileSync(path.join(__dirname, "../lib/monthly-allocation.t
 const moduleBinding = { exports: {} };
 const code = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 } }).outputText;
 new Function("exports", code)(moduleBinding.exports);
-const { allocationBalance, estimateRebalance, MONTHLY_WEIGHT } = moduleBinding.exports;
+const { allocationBalance, estimateRebalance, MONTHLY_WEIGHT, MONTHLY_CASH_WEIGHT } = moduleBinding.exports;
 
 const holding = (symbol, value, currency = "USD") => ({ symbol, value, currency });
 const account = (amount, holdings = []) => ({ buyingPower: [{ currency: "USD", amount }], holdings });
@@ -21,9 +21,14 @@ test("monthly allocation counts each holding once and calculates the net effect 
   assert.equal(balance.capitalCents, 1479310);
   const plan = estimateRebalance(balance, Math.round(balance.capitalCents * MONTHLY_WEIGHT), ["BRK-B", "AXTI"], ["BRK.B", "LITE"]);
   assert.equal(plan.sellCents, 200000);
-  assert.equal(plan.buyCents, 134914);
-  assert.equal(plan.cashAfterCents, 295533);
+  assert.equal(plan.buyCents, 186690);
+  assert.equal(plan.cashAfterCents, 243757);
   assert.ok(plan.actions.every(({ ticker }) => ticker !== "OTHER"));
+});
+
+test("monthly sizing uses 8 percent per stock and a 20 percent cash target", () => {
+  assert.equal(MONTHLY_WEIGHT, .08);
+  assert.equal(Math.round(MONTHLY_CASH_WEIGHT * 100), 20);
 });
 
 test("missing USD amounts or an empty account list suspend the quote", () => {
