@@ -1,1051 +1,727 @@
 {
   "schema_version": 1,
-  "status": "degraded",
-  "last_successful_run_at": "2026-12-30T22:01:17.869428+00:00",
-  "data_date": "2026-12-30",
+  "status": "success",
+  "last_successful_run_at": "2026-12-31T22:21:09.426373+00:00",
+  "data_date": "2026-12-31",
   "spy_regime": "RISK_OFF",
-  "spy_reference_date": "2026-12-30",
+  "spy_reference_date": "2026-12-31",
   "monthly_momentum": {
-    "reference_date": "2026-11-30",
+    "reference_date": "2026-12-31",
     "ranking_rule_version": 3,
-    "rebalance_open_at": "2026-12-01T14:30:00+00:00",
+    "selection_policy": "month_end_only",
+    "rebalance_open_at": "2027-01-04T14:30:00+00:00",
     "next_rebalance": {
-      "ranking_date": "2026-12-31",
-      "open_at": "2027-01-04T14:30:00+00:00"
+      "ranking_date": "2027-01-29",
+      "open_at": "2027-02-01T14:30:00+00:00"
     },
-    "period_start": "2025-11-26",
-    "period_end": "2026-10-29",
-    "eligible_count": 284,
+    "period_start": "2025-12-30",
+    "period_end": "2026-12-01",
+    "eligible_count": 194,
     "candidate_pool": [
       {
-        "ticker": "KOD",
-        "name": "Kodiak Sciences Inc - Common Stock",
+        "ticker": "SLGL",
+        "name": "Sol-Gel Therapeutics Ltd. - Ordinary Shares",
         "exchange": "NASDAQ",
-        "return_pct": 347.4153259198898,
+        "return_pct": 524.1168292839384,
         "high52_distance_pct": 0.0
       },
       {
-        "ticker": "SYRE",
-        "name": "Spyre Therapeutics, Inc. - Common Stock",
-        "exchange": "NASDAQ",
-        "return_pct": 232.63865238478206,
-        "high52_distance_pct": 2.5688
-      },
-      {
-        "ticker": "ETON",
-        "name": "Eton Pharmaceuticals, Inc. - Common Stock",
-        "exchange": "NASDAQ",
-        "return_pct": 231.50090425286893,
-        "high52_distance_pct": 4.7807
+        "ticker": "ECO",
+        "name": "Okeanis Eco Tankers Corp. Common Stock",
+        "exchange": "NYSE",
+        "return_pct": 224.23900864747833,
+        "high52_distance_pct": 0.0
       },
       {
         "ticker": "LIND",
         "name": "Lindblad Expeditions Holdings Inc.  - Common Stock",
         "exchange": "NASDAQ",
-        "return_pct": 214.9115537363345,
+        "return_pct": 179.8890457476641,
+        "high52_distance_pct": 0.3205
+      },
+      {
+        "ticker": "BB",
+        "name": "BlackBerry Limited Common Stock",
+        "exchange": "NYSE",
+        "return_pct": 164.9076533748622,
+        "high52_distance_pct": 0.8299
+      },
+      {
+        "ticker": "FRO",
+        "name": "Frontline Plc Ordinary Shares",
+        "exchange": "NYSE",
+        "return_pct": 161.47925163414217,
+        "high52_distance_pct": 2.8142
+      },
+      {
+        "ticker": "XERS",
+        "name": "Xeris Biopharma Holdings, Inc. - Common Stock",
+        "exchange": "NASDAQ",
+        "return_pct": 155.26675777670204,
         "high52_distance_pct": 0.0
       },
       {
-        "ticker": "SLN",
-        "name": "Silence Therapeutics Plc - American Depository Share",
-        "exchange": "NASDAQ",
-        "return_pct": 189.47366659881263,
-        "high52_distance_pct": 0.0999
-      },
-      {
-        "ticker": "CBRL",
-        "name": "Cracker Barrel Old Country Store, Inc. - Common Stock",
-        "exchange": "NASDAQ",
-        "return_pct": 157.8267695584563,
-        "high52_distance_pct": 1.1229
-      },
-      {
-        "ticker": "GKOS",
-        "name": "Glaukos Corporation Common Stock",
+        "ticker": "INSW",
+        "name": "International Seaways, Inc. Common Stock",
         "exchange": "NYSE",
-        "return_pct": 130.07875237862066,
-        "high52_distance_pct": 0.7006
-      },
-      {
-        "ticker": "KNSA",
-        "name": "Kiniksa Pharmaceuticals International, plc - Class A Ordinary Shares",
-        "exchange": "NASDAQ",
-        "return_pct": 129.3370838245182,
-        "high52_distance_pct": 0.993
-      },
-      {
-        "ticker": "FIGS",
-        "name": "FIGS, Inc. Class A Common Stock",
-        "exchange": "NYSE",
-        "return_pct": 121.58273874889684,
-        "high52_distance_pct": 2.906
-      },
-      {
-        "ticker": "SN",
-        "name": "SharkNinja, Inc. Ordinary Shares",
-        "exchange": "NYSE",
-        "return_pct": 117.47086850370887,
-        "high52_distance_pct": 0.5401
+        "return_pct": 151.7652848668311,
+        "high52_distance_pct": 1.2883
       },
       {
         "ticker": "PRCH",
         "name": "Porch Group, Inc. - Common Stock",
         "exchange": "NASDAQ",
-        "return_pct": 113.59918159529437,
-        "high52_distance_pct": 2.6553
+        "return_pct": 144.07532189677482,
+        "high52_distance_pct": 1.5365
+      },
+      {
+        "ticker": "OKTA",
+        "name": "Okta, Inc. - Class A Common Stock",
+        "exchange": "NASDAQ",
+        "return_pct": 135.93731906585074,
+        "high52_distance_pct": 1.9996
+      },
+      {
+        "ticker": "HNGE",
+        "name": "Hinge Health, Inc. Class A Common Stock",
+        "exchange": "NYSE",
+        "return_pct": 134.45814506362242,
+        "high52_distance_pct": 1.6235
+      },
+      {
+        "ticker": "VSTS",
+        "name": "Vestis Corporation Common Stock",
+        "exchange": "NYSE",
+        "return_pct": 133.08714589998579,
+        "high52_distance_pct": 4.9853
+      },
+      {
+        "ticker": "GKOS",
+        "name": "Glaukos Corporation Common Stock",
+        "exchange": "NYSE",
+        "return_pct": 132.29166673623322,
+        "high52_distance_pct": 2.2437
       },
       {
         "ticker": "RXO",
         "name": "RXO, Inc. Common Stock",
         "exchange": "NYSE",
-        "return_pct": 112.5288173104567,
-        "high52_distance_pct": 1.0858
+        "return_pct": 131.33857954338524,
+        "high52_distance_pct": 0.0
       },
       {
-        "ticker": "LFST",
-        "name": "LifeStance Health Group, Inc. - Common Stock",
+        "ticker": "RLAY",
+        "name": "Relay Therapeutics, Inc. - Common Stock",
         "exchange": "NASDAQ",
-        "return_pct": 107.85061505815415,
-        "high52_distance_pct": 4.2437
+        "return_pct": 129.58082874865374,
+        "high52_distance_pct": 4.7399
       },
       {
-        "ticker": "PANW",
-        "name": "Palo Alto Networks, Inc. - Common Stock",
-        "exchange": "NASDAQ",
-        "return_pct": 105.32505788625399,
-        "high52_distance_pct": 3.7984
+        "ticker": "DHT",
+        "name": "DHT Holdings, Inc.",
+        "exchange": "NYSE",
+        "return_pct": 122.43794574367249,
+        "high52_distance_pct": 0.0
       },
       {
         "ticker": "CON",
         "name": "Concentra Group Holdings Parent, Inc. Common Stock",
         "exchange": "NYSE",
-        "return_pct": 100.04504028381862,
-        "high52_distance_pct": 1.2847
+        "return_pct": 114.34894831146067,
+        "high52_distance_pct": 1.5184
       },
       {
-        "ticker": "VTRS",
-        "name": "Viatris Inc. - Common Stock",
+        "ticker": "PANW",
+        "name": "Palo Alto Networks, Inc. - Common Stock",
         "exchange": "NASDAQ",
-        "return_pct": 84.70496763257702,
-        "high52_distance_pct": 3.3025
+        "return_pct": 112.77495014046903,
+        "high52_distance_pct": 1.6733
       },
       {
-        "ticker": "VCTR",
-        "name": "Victory Capital Holdings, Inc. - Common Stock",
+        "ticker": "TRMD",
+        "name": "TORM plc - Class A Common Stock",
         "exchange": "NASDAQ",
-        "return_pct": 84.68085942093224,
-        "high52_distance_pct": 4.0931
+        "return_pct": 111.77576416504328,
+        "high52_distance_pct": 2.9684
       },
       {
-        "ticker": "GEO",
-        "name": "Geo Group Inc (The) REIT",
+        "ticker": "TENB",
+        "name": "Tenable Holdings, Inc. - Common Stock",
+        "exchange": "NASDAQ",
+        "return_pct": 103.77834398576616,
+        "high52_distance_pct": 0.7225
+      },
+      {
+        "ticker": "VAC",
+        "name": "Marriott Vacations Worldwide Corporation Common Stock",
         "exchange": "NYSE",
-        "return_pct": 83.1835754511253,
-        "high52_distance_pct": 3.628
+        "return_pct": 98.16063501225163,
+        "high52_distance_pct": 4.2773
       },
       {
-        "ticker": "MSGK",
-        "name": "MSG Knickerbockers Corp. Class A Common Stock",
+        "ticker": "CRWD",
+        "name": "CrowdStrike Holdings, Inc. - Class A Common Stock",
+        "exchange": "NASDAQ",
+        "return_pct": 95.92540321597511,
+        "high52_distance_pct": 3.3314
+      },
+      {
+        "ticker": "ATEN",
+        "name": "A10 Networks, Inc. Common Stock",
         "exchange": "NYSE",
-        "return_pct": 82.41033962333906,
-        "high52_distance_pct": 2.0585
-      },
-      {
-        "ticker": "KYMR",
-        "name": "Kymera Therapeutics, Inc. - Common Stock",
-        "exchange": "NASDAQ",
-        "return_pct": 80.66607334427187,
-        "high52_distance_pct": 1.4413
-      },
-      {
-        "ticker": "ROIV",
-        "name": "Roivant Sciences Ltd. - Common Shares",
-        "exchange": "NASDAQ",
-        "return_pct": 79.77958288928303,
-        "high52_distance_pct": 0.0
-      },
-      {
-        "ticker": "SAIC",
-        "name": "Science Applications International Corporation - Common Stock",
-        "exchange": "NASDAQ",
-        "return_pct": 78.39757709598891,
-        "high52_distance_pct": 3.7146
-      },
-      {
-        "ticker": "TBBB",
-        "name": "BBB Foods Inc. Class A Common Shares",
-        "exchange": "NYSE",
-        "return_pct": 77.18309627089769,
-        "high52_distance_pct": 4.413
-      },
-      {
-        "ticker": "SLAB",
-        "name": "Silicon Laboratories, Inc. - Common Stock",
-        "exchange": "NASDAQ",
-        "return_pct": 76.30034987415311,
-        "high52_distance_pct": 0.2738
-      },
-      {
-        "ticker": "CROX",
-        "name": "Crocs, Inc. - Common Stock",
-        "exchange": "NASDAQ",
-        "return_pct": 75.82494279962715,
-        "high52_distance_pct": 1.7041
-      },
-      {
-        "ticker": "ANF",
-        "name": "Abercrombie & Fitch Company Common Stock",
-        "exchange": "NYSE",
-        "return_pct": 74.23797071255531,
-        "high52_distance_pct": 0.0
-      },
-      {
-        "ticker": "TGTX",
-        "name": "TG Therapeutics, Inc. - Common Stock",
-        "exchange": "NASDAQ",
-        "return_pct": 73.84017388899653,
-        "high52_distance_pct": 1.7681
+        "return_pct": 91.75183362741241,
+        "high52_distance_pct": 2.4003
       },
       {
         "ticker": "AXGN",
         "name": "Axogen, Inc. - Common Stock",
         "exchange": "NASDAQ",
-        "return_pct": 73.83538491899814,
-        "high52_distance_pct": 0.0
+        "return_pct": 91.07852670398846,
+        "high52_distance_pct": 0.5758
       },
       {
-        "ticker": "TGT",
-        "name": "Target Corporation Common Stock",
+        "ticker": "NSIT",
+        "name": "Insight Enterprises, Inc. - Common Stock",
+        "exchange": "NASDAQ",
+        "return_pct": 85.7246066455759,
+        "high52_distance_pct": 3.5195
+      },
+      {
+        "ticker": "FTNT",
+        "name": "Fortinet, Inc. - Common Stock",
+        "exchange": "NASDAQ",
+        "return_pct": 81.17296030776737,
+        "high52_distance_pct": 0.5353
+      },
+      {
+        "ticker": "KNTK",
+        "name": "Kinetik Holdings Inc. Class A Common Stock",
         "exchange": "NYSE",
-        "return_pct": 73.72083800415537,
-        "high52_distance_pct": 2.8797
-      },
-      {
-        "ticker": "REPL",
-        "name": "Replimune Group, Inc. - Common Stock",
-        "exchange": "NASDAQ",
-        "return_pct": 72.86280978416721,
-        "high52_distance_pct": 0.0
-      },
-      {
-        "ticker": "AMRX",
-        "name": "Amneal Pharmaceuticals, Inc. - Class A Common Stock",
-        "exchange": "NASDAQ",
-        "return_pct": 70.52715336148856,
-        "high52_distance_pct": 0.7306
-      },
-      {
-        "ticker": "AMPL",
-        "name": "Amplitude, Inc. - Class A Common Stock",
-        "exchange": "NASDAQ",
-        "return_pct": 68.97233769607926,
-        "high52_distance_pct": 1.5194
-      },
-      {
-        "ticker": "XNCR",
-        "name": "Xencor, Inc. - Common Stock",
-        "exchange": "NASDAQ",
-        "return_pct": 68.06674623098343,
-        "high52_distance_pct": 0.0
-      },
-      {
-        "ticker": "RPRX",
-        "name": "Royalty Pharma plc - Class A Ordinary Shares",
-        "exchange": "NASDAQ",
-        "return_pct": 67.7621032975497,
-        "high52_distance_pct": 2.5382
-      },
-      {
-        "ticker": "APLE",
-        "name": "Apple Hospitality REIT, Inc. Common Shares",
-        "exchange": "NYSE",
-        "return_pct": 67.61363791998333,
-        "high52_distance_pct": 2.333
-      },
-      {
-        "ticker": "DRH",
-        "name": "Diamondrock Hospitality Company - Common Stock",
-        "exchange": "NASDAQ",
-        "return_pct": 65.03744209096647,
-        "high52_distance_pct": 3.1973
-      },
-      {
-        "ticker": "R",
-        "name": "Ryder System, Inc. Common Stock",
-        "exchange": "NYSE",
-        "return_pct": 64.73093209103664,
-        "high52_distance_pct": 0.0
-      },
-      {
-        "ticker": "LTH",
-        "name": "Life Time Group Holdings, Inc. Common Stock",
-        "exchange": "NYSE",
-        "return_pct": 62.5447996207179,
-        "high52_distance_pct": 0.0
-      },
-      {
-        "ticker": "GCT",
-        "name": "GigaCloud Technology Inc - Class A Ordinary Shares",
-        "exchange": "NASDAQ",
-        "return_pct": 62.43301025613872,
-        "high52_distance_pct": 0.0
+        "return_pct": 74.4323848063536,
+        "high52_distance_pct": 1.9536
       },
       {
         "ticker": "FROG",
         "name": "JFrog Ltd. - Ordinary shares",
         "exchange": "NASDAQ",
-        "return_pct": 62.09611260020071,
+        "return_pct": 72.76615014722738,
         "high52_distance_pct": 0.0
       },
       {
-        "ticker": "BRZE",
-        "name": "Braze, Inc. - Class A Common Stock",
+        "ticker": "CRL",
+        "name": "Charles River Laboratories International, Inc. Common Stock",
+        "exchange": "NYSE",
+        "return_pct": 70.70996885161178,
+        "high52_distance_pct": 4.6557
+      },
+      {
+        "ticker": "MGNI",
+        "name": "Magnite, Inc. - Common Stock",
         "exchange": "NASDAQ",
-        "return_pct": 61.72316289053838,
-        "high52_distance_pct": 0.193
+        "return_pct": 70.23087494698589,
+        "high52_distance_pct": 2.8855
       },
       {
         "ticker": "S",
         "name": "SentinelOne, Inc. Class A Common Stock",
         "exchange": "NYSE",
-        "return_pct": 61.292344801018,
-        "high52_distance_pct": 1.4465
+        "return_pct": 70.07202707810436,
+        "high52_distance_pct": 0.3045
       },
       {
-        "ticker": "HST",
-        "name": "Host Hotels & Resorts, Inc. - Common Stock",
+        "ticker": "SIRI",
+        "name": "SiriusXM Holdings Inc. - Common Stock",
         "exchange": "NASDAQ",
-        "return_pct": 56.387196544444905,
-        "high52_distance_pct": 4.5193
+        "return_pct": 69.91247420521529,
+        "high52_distance_pct": 1.6637
       },
       {
-        "ticker": "TTC",
-        "name": "Toro Company (The) Common Stock",
+        "ticker": "SGRY",
+        "name": "Surgery Partners, Inc. - Common Stock",
+        "exchange": "NASDAQ",
+        "return_pct": 69.77636001578043,
+        "high52_distance_pct": 0.5388
+      },
+      {
+        "ticker": "RELY",
+        "name": "Remitly Global, Inc. - Common stock",
+        "exchange": "NASDAQ",
+        "return_pct": 68.39827367054461,
+        "high52_distance_pct": 1.8552
+      },
+      {
+        "ticker": "SLAB",
+        "name": "Silicon Laboratories, Inc. - Common Stock",
+        "exchange": "NASDAQ",
+        "return_pct": 67.86816378632,
+        "high52_distance_pct": 1.4602
+      },
+      {
+        "ticker": "NET",
+        "name": "Cloudflare, Inc. Class A Common Stock",
         "exchange": "NYSE",
-        "return_pct": 55.28349765804186,
-        "high52_distance_pct": 2.5542
+        "return_pct": 66.5664803792851,
+        "high52_distance_pct": 1.5827
       },
       {
-        "ticker": "LGND",
-        "name": "Ligand Pharmaceuticals Incorporated - Common Stock",
+        "ticker": "AMPL",
+        "name": "Amplitude, Inc. - Class A Common Stock",
         "exchange": "NASDAQ",
-        "return_pct": 53.92412734545778,
-        "high52_distance_pct": 4.5174
+        "return_pct": 65.19148806308179,
+        "high52_distance_pct": 3.9862
+      },
+      {
+        "ticker": "NUE",
+        "name": "Nucor Corporation Common Stock",
+        "exchange": "NYSE",
+        "return_pct": 65.0340221443693,
+        "high52_distance_pct": 3.4807
+      },
+      {
+        "ticker": "TRGP",
+        "name": "Targa Resources, Inc. Common Stock",
+        "exchange": "NYSE",
+        "return_pct": 64.95479916088485,
+        "high52_distance_pct": 2.7582
+      },
+      {
+        "ticker": "MSGK",
+        "name": "MSG Knickerbockers Corp. Class A Common Stock",
+        "exchange": "NYSE",
+        "return_pct": 64.8624010601331,
+        "high52_distance_pct": 3.1813
+      },
+      {
+        "ticker": "VCEL",
+        "name": "Vericel Corporation - Common Stock",
+        "exchange": "NASDAQ",
+        "return_pct": 64.74271460840049,
+        "high52_distance_pct": 1.8041
+      },
+      {
+        "ticker": "EXTR",
+        "name": "Extreme Networks, Inc. - Common Stock",
+        "exchange": "NASDAQ",
+        "return_pct": 63.41031011750804,
+        "high52_distance_pct": 2.7903
+      },
+      {
+        "ticker": "CHEF",
+        "name": "The Chefs' Warehouse, Inc. - Common Stock",
+        "exchange": "NASDAQ",
+        "return_pct": 62.17990168606813,
+        "high52_distance_pct": 2.0057
+      },
+      {
+        "ticker": "ARMK",
+        "name": "Aramark Common Stock",
+        "exchange": "NYSE",
+        "return_pct": 61.04412407751656,
+        "high52_distance_pct": 4.286
       },
       {
         "ticker": "ZIM",
         "name": "ZIM Integrated Shipping Services Ltd. Ordinary Shares",
         "exchange": "NYSE",
-        "return_pct": 53.43464506419973,
+        "return_pct": 60.66296159512861,
         "high52_distance_pct": 0.0
       },
       {
-        "ticker": "PRAX",
-        "name": "Praxis Precision Medicines, Inc. - Common Stock",
-        "exchange": "NASDAQ",
-        "return_pct": 53.08157706315968,
-        "high52_distance_pct": 4.3616
-      },
-      {
-        "ticker": "EWTX",
-        "name": "Edgewise Therapeutics, Inc. - Common Stock",
-        "exchange": "NASDAQ",
-        "return_pct": 52.46864870480417,
-        "high52_distance_pct": 1.4977
-      },
-      {
-        "ticker": "VRNS",
-        "name": "Varonis Systems, Inc. - Common Stock",
-        "exchange": "NASDAQ",
-        "return_pct": 50.91190725674552,
-        "high52_distance_pct": 1.1572
-      },
-      {
-        "ticker": "BEN",
-        "name": "Franklin Templeton, Inc. Common Stock",
+        "ticker": "HUM",
+        "name": "Humana Inc. Common Stock",
         "exchange": "NYSE",
-        "return_pct": 50.7084521390269,
-        "high52_distance_pct": 4.4353
+        "return_pct": 60.037834276667645,
+        "high52_distance_pct": 4.4994
+      },
+      {
+        "ticker": "NTSK",
+        "name": "Netskope, Inc. - Class A Common Stock",
+        "exchange": "NASDAQ",
+        "return_pct": 54.433909998676654,
+        "high52_distance_pct": 2.5847
+      },
+      {
+        "ticker": "APPN",
+        "name": "Appian Corporation - Class A Common Stock",
+        "exchange": "NASDAQ",
+        "return_pct": 54.29927674106001,
+        "high52_distance_pct": 0.7682
+      },
+      {
+        "ticker": "QLYS",
+        "name": "Qualys, Inc. - Common Stock",
+        "exchange": "NASDAQ",
+        "return_pct": 54.11309214688893,
+        "high52_distance_pct": 2.2323
+      },
+      {
+        "ticker": "DGX",
+        "name": "Quest Diagnostics Incorporated Common Stock",
+        "exchange": "NYSE",
+        "return_pct": 52.878969859942295,
+        "high52_distance_pct": 0.0183
+      },
+      {
+        "ticker": "ANF",
+        "name": "Abercrombie & Fitch Company Common Stock",
+        "exchange": "NYSE",
+        "return_pct": 50.035272864346794,
+        "high52_distance_pct": 4.0924
       }
     ],
     "items": [
       {
-        "ticker": "SYRE",
-        "name": "Spyre Therapeutics, Inc. - Common Stock",
+        "ticker": "SLGL",
+        "name": "Sol-Gel Therapeutics Ltd. - Ordinary Shares",
         "exchange": "NASDAQ",
-        "return_pct": 232.63865238478206,
-        "high52_distance_pct": 2.5688
+        "return_pct": 524.1168292839384,
+        "high52_distance_pct": 0.0
+      },
+      {
+        "ticker": "ECO",
+        "name": "Okeanis Eco Tankers Corp. Common Stock",
+        "exchange": "NYSE",
+        "return_pct": 224.23900864747833,
+        "high52_distance_pct": 0.0
       },
       {
         "ticker": "LIND",
         "name": "Lindblad Expeditions Holdings Inc.  - Common Stock",
         "exchange": "NASDAQ",
-        "return_pct": 214.9115537363345,
+        "return_pct": 179.8890457476641,
+        "high52_distance_pct": 0.3205
+      },
+      {
+        "ticker": "BB",
+        "name": "BlackBerry Limited Common Stock",
+        "exchange": "NYSE",
+        "return_pct": 164.9076533748622,
+        "high52_distance_pct": 0.8299
+      },
+      {
+        "ticker": "FRO",
+        "name": "Frontline Plc Ordinary Shares",
+        "exchange": "NYSE",
+        "return_pct": 161.47925163414217,
+        "high52_distance_pct": 2.8142
+      },
+      {
+        "ticker": "XERS",
+        "name": "Xeris Biopharma Holdings, Inc. - Common Stock",
+        "exchange": "NASDAQ",
+        "return_pct": 155.26675777670204,
         "high52_distance_pct": 0.0
       },
       {
-        "ticker": "SLN",
-        "name": "Silence Therapeutics Plc - American Depository Share",
-        "exchange": "NASDAQ",
-        "return_pct": 189.47366659881263,
-        "high52_distance_pct": 0.0999
-      },
-      {
-        "ticker": "GKOS",
-        "name": "Glaukos Corporation Common Stock",
+        "ticker": "INSW",
+        "name": "International Seaways, Inc. Common Stock",
         "exchange": "NYSE",
-        "return_pct": 130.07875237862066,
-        "high52_distance_pct": 0.7006
-      },
-      {
-        "ticker": "KNSA",
-        "name": "Kiniksa Pharmaceuticals International, plc - Class A Ordinary Shares",
-        "exchange": "NASDAQ",
-        "return_pct": 129.3370838245182,
-        "high52_distance_pct": 0.993
-      },
-      {
-        "ticker": "FIGS",
-        "name": "FIGS, Inc. Class A Common Stock",
-        "exchange": "NYSE",
-        "return_pct": 121.58273874889684,
-        "high52_distance_pct": 2.906
-      },
-      {
-        "ticker": "SN",
-        "name": "SharkNinja, Inc. Ordinary Shares",
-        "exchange": "NYSE",
-        "return_pct": 117.47086850370887,
-        "high52_distance_pct": 0.5401
+        "return_pct": 151.7652848668311,
+        "high52_distance_pct": 1.2883
       },
       {
         "ticker": "PRCH",
         "name": "Porch Group, Inc. - Common Stock",
         "exchange": "NASDAQ",
-        "return_pct": 113.59918159529437,
-        "high52_distance_pct": 2.6553
+        "return_pct": 144.07532189677482,
+        "high52_distance_pct": 1.5365
       },
       {
-        "ticker": "RXO",
-        "name": "RXO, Inc. Common Stock",
-        "exchange": "NYSE",
-        "return_pct": 112.5288173104567,
-        "high52_distance_pct": 1.0858
-      },
-      {
-        "ticker": "LFST",
-        "name": "LifeStance Health Group, Inc. - Common Stock",
+        "ticker": "OKTA",
+        "name": "Okta, Inc. - Class A Common Stock",
         "exchange": "NASDAQ",
-        "return_pct": 107.85061505815415,
-        "high52_distance_pct": 4.2437
+        "return_pct": 135.93731906585074,
+        "high52_distance_pct": 1.9996
+      },
+      {
+        "ticker": "HNGE",
+        "name": "Hinge Health, Inc. Class A Common Stock",
+        "exchange": "NYSE",
+        "return_pct": 134.45814506362242,
+        "high52_distance_pct": 1.6235
       }
     ],
     "previous": {
-      "reference_date": "2026-10-30",
+      "reference_date": "2026-11-30",
       "items": [
         {
-          "ticker": "AXTI",
-          "name": "AXT Inc - Common Stock",
+          "ticker": "SYRE",
+          "name": "Spyre Therapeutics, Inc. - Common Stock",
           "exchange": "NASDAQ",
-          "return_pct": 1057.1427945152261
+          "return_pct": 232.63865238478206,
+          "high52_distance_pct": 2.5688
         },
         {
-          "ticker": "MRNA",
-          "name": "Moderna, Inc. - Common Stock",
+          "ticker": "LIND",
+          "name": "Lindblad Expeditions Holdings Inc.  - Common Stock",
           "exchange": "NASDAQ",
-          "return_pct": 664.9392575116715
+          "return_pct": 214.9115537363345,
+          "high52_distance_pct": 0.0
         },
         {
-          "ticker": "TXG",
-          "name": "10x Genomics, Inc. - Common Stock",
+          "ticker": "SLN",
+          "name": "Silence Therapeutics Plc - American Depository Share",
           "exchange": "NASDAQ",
-          "return_pct": 588.0620524106893
+          "return_pct": 189.47366659881263,
+          "high52_distance_pct": 0.0999
         },
         {
-          "ticker": "ERAS",
-          "name": "Erasca, Inc. - Common Stock",
-          "exchange": "NASDAQ",
-          "return_pct": 517.796634398327
+          "ticker": "GKOS",
+          "name": "Glaukos Corporation Common Stock",
+          "exchange": "NYSE",
+          "return_pct": 130.07875237862066,
+          "high52_distance_pct": 0.7006
         },
         {
-          "ticker": "MXL",
-          "name": "MaxLinear, Inc - Common Stock",
+          "ticker": "KNSA",
+          "name": "Kiniksa Pharmaceuticals International, plc - Class A Ordinary Shares",
           "exchange": "NASDAQ",
-          "return_pct": 505.6541914236904
+          "return_pct": 129.3370838245182,
+          "high52_distance_pct": 0.993
         },
         {
-          "ticker": "TWST",
-          "name": "Twist Bioscience Corporation - Common Stock",
-          "exchange": "NASDAQ",
-          "return_pct": 483.82492516868876
+          "ticker": "FIGS",
+          "name": "FIGS, Inc. Class A Common Stock",
+          "exchange": "NYSE",
+          "return_pct": 121.58273874889684,
+          "high52_distance_pct": 2.906
         },
         {
-          "ticker": "KOD",
-          "name": "Kodiak Sciences Inc - Common Stock",
-          "exchange": "NASDAQ",
-          "return_pct": 420.12676966281947
+          "ticker": "SN",
+          "name": "SharkNinja, Inc. Ordinary Shares",
+          "exchange": "NYSE",
+          "return_pct": 117.47086850370887,
+          "high52_distance_pct": 0.5401
         },
         {
-          "ticker": "LITE",
-          "name": "Lumentum Holdings Inc. - Common Stock",
+          "ticker": "PRCH",
+          "name": "Porch Group, Inc. - Common Stock",
           "exchange": "NASDAQ",
-          "return_pct": 388.04369761734165
+          "return_pct": 113.59918159529437,
+          "high52_distance_pct": 2.6553
         },
         {
-          "ticker": "MU",
-          "name": "Micron Technology, Inc. - Common Stock",
-          "exchange": "NASDAQ",
-          "return_pct": 384.6946073879846
+          "ticker": "RXO",
+          "name": "RXO, Inc. Common Stock",
+          "exchange": "NYSE",
+          "return_pct": 112.5288173104567,
+          "high52_distance_pct": 1.0858
         },
         {
-          "ticker": "CDNA",
-          "name": "CareDx, Inc. - Common Stock",
+          "ticker": "LFST",
+          "name": "LifeStance Health Group, Inc. - Common Stock",
           "exchange": "NASDAQ",
-          "return_pct": 363.79555038796445
+          "return_pct": 107.85061505815415,
+          "high52_distance_pct": 4.2437
         }
       ]
     },
     "daily_risk": {
-      "reference_date": "2026-12-30",
-      "start_date": "2026-12-01",
+      "reference_date": "2026-12-31",
+      "start_date": "2027-01-04",
       "items": {
-        "KOD": {
-          "status": "severe",
-          "drawdown_pct": -19.0625,
-          "rebalance_return_pct": -7.9695
+        "SLGL": {
+          "status": "pending"
         },
-        "SYRE": {
-          "status": "warning",
-          "drawdown_pct": -10.2153,
-          "rebalance_return_pct": -6.2807
-        },
-        "ETON": {
-          "status": "severe",
-          "drawdown_pct": -15.6579,
-          "rebalance_return_pct": -3.791
+        "ECO": {
+          "status": "pending"
         },
         "LIND": {
-          "status": "normal",
-          "drawdown_pct": -0.3209,
-          "rebalance_return_pct": -0.3209
+          "status": "pending"
         },
-        "SLN": {
-          "status": "normal",
-          "drawdown_pct": -0.6,
-          "rebalance_return_pct": -0.6
+        "BB": {
+          "status": "pending"
         },
-        "CBRL": {
-          "status": "severe",
-          "drawdown_pct": -16.7666,
-          "rebalance_return_pct": -15.0725
+        "FRO": {
+          "status": "pending"
         },
-        "GKOS": {
-          "status": "normal",
-          "drawdown_pct": -1.7964,
-          "rebalance_return_pct": 3.9468
+        "XERS": {
+          "status": "pending"
         },
-        "KNSA": {
-          "status": "normal",
-          "drawdown_pct": -6.4659,
-          "rebalance_return_pct": 1.9762
-        },
-        "FIGS": {
-          "status": "warning",
-          "drawdown_pct": -9.8048,
-          "rebalance_return_pct": -8.6555
-        },
-        "SN": {
-          "status": "normal",
-          "drawdown_pct": -7.5313,
-          "rebalance_return_pct": 3.5253
+        "INSW": {
+          "status": "pending"
         },
         "PRCH": {
-          "status": "normal",
-          "drawdown_pct": -1.0797,
-          "rebalance_return_pct": 10.9455
+          "status": "pending"
+        },
+        "OKTA": {
+          "status": "pending"
+        },
+        "HNGE": {
+          "status": "pending"
+        },
+        "VSTS": {
+          "status": "pending"
+        },
+        "GKOS": {
+          "status": "pending"
         },
         "RXO": {
-          "status": "normal",
-          "drawdown_pct": -0.5705,
-          "rebalance_return_pct": 0.6454
+          "status": "pending"
         },
-        "LFST": {
-          "status": "normal",
-          "drawdown_pct": -2.7045,
-          "rebalance_return_pct": 5.3195
+        "RLAY": {
+          "status": "pending"
         },
-        "PANW": {
-          "status": "normal",
-          "drawdown_pct": 0.0,
-          "rebalance_return_pct": 32.566
+        "DHT": {
+          "status": "pending"
         },
         "CON": {
-          "status": "normal",
-          "drawdown_pct": -0.564,
-          "rebalance_return_pct": 6.062
+          "status": "pending"
         },
-        "VTRS": {
-          "status": "normal",
-          "drawdown_pct": -6.7317,
-          "rebalance_return_pct": -5.8128
+        "PANW": {
+          "status": "pending"
         },
-        "VCTR": {
-          "status": "severe",
-          "drawdown_pct": -19.7252,
-          "rebalance_return_pct": -16.4608
+        "TRMD": {
+          "status": "pending"
         },
-        "GEO": {
-          "status": "normal",
-          "drawdown_pct": -6.5744,
-          "rebalance_return_pct": 0.9031
+        "TENB": {
+          "status": "pending"
         },
-        "MSGK": {
-          "status": "normal",
-          "drawdown_pct": -1.7146,
-          "rebalance_return_pct": 4.9011
+        "VAC": {
+          "status": "pending"
         },
-        "KYMR": {
-          "status": "severe",
-          "drawdown_pct": -14.9843,
-          "rebalance_return_pct": -13.6705
+        "CRWD": {
+          "status": "pending"
         },
-        "ROIV": {
-          "status": "warning",
-          "drawdown_pct": -9.6631,
-          "rebalance_return_pct": -4.5455
-        },
-        "SAIC": {
-          "status": "warning",
-          "drawdown_pct": -10.1373,
-          "rebalance_return_pct": 3.9474
-        },
-        "TBBB": {
-          "status": "normal",
-          "drawdown_pct": -6.6686,
-          "rebalance_return_pct": -5.4975
-        },
-        "SLAB": {
-          "status": "normal",
-          "drawdown_pct": -1.2832,
-          "rebalance_return_pct": 0.3238
-        },
-        "CROX": {
-          "status": "severe",
-          "drawdown_pct": -16.9127,
-          "rebalance_return_pct": -15.3232
-        },
-        "ANF": {
-          "status": "normal",
-          "drawdown_pct": -4.4965,
-          "rebalance_return_pct": 0.3757
-        },
-        "TGTX": {
-          "status": "warning",
-          "drawdown_pct": -9.4353,
-          "rebalance_return_pct": -6.572
+        "ATEN": {
+          "status": "pending"
         },
         "AXGN": {
-          "status": "normal",
-          "drawdown_pct": -0.5168,
-          "rebalance_return_pct": 9.561
+          "status": "pending"
         },
-        "TGT": {
-          "status": "warning",
-          "drawdown_pct": -11.3542,
-          "rebalance_return_pct": -7.2758
+        "NSIT": {
+          "status": "pending"
         },
-        "REPL": {
-          "status": "severe",
-          "drawdown_pct": -15.0558,
-          "rebalance_return_pct": -6.5822
+        "FTNT": {
+          "status": "pending"
         },
-        "AMRX": {
-          "status": "normal",
-          "drawdown_pct": -5.6266,
-          "rebalance_return_pct": 1.8399
-        },
-        "AMPL": {
-          "status": "normal",
-          "drawdown_pct": -3.8386,
-          "rebalance_return_pct": 12.3634
-        },
-        "XNCR": {
-          "status": "severe",
-          "drawdown_pct": -19.333,
-          "rebalance_return_pct": -13.1559
-        },
-        "RPRX": {
-          "status": "normal",
-          "drawdown_pct": -7.6828,
-          "rebalance_return_pct": -3.1574
-        },
-        "APLE": {
-          "status": "normal",
-          "drawdown_pct": -7.2835,
-          "rebalance_return_pct": -4.3655
-        },
-        "DRH": {
-          "status": "normal",
-          "drawdown_pct": -6.5347,
-          "rebalance_return_pct": -0.979
-        },
-        "R": {
-          "status": "warning",
-          "drawdown_pct": -9.1002,
-          "rebalance_return_pct": -4.539
-        },
-        "LTH": {
-          "status": "severe",
-          "drawdown_pct": -12.2128,
-          "rebalance_return_pct": -10.13
-        },
-        "GCT": {
-          "status": "severe",
-          "drawdown_pct": -13.8056,
-          "rebalance_return_pct": -8.1848
+        "KNTK": {
+          "status": "pending"
         },
         "FROG": {
-          "status": "normal",
-          "drawdown_pct": 0.0,
-          "rebalance_return_pct": 6.5214
+          "status": "pending"
         },
-        "BRZE": {
-          "status": "normal",
-          "drawdown_pct": -0.107,
-          "rebalance_return_pct": 0.4085
+        "CRL": {
+          "status": "pending"
+        },
+        "MGNI": {
+          "status": "pending"
         },
         "S": {
-          "status": "normal",
-          "drawdown_pct": 0.0,
-          "rebalance_return_pct": 54.549
+          "status": "pending"
         },
-        "HST": {
-          "status": "normal",
-          "drawdown_pct": -7.1813,
-          "rebalance_return_pct": -3.32
+        "SIRI": {
+          "status": "pending"
         },
-        "TTC": {
-          "status": "severe",
-          "drawdown_pct": -16.1966,
-          "rebalance_return_pct": -14.048
+        "SGRY": {
+          "status": "pending"
         },
-        "LGND": {
-          "status": "warning",
-          "drawdown_pct": -9.3431,
-          "rebalance_return_pct": -7.0091
+        "RELY": {
+          "status": "pending"
+        },
+        "SLAB": {
+          "status": "pending"
+        },
+        "NET": {
+          "status": "pending"
+        },
+        "AMPL": {
+          "status": "pending"
+        },
+        "NUE": {
+          "status": "pending"
+        },
+        "TRGP": {
+          "status": "pending"
+        },
+        "MSGK": {
+          "status": "pending"
+        },
+        "VCEL": {
+          "status": "pending"
+        },
+        "EXTR": {
+          "status": "pending"
+        },
+        "CHEF": {
+          "status": "pending"
+        },
+        "ARMK": {
+          "status": "pending"
         },
         "ZIM": {
-          "status": "normal",
-          "drawdown_pct": -0.5314,
-          "rebalance_return_pct": 13.2818
+          "status": "pending"
         },
-        "PRAX": {
-          "status": "severe",
-          "drawdown_pct": -17.5836,
-          "rebalance_return_pct": -10.5203
+        "HUM": {
+          "status": "pending"
         },
-        "EWTX": {
-          "status": "severe",
-          "drawdown_pct": -16.9152,
-          "rebalance_return_pct": -14.8183
+        "NTSK": {
+          "status": "pending"
         },
-        "VRNS": {
-          "status": "unavailable"
+        "APPN": {
+          "status": "pending"
         },
-        "BEN": {
-          "status": "severe",
-          "drawdown_pct": -12.1359,
-          "rebalance_return_pct": -12.0857
+        "QLYS": {
+          "status": "pending"
+        },
+        "DGX": {
+          "status": "pending"
+        },
+        "ANF": {
+          "status": "pending"
         }
       }
     },
     "company_risk": {
-      "checked_at": "2026-12-30T22:00:41.002214+00:00",
-      "price_date": "2026-12-30",
-      "price_context": {
-        "KOD": {
-          "daily_return_pct": -3.32,
-          "spy_change": -0.9,
-          "sector_change": -0.56
-        },
-        "SYRE": {
-          "daily_return_pct": -2.88,
-          "spy_change": -0.9,
-          "sector_change": -0.56
-        },
-        "ETON": {
-          "daily_return_pct": -6.6,
-          "spy_change": -0.9,
-          "sector_change": -0.56
-        },
-        "LIND": {
-          "daily_return_pct": -0.07,
-          "spy_change": -0.9,
-          "sector_change": -0.62
-        },
-        "SLN": {
-          "daily_return_pct": -0.1,
-          "spy_change": -0.9,
-          "sector_change": -0.56
-        },
-        "CBRL": {
-          "daily_return_pct": 1.03,
-          "spy_change": -0.9,
-          "sector_change": null
-        },
-        "GKOS": {
-          "daily_return_pct": -0.56,
-          "spy_change": -0.9,
-          "sector_change": -0.56
-        },
-        "KNSA": {
-          "daily_return_pct": -1.69,
-          "spy_change": -0.9,
-          "sector_change": -0.56
-        },
-        "FIGS": {
-          "daily_return_pct": -6.44,
-          "spy_change": -0.9,
-          "sector_change": -0.62
-        },
-        "SN": {
-          "daily_return_pct": -1.1,
-          "spy_change": -0.9,
-          "sector_change": -0.62
-        },
-        "PRCH": {
-          "daily_return_pct": -1.08,
-          "spy_change": -0.9,
-          "sector_change": -0.96
-        },
-        "RXO": {
-          "daily_return_pct": -0.27,
-          "spy_change": -0.9,
-          "sector_change": -0.73
-        },
-        "LFST": {
-          "daily_return_pct": 0.34,
-          "spy_change": -0.9,
-          "sector_change": null
-        },
-        "PANW": {
-          "daily_return_pct": 3.0,
-          "spy_change": -0.9,
-          "sector_change": null
-        },
-        "CON": {
-          "daily_return_pct": -0.11,
-          "spy_change": -0.9,
-          "sector_change": null
-        },
-        "VTRS": {
-          "daily_return_pct": -0.88,
-          "spy_change": -0.9,
-          "sector_change": null
-        },
-        "VCTR": {
-          "daily_return_pct": -4.63,
-          "spy_change": -0.9,
-          "sector_change": null
-        },
-        "GEO": {
-          "daily_return_pct": -4.48,
-          "spy_change": -0.9,
-          "sector_change": null
-        },
-        "MSGK": {
-          "daily_return_pct": -0.22,
-          "spy_change": -0.9,
-          "sector_change": null
-        },
-        "KYMR": {
-          "daily_return_pct": 0.92,
-          "spy_change": -0.9,
-          "sector_change": null
-        },
-        "ROIV": {
-          "daily_return_pct": -0.09,
-          "spy_change": -0.9,
-          "sector_change": null
-        },
-        "SAIC": {
-          "daily_return_pct": 1.56,
-          "spy_change": -0.9,
-          "sector_change": null
-        },
-        "TBBB": {
-          "daily_return_pct": -1.16,
-          "spy_change": -0.9,
-          "sector_change": null
-        },
-        "SLAB": {
-          "daily_return_pct": -0.09,
-          "spy_change": -0.9,
-          "sector_change": null
-        },
-        "CROX": {
-          "daily_return_pct": -2.99,
-          "spy_change": -0.9,
-          "sector_change": null
-        },
-        "ANF": {
-          "daily_return_pct": -2.69,
-          "spy_change": -0.9,
-          "sector_change": null
-        },
-        "TGTX": {
-          "daily_return_pct": -1.3,
-          "spy_change": -0.9,
-          "sector_change": null
-        },
-        "AXGN": {
-          "daily_return_pct": 0.73,
-          "spy_change": -0.9,
-          "sector_change": null
-        },
-        "TGT": {
-          "daily_return_pct": -2.19,
-          "spy_change": -0.9,
-          "sector_change": null
-        },
-        "REPL": {
-          "daily_return_pct": -4.55,
-          "spy_change": -0.9,
-          "sector_change": null
-        },
-        "AMRX": {
-          "daily_return_pct": -0.98,
-          "spy_change": -0.9,
-          "sector_change": null
-        },
-        "AMPL": {
-          "daily_return_pct": 1.61,
-          "spy_change": -0.9,
-          "sector_change": null
-        },
-        "XNCR": {
-          "daily_return_pct": -2.29,
-          "spy_change": -0.9,
-          "sector_change": null
-        },
-        "RPRX": {
-          "daily_return_pct": -1.12,
-          "spy_change": -0.9,
-          "sector_change": null
-        },
-        "APLE": {
-          "daily_return_pct": -0.58,
-          "spy_change": -0.9,
-          "sector_change": null
-        },
-        "DRH": {
-          "daily_return_pct": -0.91,
-          "spy_change": -0.9,
-          "sector_change": null
-        },
-        "R": {
-          "daily_return_pct": -1.1,
-          "spy_change": -0.9,
-          "sector_change": null
-        },
-        "LTH": {
-          "daily_return_pct": -0.84,
-          "spy_change": -0.9,
-          "sector_change": null
-        },
-        "GCT": {
-          "daily_return_pct": -3.87,
-          "spy_change": -0.9,
-          "sector_change": null
-        },
-        "FROG": {
-          "daily_return_pct": 3.36,
-          "spy_change": -0.9,
-          "sector_change": null
-        },
-        "BRZE": {
-          "daily_return_pct": 0.0,
-          "spy_change": -0.9,
-          "sector_change": null
-        },
-        "S": {
-          "daily_return_pct": 7.74,
-          "spy_change": -0.9,
-          "sector_change": null
-        },
-        "HST": {
-          "daily_return_pct": -1.15,
-          "spy_change": -0.9,
-          "sector_change": null
-        },
-        "TTC": {
-          "daily_return_pct": -1.45,
-          "spy_change": -0.9,
-          "sector_change": null
-        },
-        "LGND": {
-          "daily_return_pct": -0.74,
-          "spy_change": -0.9,
-          "sector_change": null
-        },
-        "ZIM": {
-          "daily_return_pct": -0.53,
-          "spy_change": -0.9,
-          "sector_change": null
-        },
-        "PRAX": {
-          "daily_return_pct": 1.96,
-          "spy_change": -0.9,
-          "sector_change": null
-        },
-        "EWTX": {
-          "daily_return_pct": -2.45,
-          "spy_change": -0.9,
-          "sector_change": null
-        },
-        "BEN": {
-          "daily_return_pct": -2.29,
-          "spy_change": -0.9,
-          "sector_change": null
-        }
-      },
+      "checked_at": "2026-12-31T22:00:49.200774+00:00",
+      "price_date": "2026-12-31",
+      "price_context": {},
       "items": {
-        "KOD": {
-          "status": "watch",
+        "SLGL": {
+          "status": "unavailable",
           "details": [
-            "리밸런싱 이후 고점 대비 -19.06%.",
-            "당일 -3.32% · SPY 대비 -2.42%p · 섹터 ETF 대비 -2.76%p.",
-            "확인된 공시에서 하락 원인을 특정할 수 없습니다.",
-            "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다."
+            "고점 대비 하락률은 집계 대기 중입니다."
           ],
-          "evidence": []
+          "evidence": [
+            {
+              "date": "2026-12-30",
+              "message": "해외 발행사의 공시가 나왔습니다.",
+              "form": "6-K",
+              "url": "https://www.sec.gov/Archives/edgar/data/1684693/000117891326005937/0001178913-26-005937-index.htm",
+              "facts": [],
+              "guidance": "해외 발행사의 공시 유형만으로 매도 판단을 내리기 어렵습니다."
+            },
+            {
+              "date": "2026-12-01",
+              "message": "해외 발행사의 공시가 나왔습니다.",
+              "form": "6-K",
+              "url": "https://www.sec.gov/Archives/edgar/data/1684693/000117891326005444/0001178913-26-005444-index.htm",
+              "facts": [],
+              "guidance": "해외 발행사의 공시 유형만으로 매도 판단을 내리기 어렵습니다."
+            }
+          ]
         },
-        "SYRE": {
-          "status": "watch",
+        "ECO": {
+          "status": "unavailable",
           "details": [
-            "리밸런싱 이후 고점 대비 -10.22%.",
-            "당일 -2.88% · SPY 대비 -1.98%p · 섹터 ETF 대비 -2.32%p.",
-            "확인된 공시에서 하락 원인을 특정할 수 없습니다.",
-            "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다."
+            "최신 보고서의 재무 수치는 일부 또는 전부 확인 불가.",
+            "고점 대비 하락률은 집계 대기 중입니다."
           ],
-          "evidence": []
-        },
-        "ETON": {
-          "status": "watch",
-          "details": [
-            "리밸런싱 이후 고점 대비 -15.66%.",
-            "당일 -6.60% · SPY 대비 -5.70%p · 섹터 ETF 대비 -6.04%p.",
-            "확인된 공시에서 하락 원인을 특정할 수 없습니다.",
-            "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다."
-          ],
-          "evidence": []
+          "evidence": [
+            {
+              "date": "2026-12-23",
+              "message": "해외 발행사의 공시가 나왔습니다.",
+              "form": "6-K",
+              "url": "https://www.sec.gov/Archives/edgar/data/1964954/000110465926140640/0001104659-26-140640-index.htm",
+              "facts": [],
+              "guidance": "해외 발행사의 공시 유형만으로 매도 판단을 내리기 어렵습니다."
+            }
+          ]
         },
         "LIND": {
           "status": "watch",
           "details": [
-            "리밸런싱 이후 고점 대비 -0.32%.",
-            "당일 -0.07% · SPY 대비 +0.83%p · 섹터 ETF 대비 +0.55%p.",
-            "공시와 주가 하락의 인과관계는 확인되지 않았습니다."
+            "고점 대비 하락률은 집계 대기 중입니다."
           ],
           "evidence": [
             {
@@ -1064,35 +740,102 @@
             }
           ]
         },
-        "SLN": {
-          "status": "observe",
+        "BB": {
+          "status": "unavailable",
           "details": [
-            "리밸런싱 이후 고점 대비 -0.60%.",
-            "당일 -0.10% · SPY 대비 +0.80%p · 섹터 ETF 대비 +0.46%p.",
-            "확인된 공시에서 하락 원인을 특정할 수 없습니다.",
-            "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다."
-          ],
-          "evidence": []
-        },
-        "CBRL": {
-          "status": "watch",
-          "details": [
-            "리밸런싱 이후 고점 대비 -16.77%.",
-            "당일 +1.03% · SPY 대비 +1.93%p."
+            "고점 대비 하락률은 집계 대기 중입니다."
           ],
           "evidence": [
             {
-              "date": "2026-12-02",
-              "message": "1년 안에 현금화할 자산이 단기부채의 0.59배입니다.",
-              "form": "10-Q",
-              "url": "https://www.sec.gov/Archives/edgar/data/1067294/000110465926133636/0001104659-26-133636-index.htm",
-              "guidance": "가까운 만기에 갚을 돈이 더 많습니다. 현금이 계속 들어오는 사업인지와 신규 차입이 가능한지를 확인할 사안입니다."
-            },
-            {
-              "date": "2026-12-02",
+              "date": "2026-12-17",
               "message": "실적 발표 공시가 나왔습니다.",
               "form": "8-K",
-              "url": "https://www.sec.gov/Archives/edgar/data/1067294/000110465926133605/0001104659-26-133605-index.htm",
+              "url": "https://www.sec.gov/Archives/edgar/data/1070235/000107023526000164/0001070235-26-000164-index.htm",
+              "facts": [
+                "첨부 실적 자료에서 자동으로 검증할 수 있는 수치를 확보하지 못했습니다."
+              ],
+              "guidance": "실적 발표만으로 월중 매도로 판단하기는 어렵습니다. 자금 여력과 적자 흐름을 함께 보고, 다음 실적이나 자금 조달 공시에서 보유 근거가 달라지는지 확인하세요."
+            }
+          ]
+        },
+        "FRO": {
+          "status": "unavailable",
+          "details": [
+            "최신 보고서의 재무 수치는 일부 또는 전부 확인 불가.",
+            "고점 대비 하락률은 집계 대기 중입니다."
+          ],
+          "evidence": [
+            {
+              "date": "2026-12-09",
+              "message": "해외 발행사의 공시가 나왔습니다.",
+              "form": "6-K",
+              "url": "https://www.sec.gov/Archives/edgar/data/913290/000091957426008405/0000919574-26-008405-index.htm",
+              "facts": [],
+              "guidance": "해외 발행사의 공시 유형만으로 매도 판단을 내리기 어렵습니다."
+            }
+          ]
+        },
+        "XERS": {
+          "status": "unavailable",
+          "details": [
+            "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다.",
+            "고점 대비 하락률은 집계 대기 중입니다."
+          ],
+          "evidence": []
+        },
+        "INSW": {
+          "status": "unavailable",
+          "details": [
+            "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다.",
+            "고점 대비 하락률은 집계 대기 중입니다."
+          ],
+          "evidence": []
+        },
+        "PRCH": {
+          "status": "unavailable",
+          "details": [
+            "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다.",
+            "고점 대비 하락률은 집계 대기 중입니다."
+          ],
+          "evidence": []
+        },
+        "OKTA": {
+          "status": "unavailable",
+          "details": [
+            "고점 대비 하락률은 집계 대기 중입니다."
+          ],
+          "evidence": [
+            {
+              "date": "2026-12-01",
+              "message": "실적 발표 공시가 나왔습니다.",
+              "form": "8-K",
+              "url": "https://www.sec.gov/Archives/edgar/data/1660134/000166013426000086/0001660134-26-000086-index.htm",
+              "facts": [
+                "첨부 실적 자료에서 자동으로 검증할 수 있는 수치를 확보하지 못했습니다."
+              ],
+              "guidance": "실적 발표만으로 월중 매도로 판단하기는 어렵습니다. 자금 여력과 적자 흐름을 함께 보고, 다음 실적이나 자금 조달 공시에서 보유 근거가 달라지는지 확인하세요."
+            }
+          ]
+        },
+        "HNGE": {
+          "status": "unavailable",
+          "details": [
+            "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다.",
+            "고점 대비 하락률은 집계 대기 중입니다."
+          ],
+          "evidence": []
+        },
+        "VSTS": {
+          "status": "unavailable",
+          "details": [
+            "고점 대비 하락률은 집계 대기 중입니다."
+          ],
+          "evidence": [
+            {
+              "date": "2026-12-01",
+              "message": "실적 발표 공시가 나왔습니다.",
+              "form": "8-K",
+              "url": "https://www.sec.gov/Archives/edgar/data/1967649/000162828026076329/0001628280-26-076329-index.htm",
               "facts": [
                 "첨부 실적 자료에서 자동으로 검증할 수 있는 수치를 확보하지 못했습니다."
               ],
@@ -1101,79 +844,58 @@
           ]
         },
         "GKOS": {
-          "status": "observe",
+          "status": "unavailable",
           "details": [
-            "리밸런싱 이후 고점 대비 -1.80%.",
-            "당일 -0.56% · SPY 대비 +0.34%p · 섹터 ETF 대비 +0.00%p.",
-            "확인된 공시에서 하락 원인을 특정할 수 없습니다.",
-            "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다."
-          ],
-          "evidence": []
-        },
-        "KNSA": {
-          "status": "observe",
-          "details": [
-            "리밸런싱 이후 고점 대비 -6.47%.",
-            "당일 -1.69% · SPY 대비 -0.79%p · 섹터 ETF 대비 -1.13%p.",
-            "확인된 공시에서 하락 원인을 특정할 수 없습니다.",
-            "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다."
-          ],
-          "evidence": []
-        },
-        "FIGS": {
-          "status": "watch",
-          "details": [
-            "리밸런싱 이후 고점 대비 -9.80%.",
-            "당일 -6.44% · SPY 대비 -5.54%p · 섹터 ETF 대비 -5.82%p.",
-            "확인된 공시에서 하락 원인을 특정할 수 없습니다.",
-            "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다."
-          ],
-          "evidence": []
-        },
-        "SN": {
-          "status": "observe",
-          "details": [
-            "리밸런싱 이후 고점 대비 -7.53%.",
-            "당일 -1.10% · SPY 대비 -0.20%p · 섹터 ETF 대비 -0.48%p.",
-            "확인된 공시에서 하락 원인을 특정할 수 없습니다.",
-            "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다."
-          ],
-          "evidence": []
-        },
-        "PRCH": {
-          "status": "observe",
-          "details": [
-            "리밸런싱 이후 고점 대비 -1.08%.",
-            "당일 -1.08% · SPY 대비 -0.18%p · 섹터 ETF 대비 -0.12%p.",
-            "확인된 공시에서 하락 원인을 특정할 수 없습니다.",
-            "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다."
+            "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다.",
+            "고점 대비 하락률은 집계 대기 중입니다."
           ],
           "evidence": []
         },
         "RXO": {
-          "status": "observe",
+          "status": "unavailable",
           "details": [
-            "리밸런싱 이후 고점 대비 -0.57%.",
-            "당일 -0.27% · SPY 대비 +0.63%p · 섹터 ETF 대비 +0.46%p.",
-            "확인된 공시에서 하락 원인을 특정할 수 없습니다.",
-            "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다."
+            "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다.",
+            "고점 대비 하락률은 집계 대기 중입니다."
           ],
           "evidence": []
         },
-        "LFST": {
-          "status": "observe",
+        "RLAY": {
+          "status": "unavailable",
           "details": [
-            "리밸런싱 이후 고점 대비 -2.70%.",
-            "당일 +0.34% · SPY 대비 +1.24%p.",
-            "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다."
+            "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다.",
+            "고점 대비 하락률은 집계 대기 중입니다."
+          ],
+          "evidence": []
+        },
+        "DHT": {
+          "status": "unavailable",
+          "details": [
+            "최신 보고서의 재무 수치는 일부 또는 전부 확인 불가.",
+            "고점 대비 하락률은 집계 대기 중입니다."
+          ],
+          "evidence": [
+            {
+              "date": "2026-12-08",
+              "message": "해외 발행사의 공시가 나왔습니다.",
+              "form": "6-K",
+              "url": "https://www.sec.gov/Archives/edgar/data/1331284/000095015726001330/0000950157-26-001330-index.htm",
+              "facts": [],
+              "guidance": "해외 발행사의 공시 유형만으로 매도 판단을 내리기 어렵습니다."
+            }
+          ]
+        },
+        "CON": {
+          "status": "unavailable",
+          "details": [
+            "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다.",
+            "고점 대비 하락률은 집계 대기 중입니다."
           ],
           "evidence": []
         },
         "PANW": {
           "status": "watch",
           "details": [
-            "리밸런싱 이후 고점 대비 +0.00%.",
-            "당일 +3.00% · SPY 대비 +3.90%p."
+            "고점 대비 하락률은 집계 대기 중입니다."
           ],
           "evidence": [
             {
@@ -1185,54 +907,249 @@
             }
           ]
         },
-        "CON": {
-          "status": "observe",
-          "details": [
-            "리밸런싱 이후 고점 대비 -0.56%.",
-            "당일 -0.11% · SPY 대비 +0.79%p.",
-            "확인된 공시에서 하락 원인을 특정할 수 없습니다.",
-            "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다."
-          ],
-          "evidence": []
-        },
-        "VTRS": {
+        "TRMD": {
           "status": "unavailable",
           "details": [
-            "리밸런싱 이후 고점 대비 -6.73%.",
-            "당일 -0.88% · SPY 대비 +0.02%p.",
-            "확인된 공시에서 하락 원인을 특정할 수 없습니다.",
-            "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다.",
-            "최신 보고서의 재무 수치는 일부 또는 전부 확인 불가."
+            "최신 보고서의 재무 수치는 일부 또는 전부 확인 불가.",
+            "고점 대비 하락률은 집계 대기 중입니다."
           ],
-          "evidence": []
+          "evidence": [
+            {
+              "date": "2026-12-18",
+              "message": "해외 발행사의 공시가 나왔습니다.",
+              "form": "6-K",
+              "url": "https://www.sec.gov/Archives/edgar/data/1655891/000091957426008512/0000919574-26-008512-index.htm",
+              "facts": [],
+              "guidance": "해외 발행사의 공시 유형만으로 매도 판단을 내리기 어렵습니다."
+            },
+            {
+              "date": "2026-12-16",
+              "message": "해외 발행사의 공시가 나왔습니다.",
+              "form": "6-K",
+              "url": "https://www.sec.gov/Archives/edgar/data/1655891/000091957426008490/0000919574-26-008490-index.htm",
+              "facts": [],
+              "guidance": "해외 발행사의 공시 유형만으로 매도 판단을 내리기 어렵습니다."
+            },
+            {
+              "date": "2026-12-01",
+              "message": "해외 발행사의 공시가 나왔습니다.",
+              "form": "6-K",
+              "url": "https://www.sec.gov/Archives/edgar/data/1655891/000091957426008317/0000919574-26-008317-index.htm",
+              "facts": [],
+              "guidance": "해외 발행사의 공시 유형만으로 매도 판단을 내리기 어렵습니다."
+            }
+          ]
         },
-        "VCTR": {
+        "TENB": {
           "status": "watch",
           "details": [
-            "리밸런싱 이후 고점 대비 -19.73%.",
-            "당일 -4.63% · SPY 대비 -3.73%p.",
-            "확인된 공시에서 하락 원인을 특정할 수 없습니다.",
+            "고점 대비 하락률은 집계 대기 중입니다."
+          ],
+          "evidence": [
+            {
+              "date": "2026-11-03",
+              "message": "최신 보고서의 주주 몫 자산(자기자본)이 마이너스입니다.",
+              "form": "10-Q",
+              "url": "https://www.sec.gov/Archives/edgar/data/1660280/000166028026000054/0001660280-26-000054-index.htm",
+              "guidance": "부채 대비 완충 여력이 낮을 수 있습니다. 최근 자금 조달과 부채 만기를 함께 확인할 사안입니다."
+            }
+          ]
+        },
+        "VAC": {
+          "status": "unavailable",
+          "details": [
             "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다.",
-            "최신 보고서의 재무 수치는 일부 또는 전부 확인 불가."
+            "최신 보고서의 재무 수치는 일부 또는 전부 확인 불가.",
+            "고점 대비 하락률은 집계 대기 중입니다."
           ],
           "evidence": []
         },
-        "GEO": {
-          "status": "observe",
+        "CRWD": {
+          "status": "unavailable",
           "details": [
-            "리밸런싱 이후 고점 대비 -6.57%.",
-            "당일 -4.48% · SPY 대비 -3.58%p.",
-            "확인된 공시에서 하락 원인을 특정할 수 없습니다.",
-            "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다."
+            "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다.",
+            "고점 대비 하락률은 집계 대기 중입니다."
           ],
           "evidence": []
+        },
+        "ATEN": {
+          "status": "unavailable",
+          "details": [
+            "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다.",
+            "고점 대비 하락률은 집계 대기 중입니다."
+          ],
+          "evidence": []
+        },
+        "AXGN": {
+          "status": "unavailable",
+          "details": [
+            "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다.",
+            "고점 대비 하락률은 집계 대기 중입니다."
+          ],
+          "evidence": []
+        },
+        "NSIT": {
+          "status": "unavailable",
+          "details": [
+            "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다.",
+            "고점 대비 하락률은 집계 대기 중입니다."
+          ],
+          "evidence": []
+        },
+        "FTNT": {
+          "status": "unavailable",
+          "details": [
+            "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다.",
+            "고점 대비 하락률은 집계 대기 중입니다."
+          ],
+          "evidence": []
+        },
+        "KNTK": {
+          "status": "watch",
+          "details": [
+            "고점 대비 하락률은 집계 대기 중입니다."
+          ],
+          "evidence": [
+            {
+              "date": "2026-11-05",
+              "message": "최신 보고서의 주주 몫 자산(자기자본)이 마이너스입니다.",
+              "form": "10-Q",
+              "url": "https://www.sec.gov/Archives/edgar/data/1692787/000169278726000146/0001692787-26-000146-index.htm",
+              "guidance": "부채 대비 완충 여력이 낮을 수 있습니다. 최근 자금 조달과 부채 만기를 함께 확인할 사안입니다."
+            },
+            {
+              "date": "2026-11-05",
+              "message": "1년 안에 현금화할 자산이 단기부채의 0.64배입니다.",
+              "form": "10-Q",
+              "url": "https://www.sec.gov/Archives/edgar/data/1692787/000169278726000146/0001692787-26-000146-index.htm",
+              "guidance": "가까운 만기에 갚을 돈이 더 많습니다. 현금이 계속 들어오는 사업인지와 신규 차입이 가능한지를 확인할 사안입니다."
+            }
+          ]
+        },
+        "FROG": {
+          "status": "unavailable",
+          "details": [
+            "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다.",
+            "고점 대비 하락률은 집계 대기 중입니다."
+          ],
+          "evidence": []
+        },
+        "CRL": {
+          "status": "unavailable",
+          "details": [
+            "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다.",
+            "고점 대비 하락률은 집계 대기 중입니다."
+          ],
+          "evidence": []
+        },
+        "MGNI": {
+          "status": "unavailable",
+          "details": [
+            "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다.",
+            "고점 대비 하락률은 집계 대기 중입니다."
+          ],
+          "evidence": []
+        },
+        "S": {
+          "status": "unavailable",
+          "details": [
+            "고점 대비 하락률은 집계 대기 중입니다."
+          ],
+          "evidence": [
+            {
+              "date": "2026-12-03",
+              "message": "실적 발표 공시가 나왔습니다.",
+              "form": "8-K",
+              "url": "https://www.sec.gov/Archives/edgar/data/1583708/000158370826000062/0001583708-26-000062-index.htm",
+              "facts": [
+                "첨부 실적 자료에서 자동으로 검증할 수 있는 수치를 확보하지 못했습니다."
+              ],
+              "guidance": "실적 발표만으로 월중 매도로 판단하기는 어렵습니다. 자금 여력과 적자 흐름을 함께 보고, 다음 실적이나 자금 조달 공시에서 보유 근거가 달라지는지 확인하세요."
+            }
+          ]
+        },
+        "SIRI": {
+          "status": "watch",
+          "details": [
+            "고점 대비 하락률은 집계 대기 중입니다."
+          ],
+          "evidence": [
+            {
+              "date": "2026-10-29",
+              "message": "1년 안에 현금화할 자산이 단기부채의 0.32배입니다.",
+              "form": "10-Q",
+              "url": "https://www.sec.gov/Archives/edgar/data/908937/000090893726000028/0000908937-26-000028-index.htm",
+              "guidance": "가까운 만기에 갚을 돈이 더 많습니다. 현금이 계속 들어오는 사업인지와 신규 차입이 가능한지를 확인할 사안입니다."
+            }
+          ]
+        },
+        "SGRY": {
+          "status": "unavailable",
+          "details": [
+            "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다.",
+            "고점 대비 하락률은 집계 대기 중입니다."
+          ],
+          "evidence": []
+        },
+        "RELY": {
+          "status": "unavailable",
+          "details": [
+            "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다.",
+            "고점 대비 하락률은 집계 대기 중입니다."
+          ],
+          "evidence": []
+        },
+        "SLAB": {
+          "status": "unavailable",
+          "details": [
+            "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다.",
+            "고점 대비 하락률은 집계 대기 중입니다."
+          ],
+          "evidence": []
+        },
+        "NET": {
+          "status": "unavailable",
+          "details": [
+            "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다.",
+            "고점 대비 하락률은 집계 대기 중입니다."
+          ],
+          "evidence": []
+        },
+        "AMPL": {
+          "status": "unavailable",
+          "details": [
+            "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다.",
+            "고점 대비 하락률은 집계 대기 중입니다."
+          ],
+          "evidence": []
+        },
+        "NUE": {
+          "status": "unavailable",
+          "details": [
+            "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다.",
+            "고점 대비 하락률은 집계 대기 중입니다."
+          ],
+          "evidence": []
+        },
+        "TRGP": {
+          "status": "watch",
+          "details": [
+            "고점 대비 하락률은 집계 대기 중입니다."
+          ],
+          "evidence": [
+            {
+              "date": "2026-11-05",
+              "message": "1년 안에 현금화할 자산이 단기부채의 0.74배입니다.",
+              "form": "10-Q",
+              "url": "https://www.sec.gov/Archives/edgar/data/1389170/000119312526449541/0001193125-26-449541-index.htm",
+              "guidance": "가까운 만기에 갚을 돈이 더 많습니다. 현금이 계속 들어오는 사업인지와 신규 차입이 가능한지를 확인할 사안입니다."
+            }
+          ]
         },
         "MSGK": {
           "status": "watch",
           "details": [
-            "리밸런싱 이후 고점 대비 -1.71%.",
-            "당일 -0.22% · SPY 대비 +0.68%p.",
-            "공시와 주가 하락의 인과관계는 확인되지 않았습니다."
+            "고점 대비 하락률은 집계 대기 중입니다."
           ],
           "evidence": [
             {
@@ -1251,333 +1168,50 @@
             }
           ]
         },
-        "KYMR": {
-          "status": "watch",
-          "details": [
-            "리밸런싱 이후 고점 대비 -14.98%.",
-            "당일 +0.92% · SPY 대비 +1.82%p.",
-            "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다."
-          ],
-          "evidence": []
-        },
-        "ROIV": {
-          "status": "watch",
-          "details": [
-            "리밸런싱 이후 고점 대비 -9.66%.",
-            "당일 -0.09% · SPY 대비 +0.81%p.",
-            "확인된 공시에서 하락 원인을 특정할 수 없습니다.",
-            "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다."
-          ],
-          "evidence": []
-        },
-        "SAIC": {
-          "status": "watch",
-          "details": [
-            "리밸런싱 이후 고점 대비 -10.14%.",
-            "당일 +1.56% · SPY 대비 +2.46%p."
-          ],
-          "evidence": [
-            {
-              "date": "2026-12-03",
-              "message": "실적 발표 공시가 나왔습니다.",
-              "form": "8-K",
-              "url": "https://www.sec.gov/Archives/edgar/data/1571123/000157112326000154/0001571123-26-000154-index.htm",
-              "facts": [
-                "첨부 실적 자료에서 자동으로 검증할 수 있는 수치를 확보하지 못했습니다."
-              ],
-              "guidance": "실적 발표만으로 월중 매도로 판단하기는 어렵습니다. 자금 여력과 적자 흐름을 함께 보고, 다음 실적이나 자금 조달 공시에서 보유 근거가 달라지는지 확인하세요."
-            }
-          ]
-        },
-        "TBBB": {
+        "VCEL": {
           "status": "unavailable",
           "details": [
-            "리밸런싱 이후 고점 대비 -6.67%.",
-            "당일 -1.16% · SPY 대비 -0.26%p.",
-            "확인된 공시에서 하락 원인을 특정할 수 없습니다.",
             "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다.",
-            "최신 보고서의 재무 수치는 일부 또는 전부 확인 불가."
+            "고점 대비 하락률은 집계 대기 중입니다."
           ],
           "evidence": []
         },
-        "SLAB": {
-          "status": "observe",
+        "EXTR": {
+          "status": "unavailable",
           "details": [
-            "리밸런싱 이후 고점 대비 -1.28%.",
-            "당일 -0.09% · SPY 대비 +0.81%p.",
-            "확인된 공시에서 하락 원인을 특정할 수 없습니다.",
-            "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다."
+            "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다.",
+            "고점 대비 하락률은 집계 대기 중입니다."
           ],
           "evidence": []
         },
-        "CROX": {
+        "CHEF": {
+          "status": "unavailable",
+          "details": [
+            "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다.",
+            "고점 대비 하락률은 집계 대기 중입니다."
+          ],
+          "evidence": []
+        },
+        "ARMK": {
           "status": "watch",
           "details": [
-            "리밸런싱 이후 고점 대비 -16.91%.",
-            "당일 -2.99% · SPY 대비 -2.09%p.",
-            "확인된 공시에서 하락 원인을 특정할 수 없습니다.",
-            "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다."
-          ],
-          "evidence": []
-        },
-        "ANF": {
-          "status": "observe",
-          "details": [
-            "리밸런싱 이후 고점 대비 -4.50%.",
-            "당일 -2.69% · SPY 대비 -1.79%p.",
-            "확인된 공시에서 하락 원인을 특정할 수 없습니다.",
-            "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다."
-          ],
-          "evidence": []
-        },
-        "TGTX": {
-          "status": "watch",
-          "details": [
-            "리밸런싱 이후 고점 대비 -9.44%.",
-            "당일 -1.30% · SPY 대비 -0.40%p.",
-            "확인된 공시에서 하락 원인을 특정할 수 없습니다.",
-            "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다."
-          ],
-          "evidence": []
-        },
-        "AXGN": {
-          "status": "observe",
-          "details": [
-            "리밸런싱 이후 고점 대비 -0.52%.",
-            "당일 +0.73% · SPY 대비 +1.63%p.",
-            "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다."
-          ],
-          "evidence": []
-        },
-        "TGT": {
-          "status": "watch",
-          "details": [
-            "리밸런싱 이후 고점 대비 -11.35%.",
-            "당일 -2.19% · SPY 대비 -1.29%p.",
-            "공시와 주가 하락의 인과관계는 확인되지 않았습니다."
+            "고점 대비 하락률은 집계 대기 중입니다."
           ],
           "evidence": [
             {
-              "date": "2026-11-25",
-              "message": "1년 안에 현금화할 자산이 단기부채의 0.99배입니다.",
-              "form": "10-Q",
-              "url": "https://www.sec.gov/Archives/edgar/data/27419/000002741926000053/0000027419-26-000053-index.htm",
+              "date": "2026-11-24",
+              "message": "1년 안에 현금화할 자산이 단기부채의 1.00배입니다.",
+              "form": "10-K",
+              "url": "https://www.sec.gov/Archives/edgar/data/1584509/000158450926000160/0001584509-26-000160-index.htm",
               "guidance": "가까운 만기에 갚을 돈이 더 많습니다. 현금이 계속 들어오는 사업인지와 신규 차입이 가능한지를 확인할 사안입니다."
             }
           ]
-        },
-        "REPL": {
-          "status": "watch",
-          "details": [
-            "리밸런싱 이후 고점 대비 -15.06%.",
-            "당일 -4.55% · SPY 대비 -3.65%p.",
-            "확인된 공시에서 하락 원인을 특정할 수 없습니다.",
-            "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다.",
-            "최신 보고서의 재무 수치는 일부 또는 전부 확인 불가."
-          ],
-          "evidence": []
-        },
-        "AMRX": {
-          "status": "observe",
-          "details": [
-            "리밸런싱 이후 고점 대비 -5.63%.",
-            "당일 -0.98% · SPY 대비 -0.08%p.",
-            "확인된 공시에서 하락 원인을 특정할 수 없습니다.",
-            "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다."
-          ],
-          "evidence": []
-        },
-        "AMPL": {
-          "status": "observe",
-          "details": [
-            "리밸런싱 이후 고점 대비 -3.84%.",
-            "당일 +1.61% · SPY 대비 +2.51%p.",
-            "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다."
-          ],
-          "evidence": []
-        },
-        "XNCR": {
-          "status": "watch",
-          "details": [
-            "리밸런싱 이후 고점 대비 -19.33%.",
-            "당일 -2.29% · SPY 대비 -1.39%p.",
-            "확인된 공시에서 하락 원인을 특정할 수 없습니다.",
-            "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다."
-          ],
-          "evidence": []
-        },
-        "RPRX": {
-          "status": "unavailable",
-          "details": [
-            "리밸런싱 이후 고점 대비 -7.68%.",
-            "당일 -1.12% · SPY 대비 -0.22%p.",
-            "확인된 공시에서 하락 원인을 특정할 수 없습니다.",
-            "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다.",
-            "최신 보고서의 재무 수치는 일부 또는 전부 확인 불가."
-          ],
-          "evidence": []
-        },
-        "APLE": {
-          "status": "unavailable",
-          "details": [
-            "리밸런싱 이후 고점 대비 -7.28%.",
-            "당일 -0.58% · SPY 대비 +0.32%p.",
-            "확인된 공시에서 하락 원인을 특정할 수 없습니다.",
-            "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다.",
-            "최신 보고서의 재무 수치는 일부 또는 전부 확인 불가."
-          ],
-          "evidence": []
-        },
-        "DRH": {
-          "status": "unavailable",
-          "details": [
-            "리밸런싱 이후 고점 대비 -6.53%.",
-            "당일 -0.91% · SPY 대비 -0.01%p.",
-            "확인된 공시에서 하락 원인을 특정할 수 없습니다.",
-            "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다.",
-            "최신 보고서의 재무 수치는 일부 또는 전부 확인 불가."
-          ],
-          "evidence": []
-        },
-        "R": {
-          "status": "watch",
-          "details": [
-            "리밸런싱 이후 고점 대비 -9.10%.",
-            "당일 -1.10% · SPY 대비 -0.20%p.",
-            "공시와 주가 하락의 인과관계는 확인되지 않았습니다."
-          ],
-          "evidence": [
-            {
-              "date": "2026-10-22",
-              "message": "1년 안에 현금화할 자산이 단기부채의 0.67배입니다.",
-              "form": "10-Q",
-              "url": "https://www.sec.gov/Archives/edgar/data/85961/000162828026066919/0001628280-26-066919-index.htm",
-              "guidance": "가까운 만기에 갚을 돈이 더 많습니다. 현금이 계속 들어오는 사업인지와 신규 차입이 가능한지를 확인할 사안입니다."
-            }
-          ]
-        },
-        "LTH": {
-          "status": "watch",
-          "details": [
-            "리밸런싱 이후 고점 대비 -12.21%.",
-            "당일 -0.84% · SPY 대비 +0.06%p.",
-            "공시와 주가 하락의 인과관계는 확인되지 않았습니다."
-          ],
-          "evidence": [
-            {
-              "date": "2026-10-29",
-              "message": "1년 안에 현금화할 자산이 단기부채의 0.73배입니다.",
-              "form": "10-Q",
-              "url": "https://www.sec.gov/Archives/edgar/data/1869198/000186919826000055/0001869198-26-000055-index.htm",
-              "guidance": "가까운 만기에 갚을 돈이 더 많습니다. 현금이 계속 들어오는 사업인지와 신규 차입이 가능한지를 확인할 사안입니다."
-            }
-          ]
-        },
-        "GCT": {
-          "status": "watch",
-          "details": [
-            "리밸런싱 이후 고점 대비 -13.81%.",
-            "당일 -3.87% · SPY 대비 -2.97%p.",
-            "확인된 공시에서 하락 원인을 특정할 수 없습니다.",
-            "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다."
-          ],
-          "evidence": []
-        },
-        "FROG": {
-          "status": "observe",
-          "details": [
-            "리밸런싱 이후 고점 대비 +0.00%.",
-            "당일 +3.36% · SPY 대비 +4.26%p.",
-            "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다."
-          ],
-          "evidence": []
-        },
-        "BRZE": {
-          "status": "observe",
-          "details": [
-            "리밸런싱 이후 고점 대비 -0.11%.",
-            "당일 +0.00% · SPY 대비 +0.90%p."
-          ],
-          "evidence": [
-            {
-              "date": "2026-12-08",
-              "message": "실적 발표 공시가 나왔습니다.",
-              "form": "8-K",
-              "url": "https://www.sec.gov/Archives/edgar/data/1676238/000167623826000047/0001676238-26-000047-index.htm",
-              "facts": [
-                "첨부 실적 자료에서 자동으로 검증할 수 있는 수치를 확보하지 못했습니다."
-              ],
-              "guidance": "실적 발표만으로 월중 매도로 판단하기는 어렵습니다. 자금 여력과 적자 흐름을 함께 보고, 다음 실적이나 자금 조달 공시에서 보유 근거가 달라지는지 확인하세요."
-            }
-          ]
-        },
-        "S": {
-          "status": "observe",
-          "details": [
-            "리밸런싱 이후 고점 대비 +0.00%.",
-            "당일 +7.74% · SPY 대비 +8.64%p."
-          ],
-          "evidence": [
-            {
-              "date": "2026-12-03",
-              "message": "실적 발표 공시가 나왔습니다.",
-              "form": "8-K",
-              "url": "https://www.sec.gov/Archives/edgar/data/1583708/000158370826000062/0001583708-26-000062-index.htm",
-              "facts": [
-                "첨부 실적 자료에서 자동으로 검증할 수 있는 수치를 확보하지 못했습니다."
-              ],
-              "guidance": "실적 발표만으로 월중 매도로 판단하기는 어렵습니다. 자금 여력과 적자 흐름을 함께 보고, 다음 실적이나 자금 조달 공시에서 보유 근거가 달라지는지 확인하세요."
-            }
-          ]
-        },
-        "HST": {
-          "status": "unavailable",
-          "details": [
-            "리밸런싱 이후 고점 대비 -7.18%.",
-            "당일 -1.15% · SPY 대비 -0.25%p.",
-            "확인된 공시에서 하락 원인을 특정할 수 없습니다.",
-            "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다.",
-            "최신 보고서의 재무 수치는 일부 또는 전부 확인 불가."
-          ],
-          "evidence": []
-        },
-        "TTC": {
-          "status": "watch",
-          "details": [
-            "리밸런싱 이후 고점 대비 -16.20%.",
-            "당일 -1.45% · SPY 대비 -0.55%p.",
-            "공시와 주가 하락의 인과관계는 확인되지 않았습니다."
-          ],
-          "evidence": [
-            {
-              "date": "2026-12-16",
-              "message": "실적 발표 공시가 나왔습니다.",
-              "form": "8-K",
-              "url": "https://www.sec.gov/Archives/edgar/data/737758/000073775826000064/0000737758-26-000064-index.htm",
-              "facts": [
-                "첨부 실적 자료에서 자동으로 검증할 수 있는 수치를 확보하지 못했습니다."
-              ],
-              "guidance": "실적 발표만으로 월중 매도로 판단하기는 어렵습니다. 자금 여력과 적자 흐름을 함께 보고, 다음 실적이나 자금 조달 공시에서 보유 근거가 달라지는지 확인하세요."
-            }
-          ]
-        },
-        "LGND": {
-          "status": "watch",
-          "details": [
-            "리밸런싱 이후 고점 대비 -9.34%.",
-            "당일 -0.74% · SPY 대비 +0.16%p.",
-            "확인된 공시에서 하락 원인을 특정할 수 없습니다.",
-            "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다."
-          ],
-          "evidence": []
         },
         "ZIM": {
           "status": "unavailable",
           "details": [
-            "리밸런싱 이후 고점 대비 -0.53%.",
-            "당일 -0.53% · SPY 대비 +0.37%p.",
-            "공시와 주가 하락의 인과관계는 확인되지 않았습니다.",
-            "최신 보고서의 재무 수치는 일부 또는 전부 확인 불가."
+            "최신 보고서의 재무 수치는 일부 또는 전부 확인 불가.",
+            "고점 대비 하락률은 집계 대기 중입니다."
           ],
           "evidence": [
             {
@@ -1595,153 +1229,112 @@
               "url": "https://www.sec.gov/Archives/edgar/data/1654126/000117891326005456/0001178913-26-005456-index.htm",
               "facts": [],
               "guidance": "해외 발행사의 공시 유형만으로 매도 판단을 내리기 어렵습니다."
-            },
-            {
-              "date": "2026-11-30",
-              "message": "해외 발행사의 공시가 나왔습니다.",
-              "form": "6-K",
-              "url": "https://www.sec.gov/Archives/edgar/data/1654126/000117891326005422/0001178913-26-005422-index.htm",
-              "facts": [],
-              "guidance": "해외 발행사의 공시 유형만으로 매도 판단을 내리기 어렵습니다."
             }
           ]
         },
-        "PRAX": {
-          "status": "watch",
+        "HUM": {
+          "status": "unavailable",
           "details": [
-            "리밸런싱 이후 고점 대비 -17.58%.",
-            "당일 +1.96% · SPY 대비 +2.86%p.",
-            "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다."
+            "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다.",
+            "고점 대비 하락률은 집계 대기 중입니다."
           ],
           "evidence": []
         },
-        "EWTX": {
-          "status": "watch",
+        "NTSK": {
+          "status": "unavailable",
           "details": [
-            "리밸런싱 이후 고점 대비 -16.92%.",
-            "당일 -2.45% · SPY 대비 -1.55%p.",
-            "확인된 공시에서 하락 원인을 특정할 수 없습니다.",
-            "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다."
-          ],
-          "evidence": []
-        },
-        "VRNS": {
-          "status": "review",
-          "details": [
-            "고점 대비 하락률은 확인 불가입니다."
+            "고점 대비 하락률은 집계 대기 중입니다."
           ],
           "evidence": [
             {
-              "date": "2026-12-30",
-              "message": "빚을 앞당겨 갚아야 하거나 상환 부담이 커질 수 있는 사건을 공시했습니다.",
+              "date": "2026-12-02",
+              "message": "실적 발표 공시가 나왔습니다.",
               "form": "8-K",
-              "url": "https://www.sec.gov/Archives/edgar/data/1361113/000121390026134057/0001213900-26-134057-index.htm",
-              "facts": [],
-              "guidance": "빚을 예정대로 갚을 수 있는지가 중요합니다. 채권자 합의나 자금 확보가 확인되지 않으면 월말 전 비중 축소를 검토할 근거입니다."
-            },
-            {
-              "date": "2026-12-28",
-              "message": "거래소가 상장 종료 관련 Form 25를 제출했습니다.",
-              "form": "25-NSE",
-              "url": "https://www.sec.gov/Archives/edgar/data/1361113/000135445726001222/0001354457-26-001222-index.htm",
+              "url": "https://www.sec.gov/Archives/edgar/data/2063196/000119312526485197/0001193125-26-485197-index.htm",
               "facts": [
-                "거래소 상장 또는 등록을 종료하기 위한 Form 25가 접수됐습니다."
+                "첨부 실적 자료에서 자동으로 검증할 수 있는 수치를 확보하지 못했습니다."
               ],
-              "guidance": "다른 거래소로 이전하는 경우도 있습니다. 보유 중이면 기존 거래소에서 언제까지 매도할 수 있는지와 이전 거래소에서 거래할 수 있는지를 먼저 확인하세요."
-            },
-            {
-              "date": "2026-12-30",
-              "message": "거래소 상장 요건 미충족 또는 상장폐지 관련 공시가 나왔습니다.",
-              "form": "8-K",
-              "url": "https://www.sec.gov/Archives/edgar/data/1361113/000121390026134057/0001213900-26-134057-index.htm",
-              "facts": [
-                "공시 본문에서 실제 거래 정지·폐지 날짜를 확정할 수 없습니다."
-              ],
-              "guidance": "개선 기한이나 거래소 후속 결정이 핵심입니다. 통지만으로 즉시 매도하기보다 거래 정지 일정이나 상장 요건 회복 여부를 우선 확인하세요."
+              "guidance": "실적 발표만으로 월중 매도로 판단하기는 어렵습니다. 자금 여력과 적자 흐름을 함께 보고, 다음 실적이나 자금 조달 공시에서 보유 근거가 달라지는지 확인하세요."
             }
           ]
         },
-        "BEN": {
+        "APPN": {
           "status": "watch",
           "details": [
-            "리밸런싱 이후 고점 대비 -12.14%.",
-            "당일 -2.29% · SPY 대비 -1.39%p.",
-            "확인된 공시에서 하락 원인을 특정할 수 없습니다.",
+            "고점 대비 하락률은 집계 대기 중입니다."
+          ],
+          "evidence": [
+            {
+              "date": "2026-11-05",
+              "message": "최신 보고서의 주주 몫 자산(자기자본)이 마이너스입니다.",
+              "form": "10-Q",
+              "url": "https://www.sec.gov/Archives/edgar/data/1441683/000144168326000061/0001441683-26-000061-index.htm",
+              "guidance": "부채 대비 완충 여력이 낮을 수 있습니다. 최근 자금 조달과 부채 만기를 함께 확인할 사안입니다."
+            },
+            {
+              "date": "2026-11-05",
+              "message": "1년 안에 현금화할 자산이 단기부채의 0.92배입니다.",
+              "form": "10-Q",
+              "url": "https://www.sec.gov/Archives/edgar/data/1441683/000144168326000061/0001441683-26-000061-index.htm",
+              "guidance": "가까운 만기에 갚을 돈이 더 많습니다. 현금이 계속 들어오는 사업인지와 신규 차입이 가능한지를 확인할 사안입니다."
+            }
+          ]
+        },
+        "QLYS": {
+          "status": "unavailable",
+          "details": [
             "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다.",
-            "최신 보고서의 재무 수치는 일부 또는 전부 확인 불가."
+            "고점 대비 하락률은 집계 대기 중입니다."
+          ],
+          "evidence": []
+        },
+        "DGX": {
+          "status": "unavailable",
+          "details": [
+            "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다.",
+            "고점 대비 하락률은 집계 대기 중입니다."
+          ],
+          "evidence": []
+        },
+        "ANF": {
+          "status": "unavailable",
+          "details": [
+            "최근 30일 공시에서 점검 대상 위험 항목이 확인되지 않았습니다.",
+            "고점 대비 하락률은 집계 대기 중입니다."
           ],
           "evidence": []
         }
       }
     },
-    "risk_screen": {
-      "status": "passed",
-      "candidate_pool_size": 50,
-      "screened_count": 13,
-      "selected_count": 10,
-      "excluded": [
-        {
-          "ticker": "KOD",
-          "reasons": [
-            "price_severe"
-          ]
-        },
-        {
-          "ticker": "ETON",
-          "reasons": [
-            "price_severe"
-          ]
-        },
-        {
-          "ticker": "CBRL",
-          "reasons": [
-            "price_severe"
-          ]
-        }
-      ],
-      "accepted_warnings": [
-        {
-          "ticker": "SYRE",
-          "company_status": "watch",
-          "price_status": "warning"
-        },
-        {
-          "ticker": "LIND",
-          "company_status": "watch",
-          "price_status": "normal"
-        },
-        {
-          "ticker": "FIGS",
-          "company_status": "watch",
-          "price_status": "warning"
-        }
-      ]
+    "emergency_review": {
+      "reference_date": "2026-12-31",
+      "items": {}
     }
   },
   "monthly_ranking_quality": {
-    "reference_date": "2026-11-30",
-    "total_count": 5535,
-    "missing_count": 433,
-    "eligible_count": 284,
+    "reference_date": "2026-12-31",
+    "total_count": 5529,
+    "missing_count": 516,
+    "eligible_count": 194,
     "min_coverage_pct": 75,
     "status": "published"
   },
-  "sector_reference_date": "2026-12-30",
+  "sector_reference_date": "2026-12-31",
   "sector_performance": [
     {
       "symbol": "XLB",
       "sector": "소재",
-      "change_pct": -1.7
+      "change_pct": -0.43
     },
     {
       "symbol": "XLC",
       "sector": "커뮤니케이션 서비스",
-      "change_pct": -1.31
+      "change_pct": -0.51
     },
     {
       "symbol": "XLE",
       "sector": "에너지",
-      "change_pct": -0.7
+      "change_pct": 0.11
     },
     {
       "symbol": "XLF",
@@ -1751,59 +1344,57 @@
     {
       "symbol": "XLI",
       "sector": "산업재",
-      "change_pct": -0.73
+      "change_pct": -1.49
     },
     {
       "symbol": "XLK",
       "sector": "정보기술",
-      "change_pct": -0.63
+      "change_pct": -1.37
     },
     {
       "symbol": "XLP",
       "sector": "필수소비재",
-      "change_pct": -1.28
+      "change_pct": -0.25
     },
     {
       "symbol": "XLRE",
       "sector": "부동산",
-      "change_pct": -1.29
+      "change_pct": -1.33
     },
     {
       "symbol": "XLU",
       "sector": "유틸리티",
-      "change_pct": -1.35
+      "change_pct": -0.88
     },
     {
       "symbol": "XLV",
       "sector": "헬스케어",
-      "change_pct": -0.56
+      "change_pct": -0.58
     },
     {
       "symbol": "XLY",
       "sector": "임의소비재",
-      "change_pct": -0.62
+      "change_pct": -0.72
     }
   ],
   "stock_sectors": {
-    "SYRE": "XLV",
+    "SLGL": "XLV",
+    "ECO": "XLI",
     "LIND": "XLY",
+    "BB": "XLK",
+    "FRO": "XLE",
+    "XERS": "XLV",
+    "INSW": "XLE",
+    "PRCH": "XLF",
+    "OKTA": "XLK",
+    "HNGE": "XLV",
+    "SYRE": "XLV",
     "SLN": "XLV",
     "GKOS": "XLV",
     "KNSA": "XLV",
     "FIGS": "XLY",
     "SN": "XLY",
-    "PRCH": "XLF",
     "RXO": "XLI",
-    "LFST": "XLV",
-    "AXTI": "XLK",
-    "MRNA": "XLV",
-    "TXG": "XLV",
-    "ERAS": "XLV",
-    "MXL": "XLK",
-    "TWST": "XLV",
-    "KOD": "XLV",
-    "LITE": "XLK",
-    "MU": "XLK",
-    "CDNA": "XLV"
+    "LFST": "XLV"
   }
 }
