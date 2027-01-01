@@ -33,7 +33,7 @@ export default function Momentum() {
   return <section className="momentum-panel">
     <TabHeader
       title="급등 모멘텀"
-      description="완료된 미국장 종가 신호로 다음 거래일 후보를 미리 추립니다."
+      description="실적 성장 모멘텀 · 완료된 미국장 종가 신호로 다음 거래일 후보를 미리 추립니다."
       details={[
         { label: "기준 미국장", date: snapshot?.data_date, note: failedScan ? "조회 시도 기준" : "일일 점검 종가" },
         { label: "데이터 갱신 (한국 시간)", timestamp: failedScan ? undefined : snapshot?.generated_at,

@@ -85,7 +85,7 @@ def _candidate(member, row, signal_date):
     }
 
 
-def build_one_day_watchlist(prices, members, reference, *, price_errors=False):
+def build_one_day_watchlist(prices, members, reference, *, price_errors=False, max_candidates=MAX_CANDIDATES):
     """Select prior-close breakouts for the next US session."""
     result = {
         "version": RULE_VERSION,
@@ -124,7 +124,8 @@ def build_one_day_watchlist(prices, members, reference, *, price_errors=False):
         if _qualifies(row):
             result["setups"].append(_candidate(member, row, reference))
     result["setups"].sort(key=lambda item: (-item["rvol"], -item["dollar_volume20"], item["ticker"]))
-    result["setups"] = result["setups"][:MAX_CANDIDATES]
+    if max_candidates is not None:
+        result["setups"] = result["setups"][:max_candidates]
     if result["checked"]:
         result["status"] = "degraded" if result["missing"] or price_errors else "success"
     return result

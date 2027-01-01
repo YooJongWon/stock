@@ -5,7 +5,8 @@ import json
 from pathlib import Path
 
 from market_calendar import latest_completed_session
-from momentum.one_day import RULE_VERSION, build_one_day_watchlist, run_one_day_backtest
+from momentum.one_day import run_one_day_backtest
+from momentum.earnings_growth import RULE_VERSION, STRATEGY, build_earnings_growth_watchlist
 from momentum.company_risk import RISK_VERSION, enrich_watchlist
 from momentum.data import US_EXCHANGES, US_UNIVERSE_SCOPE, collect, current_us_universe, write_json
 
@@ -33,6 +34,7 @@ def main():
                 and current.get('data_date') == str(reference)
                 and current.get('universe_scope', {}).get('id') == US_UNIVERSE_SCOPE
                 and watchlist.get('version') == RULE_VERSION
+                and watchlist.get('strategy') == STRATEGY
                 and watchlist.get('risk_version') == RISK_VERSION
                 and watchlist.get('status') in ('success', 'degraded')
                 and not args.backtest_one_day):
@@ -42,11 +44,11 @@ def main():
     members = current_us_universe()
     listing_checked_at = datetime.now(timezone.utc).isoformat()
     prices, errors = collect(members, reference, args.cache)
-    watchlist = build_one_day_watchlist(prices, members, reference, price_errors=bool(errors))
+    watchlist = build_earnings_growth_watchlist(prices, members, reference, price_errors=bool(errors))
     enrich_watchlist(watchlist, reference, datetime.now(timezone.utc))
     watchlist['risk_version'] = RISK_VERSION
     if watchlist['status'] == 'unavailable':
-        errors.insert(0, {'error': '1일 돌파 스크리너에 필요한 기준일 가격 또는 연속 거래일 이력 미확인'})
+        errors.insert(0, {'error': '실적 성장 스크리너에 필요한 기준일 가격 또는 SEC 공시 확인 불가'})
     if args.backtest_one_day:
         report = run_one_day_backtest(prices, members, reference)
         write_json(args.backtest_output, report)
