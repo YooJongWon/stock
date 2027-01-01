@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "data_date": "2026-12-31",
-  "generated_at": "2026-12-31T22:23:38.306039+00:00",
+  "generated_at": "2027-01-01T04:18:02.144283+00:00",
   "status": "degraded",
   "universe_count": 5385,
   "universe_scope": {
@@ -17,74 +17,27 @@
       "NYSE": 1932,
       "NYSE American": 248
     },
-    "listing_checked_at": "2026-12-31T22:21:12.673091+00:00"
+    "listing_checked_at": "2027-01-01T04:15:44.490476+00:00"
   },
   "scan_complete": true,
   "bollinger": {
-    "version": 1,
+    "version": 2,
     "status": "degraded",
-    "checked": 4145,
-    "missing": 1240,
+    "checked": 4193,
+    "missing": 1192,
     "universe": 5385,
-    "setups": [
-      {
-        "ticker": "HBM",
-        "name": "Hudbay Minerals Inc. Ordinary Shares (Canada)",
-        "exchange": "NYSE",
-        "signal_date": "2026-12-31",
-        "close": 20.440000534057617,
-        "prior_high20": 20.260000228881836,
-        "breakout_pct": 0.008884516443350199,
-        "rvol": 2.849623281382319,
-        "close_location": 0.8483212789023187,
-        "dollar_volume20": 78020277.83139487,
-        "sma50": 19.872200050354003,
-        "atr14": 0.8993676579309886,
-        "reference_stop": 19.54063287612663,
-        "reference_target": 21.7890520209541,
-        "stop_atr": 1.0,
-        "target_r": 1.5,
-        "company_risk": {
-          "blocked": false,
-          "blocking_reason": null,
-          "alerts": [],
-          "market_cap": null,
-          "filings_checked": true,
-          "fundamentals_checked": false,
-          "earnings": null
-        }
-      },
-      {
-        "ticker": "WEN",
-        "name": "Wendy's Company (The) - Common Stock",
-        "exchange": "NASDAQ",
-        "signal_date": "2026-12-31",
-        "close": 10.199999809265137,
-        "prior_high20": 9.9399995803833,
-        "breakout_pct": 0.026156965780456343,
-        "rvol": 1.512609016524948,
-        "close_location": 0.8395508970582609,
-        "dollar_volume20": 60798250.20798683,
-        "sma50": 8.61879994392395,
-        "atr14": 0.31949035050651353,
-        "reference_stop": 9.880509458758624,
-        "reference_target": 10.679235335024908,
-        "stop_atr": 1.0,
-        "target_r": 1.5,
-        "company_risk": {
-          "blocked": false,
-          "blocking_reason": null,
-          "alerts": [],
-          "market_cap": 1950677533.3233118,
-          "filings_checked": true,
-          "fundamentals_checked": true,
-          "earnings": null
-        }
-      }
-    ],
-    "risk_checked_at": "2026-12-31T22:23:37.020960+00:00",
-    "halts_checked": true,
-    "excluded": [],
+    "setups": [],
+    "strategy": "earnings_growth",
+    "growth_stats": {
+      "chart_candidates": 2,
+      "checked": 2,
+      "missing": 0,
+      "earnings_events": 0,
+      "growth_known": 0,
+      "qualified": 0
+    },
+    "entry_session": "2027-01-04",
+    "exit_session": "2027-01-08",
     "risk_version": 1
   },
   "diagnostics": [
@@ -225,10 +178,6 @@
       "error": "too many missing OHLCV values"
     },
     {
-      "ticker": "AGM-A",
-      "error": "stale price: 2026-12-30, expected 2026-12-31"
-    },
-    {
       "ticker": "AGMB",
       "error": "too many missing OHLCV values"
     },
@@ -305,16 +254,8 @@
       "error": "stock split in price history; excluded from scan"
     },
     {
-      "ticker": "AKO-B",
-      "error": "stale price: 2026-12-30, expected 2026-12-31"
-    },
-    {
       "ticker": "AKTS",
       "error": "too many missing OHLCV values"
-    },
-    {
-      "ticker": "ALF",
-      "error": "stale price: 2026-12-30, expected 2026-12-31"
     },
     {
       "ticker": "ALH",
@@ -945,10 +886,6 @@
       "error": "stock split in price history; excluded from scan"
     },
     {
-      "ticker": "CAPN",
-      "error": "stale price: 2026-12-30, expected 2026-12-31"
-    },
-    {
       "ticker": "CAPS",
       "error": "stock split in price history; excluded from scan"
     },
@@ -979,10 +916,6 @@
     {
       "ticker": "CBSH",
       "error": "stock split in price history; excluded from scan"
-    },
-    {
-      "ticker": "CCAQ",
-      "error": "stale price: 2026-12-30, expected 2026-12-31"
     },
     {
       "ticker": "CCCT",
@@ -1055,10 +988,6 @@
     {
       "ticker": "CHAI",
       "error": "stock split in price history; excluded from scan"
-    },
-    {
-      "ticker": "CHAR",
-      "error": "stale price: 2026-12-30, expected 2026-12-31"
     },
     {
       "ticker": "CHEC",
@@ -1143,10 +1072,6 @@
     {
       "ticker": "CMND",
       "error": "stock split in price history; excluded from scan"
-    },
-    {
-      "ticker": "CNEY",
-      "error": "stale price: 2026-12-30, expected 2026-12-31"
     },
     {
       "ticker": "CNSP",
@@ -1239,10 +1164,6 @@
     {
       "ticker": "CTY",
       "error": "too many missing OHLCV values"
-    },
-    {
-      "ticker": "CUB",
-      "error": "stale price: 2026-12-30, expected 2026-12-31"
     },
     {
       "ticker": "CUE",
@@ -1389,10 +1310,6 @@
       "error": "stock split in price history; excluded from scan"
     },
     {
-      "ticker": "DTSQ",
-      "error": "stale price: 2026-12-30, expected 2026-12-31"
-    },
-    {
       "ticker": "DUO",
       "error": "stock split in price history; excluded from scan"
     },
@@ -1433,10 +1350,6 @@
       "error": "too many missing OHLCV values"
     },
     {
-      "ticker": "EGHA",
-      "error": "stale price: 2026-12-30, expected 2026-12-31"
-    },
-    {
       "ticker": "EHGO",
       "error": "stock split in price history; excluded from scan"
     },
@@ -1459,10 +1372,6 @@
     {
       "ticker": "ELE",
       "error": "stock split in price history; excluded from scan"
-    },
-    {
-      "ticker": "ELLO",
-      "error": "stale price: 2026-12-30, expected 2026-12-31"
     },
     {
       "ticker": "ELMT",
@@ -1565,10 +1474,6 @@
       "error": "stock split in price history; excluded from scan"
     },
     {
-      "ticker": "EURK",
-      "error": "stale price: 2026-12-30, expected 2026-12-31"
-    },
-    {
       "ticker": "EVAC",
       "error": "too many missing OHLCV values"
     },
@@ -1591,10 +1496,6 @@
     {
       "ticker": "EZGO",
       "error": "stock split in price history; excluded from scan"
-    },
-    {
-      "ticker": "FACT",
-      "error": "stale price: 2026-12-30, expected 2026-12-31"
     },
     {
       "ticker": "FBDT",
@@ -1781,10 +1682,6 @@
       "error": "too many missing OHLCV values"
     },
     {
-      "ticker": "FSHP",
-      "error": "stale price: 2026-12-30, expected 2026-12-31"
-    },
-    {
       "ticker": "FTFT",
       "error": "stock split in price history; excluded from scan"
     },
@@ -1845,10 +1742,6 @@
       "error": "stock split in price history; excluded from scan"
     },
     {
-      "ticker": "GDEV",
-      "error": "stale price: 2026-12-30, expected 2026-12-31"
-    },
-    {
       "ticker": "GDHG",
       "error": "stock split in price history; excluded from scan"
     },
@@ -1895,18 +1788,6 @@
     {
       "ticker": "GIXI",
       "error": "too many missing OHLCV values"
-    },
-    {
-      "ticker": "GJH",
-      "error": "stale price: 2026-12-30, expected 2026-12-31"
-    },
-    {
-      "ticker": "GJP",
-      "error": "stale price: 2026-12-30, expected 2026-12-31"
-    },
-    {
-      "ticker": "GJR",
-      "error": "stale price: 2026-12-30, expected 2026-12-31"
     },
     {
       "ticker": "GLE",
@@ -1985,10 +1866,6 @@
       "error": "too many missing OHLCV values"
     },
     {
-      "ticker": "GPAT",
-      "error": "stale price: 2026-12-30, expected 2026-12-31"
-    },
-    {
       "ticker": "GPUS",
       "error": "stock split in price history; excluded from scan"
     },
@@ -2023,10 +1900,6 @@
     {
       "ticker": "GTBP",
       "error": "stock split in price history; excluded from scan"
-    },
-    {
-      "ticker": "GTERA",
-      "error": "stale price: 2026-12-30, expected 2026-12-31"
     },
     {
       "ticker": "GUAC",
@@ -2083,10 +1956,6 @@
     {
       "ticker": "HCAI",
       "error": "stock split in price history; excluded from scan"
-    },
-    {
-      "ticker": "HCHL",
-      "error": "stale price: 2026-12-30, expected 2026-12-31"
     },
     {
       "ticker": "HCIC",
@@ -2325,10 +2194,6 @@
       "error": "too many missing OHLCV values"
     },
     {
-      "ticker": "IOR",
-      "error": "stale price: 2026-12-30, expected 2026-12-31"
-    },
-    {
       "ticker": "IOTR",
       "error": "stock split in price history; excluded from scan"
     },
@@ -2493,20 +2358,12 @@
       "error": "too many missing OHLCV values"
     },
     {
-      "ticker": "KCHV",
-      "error": "stale price: 2026-12-30, expected 2026-12-31"
-    },
-    {
       "ticker": "KDK",
       "error": "too many missing OHLCV values"
     },
     {
       "ticker": "KEYY",
       "error": "too many missing OHLCV values"
-    },
-    {
-      "ticker": "KFII",
-      "error": "stale price: 2026-12-30, expected 2026-12-31"
     },
     {
       "ticker": "KIDZ",
@@ -2527,10 +2384,6 @@
     {
       "ticker": "KLRA",
       "error": "too many missing OHLCV values"
-    },
-    {
-      "ticker": "KMRK",
-      "error": "stale price: 2026-12-30, expected 2026-12-31"
     },
     {
       "ticker": "KNDI",
@@ -2591,10 +2444,6 @@
     {
       "ticker": "LBRX",
       "error": "too many missing OHLCV values"
-    },
-    {
-      "ticker": "LCCC",
-      "error": "stale price: 2026-12-30, expected 2026-12-31"
     },
     {
       "ticker": "LCID",
@@ -2717,14 +2566,6 @@
       "error": "too many missing OHLCV values"
     },
     {
-      "ticker": "LPAA",
-      "error": "stale price: 2026-12-30, expected 2026-12-31"
-    },
-    {
-      "ticker": "LPBB",
-      "error": "stale price: 2026-12-30, expected 2026-12-31"
-    },
-    {
       "ticker": "LPCV",
       "error": "too many missing OHLCV values"
     },
@@ -2743,10 +2584,6 @@
     {
       "ticker": "LTGR",
       "error": "too many missing OHLCV values"
-    },
-    {
-      "ticker": "LUD",
-      "error": "stale price: 2026-12-30, expected 2026-12-31"
     },
     {
       "ticker": "LVLU",
@@ -2949,10 +2786,6 @@
       "error": "stock split in price history; excluded from scan"
     },
     {
-      "ticker": "MOG-B",
-      "error": "stale price: 2026-12-30, expected 2026-12-31"
-    },
-    {
       "ticker": "MOVE",
       "error": "stock split in price history; excluded from scan"
     },
@@ -3101,10 +2934,6 @@
       "error": "stock split in price history; excluded from scan"
     },
     {
-      "ticker": "NCTY",
-      "error": "stale price: 2026-12-30, expected 2026-12-31"
-    },
-    {
       "ticker": "NDLS",
       "error": "stock split in price history; excluded from scan"
     },
@@ -3155,10 +2984,6 @@
     {
       "ticker": "NMTC",
       "error": "stock split in price history; excluded from scan"
-    },
-    {
-      "ticker": "NOEM",
-      "error": "stale price: 2026-12-30, expected 2026-12-31"
     },
     {
       "ticker": "NOMA",
@@ -3493,10 +3318,6 @@
       "error": "stock split in price history; excluded from scan"
     },
     {
-      "ticker": "PGAC",
-      "error": "stale price: 2026-12-30, expected 2026-12-31"
-    },
-    {
       "ticker": "PICS",
       "error": "too many missing OHLCV values"
     },
@@ -3545,10 +3366,6 @@
       "error": "stock split in price history; excluded from scan"
     },
     {
-      "ticker": "PMTR",
-      "error": "stale price: 2026-12-30, expected 2026-12-31"
-    },
-    {
       "ticker": "PN",
       "error": "stock split in price history; excluded from scan"
     },
@@ -3559,10 +3376,6 @@
     {
       "ticker": "POAS",
       "error": "stock split in price history; excluded from scan"
-    },
-    {
-      "ticker": "POLE",
-      "error": "stale price: 2026-12-30, expected 2026-12-31"
     },
     {
       "ticker": "POM",
@@ -3721,10 +3534,6 @@
       "error": "too many missing OHLCV values"
     },
     {
-      "ticker": "QSEA",
-      "error": "stale price: 2026-12-30, expected 2026-12-31"
-    },
-    {
       "ticker": "QSPC",
       "error": "too many missing OHLCV values"
     },
@@ -3781,10 +3590,6 @@
       "error": "stock split in price history; excluded from scan"
     },
     {
-      "ticker": "RDIB",
-      "error": "stale price: 2026-12-30, expected 2026-12-31"
-    },
-    {
       "ticker": "REA",
       "error": "too many missing OHLCV values"
     },
@@ -3821,10 +3626,6 @@
       "error": "stock split in price history; excluded from scan"
     },
     {
-      "ticker": "RFAI",
-      "error": "stale price: 2026-12-30, expected 2026-12-31"
-    },
-    {
       "ticker": "RFAM",
       "error": "too many missing OHLCV values"
     },
@@ -3835,10 +3636,6 @@
     {
       "ticker": "RGR",
       "error": "stock split in price history; excluded from scan"
-    },
-    {
-      "ticker": "RIBB",
-      "error": "stale price: 2026-12-30, expected 2026-12-31"
     },
     {
       "ticker": "RIME",
@@ -4182,7 +3979,7 @@
     },
     {
       "ticker": "SNTI",
-      "error": "stock split in price history; excluded from scan"
+      "error": "too many missing OHLCV values"
     },
     {
       "ticker": "SOAR",
@@ -4206,11 +4003,7 @@
     },
     {
       "ticker": "SOS",
-      "error": "stock split in price history; excluded from scan"
-    },
-    {
-      "ticker": "SOUL",
-      "error": "stale price: 2026-12-30, expected 2026-12-31"
+      "error": "too many missing OHLCV values"
     },
     {
       "ticker": "SOWG",
@@ -4317,10 +4110,6 @@
       "error": "nonpositive price"
     },
     {
-      "ticker": "SVCC",
-      "error": "stale price: 2026-12-30, expected 2026-12-31"
-    },
-    {
       "ticker": "SVIV",
       "error": "too many missing OHLCV values"
     },
@@ -4347,10 +4136,6 @@
     {
       "ticker": "TANH",
       "error": "stock split in price history; excluded from scan"
-    },
-    {
-      "ticker": "TAVI",
-      "error": "stale price: 2026-12-30, expected 2026-12-31"
     },
     {
       "ticker": "TBCV",
@@ -4525,10 +4310,6 @@
       "error": "too many missing OHLCV values"
     },
     {
-      "ticker": "TVAI",
-      "error": "stale price: 2026-12-30, expected 2026-12-31"
-    },
-    {
       "ticker": "TVGN",
       "error": "stock split in price history; excluded from scan"
     },
@@ -4543,10 +4324,6 @@
     {
       "ticker": "UCAR",
       "error": "stock split in price history; excluded from scan"
-    },
-    {
-      "ticker": "UCFI",
-      "error": "stale price: 2026-12-30, expected 2026-12-31"
     },
     {
       "ticker": "UFG",
@@ -4579,10 +4356,6 @@
     {
       "ticker": "UTF",
       "error": "stock split in price history; excluded from scan"
-    },
-    {
-      "ticker": "UYSC",
-      "error": "stale price: 2026-12-30, expected 2026-12-31"
     },
     {
       "ticker": "UZX",
@@ -4661,10 +4434,6 @@
       "error": "stock split in price history; excluded from scan"
     },
     {
-      "ticker": "VLOS",
-      "error": "stale price: 2026-12-30, expected 2026-12-31"
-    },
-    {
       "ticker": "VMAR",
       "error": "stock split in price history; excluded from scan"
     },
@@ -4737,10 +4506,6 @@
       "error": "too many missing OHLCV values"
     },
     {
-      "ticker": "WENN",
-      "error": "stale price: 2026-12-30, expected 2026-12-31"
-    },
-    {
       "ticker": "WETO",
       "error": "stock split in price history; excluded from scan"
     },
@@ -4811,10 +4576,6 @@
     {
       "ticker": "WSHP",
       "error": "too many missing OHLCV values"
-    },
-    {
-      "ticker": "WSO-B",
-      "error": "stale price: 2026-12-30, expected 2026-12-31"
     },
     {
       "ticker": "WSTN",
@@ -4938,7 +4699,7 @@
     },
     {
       "ticker": "YFOR",
-      "error": "stock split in price history; excluded from scan"
+      "error": "too many missing OHLCV values"
     },
     {
       "ticker": "YHC",
@@ -5014,7 +4775,7 @@
     },
     {
       "ticker": "ZTG",
-      "error": "too many missing OHLCV values"
+      "error": "stock split in price history; excluded from scan"
     },
     {
       "ticker": "ZYMX",
