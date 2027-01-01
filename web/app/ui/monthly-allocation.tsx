@@ -3,6 +3,7 @@
 import { useEffect, useEffectEvent, useState } from "react";
 import {
   allocationBalance, estimateRebalance, emergencyReviewTickers, MONTHLY_WEIGHT, MONTHLY_CASH_WEIGHT,
+  adjustedCapitalCents, usdAdjustmentCents,
   type AllocationQuote, type AllocationSettings,
 } from "@/lib/monthly-allocation";
 import type { TossSnapshot } from "@/lib/toss";
@@ -19,6 +20,7 @@ const format = (cents: number) => dollars.format(cents / 100);
 export default function MonthlyAllocationPanel({ ranking }: { ranking: Ranking | null | undefined }) {
   const [settings, setSettings] = useState<AllocationSettings | null>(null);
   const [preview, setPreview] = useState<Preview | null>(null);
+  const [adjustment, setAdjustment] = useState("");
   const [pending, setPending] = useState<"load" | "save" | null>(null);
   const [message, setMessage] = useState("");
   const [needsAuth, setNeedsAuth] = useState(false);
@@ -48,10 +50,11 @@ export default function MonthlyAllocationPanel({ ranking }: { ranking: Ranking |
   const saved = settings?.confirmed;
   const forThisRank = saved && saved.referenceDate === ranking?.reference_date ? saved : null;
   const quote = preview?.quote;
-  const quoteDiffers = quote && (!forThisRank || forThisRank.capitalCents !== quote.capitalCents);
+  const adjustmentCents = usdAdjustmentCents(adjustment);
+  const draftCapital = quote && adjustmentCents !== null ? adjustedCapitalCents(quote.capitalCents, adjustmentCents) : null;
+  const quoteDiffers = draftCapital !== null && (!forThisRank || forThisRank.capitalCents !== draftCapital);
   const priorCents = saved?.capitalCents ?? settings?.legacyCents ?? null;
-  const draftTarget = quote ? Math.round(quote.capitalCents * MONTHLY_WEIGHT) : null;
-  const planTarget = forThisRank ? Math.round(forThisRank.capitalCents * MONTHLY_WEIGHT) : draftTarget;
+  const planTarget = draftCapital !== null ? Math.round(draftCapital * MONTHLY_WEIGHT) : null;
   const paused = emergencyReviewTickers(ranking);
   const cashTarget = MONTHLY_CASH_WEIGHT + paused.size * MONTHLY_WEIGHT;
   const plan = preview && planTarget !== null && ranking
@@ -61,6 +64,7 @@ export default function MonthlyAllocationPanel({ ranking }: { ranking: Ranking |
 
   async function loadToss() {
     if (!ranking || ranking.items.length !== 10 || pending) return;
+    const targetToKeep = draftCapital ?? forThisRank?.capitalCents ?? null;
     setPending("load");
     setMessage("");
     setPreview(null);
@@ -72,6 +76,7 @@ export default function MonthlyAllocationPanel({ ranking }: { ranking: Ranking |
       const balance = allocationBalance(data as TossSnapshot);
       if (!balance || !data.quote || data.quote.referenceDate !== ranking.reference_date ||
           data.quote.capitalCents !== balance.capitalCents) throw new Error("토스 달러 합계를 확인하지 못했습니다.");
+      if (targetToKeep !== null) setAdjustment(((targetToKeep - balance.capitalCents) / 100).toFixed(2));
       setPreview({ balance, quote: data.quote });
     } catch (error) {
       setMessage(error instanceof Error ? error.message : "토스 계좌를 조회하지 못했습니다.");
@@ -87,14 +92,14 @@ export default function MonthlyAllocationPanel({ ranking }: { ranking: Ranking |
   }, [needsNewAllocation]);
 
   async function confirmAllocation() {
-    if (!quote || pending) return;
+    if (!quote || pending || adjustmentCents === null || draftCapital === null || !quoteDiffers) return;
     setPending("save");
     setMessage("");
     try {
       const response = await fetch("/api/portfolio/allocation", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(quote),
+        body: JSON.stringify({ ...quote, adjustmentCents }),
       });
       const data = await response.json();
       if (response.status === 401) setNeedsAuth(true);
@@ -127,32 +132,47 @@ export default function MonthlyAllocationPanel({ ranking }: { ranking: Ranking |
       </dl>
       {paused.size > 0 && <p className="monthly-panel-note monthly-allocation-shortfall">긴급 검토 {Array.from(paused).join(" · ")} 매수 보류. 보유 중인 종목의 매도를 가정하지 않으며, 직접 매도 후에는 해당 배정을 현금으로 유지합니다.</p>}
       {forThisRank
-        ? <p className="monthly-panel-note">확정 {koreaTime.format(new Date(forThisRank.confirmedAt))} · 다음 월간 순위까지 이 금액을 사용합니다.</p>
+        ? <p className="monthly-panel-note">확정 {koreaTime.format(new Date(forThisRank.confirmedAt))} · 다음 월간 순위까지 이 금액을 사용합니다.{forThisRank.adjustmentCents !== 0 && ` · 토스 ${format(forThisRank.baseCapitalCents)} / 조정 ${signedDollars.format(forThisRank.adjustmentCents / 100)}`}</p>
         : priorCents !== null && <p className="monthly-panel-note">{saved ? "직전 확정 배정" : "이전에 직접 저장한 배정"} {format(priorCents)}</p>}
       {message && <p className="monthly-panel-note" role="status">{message}</p>}
 
-      {preview && plan && draftTarget !== null && planTarget !== null && (
+      {preview && (
         <div className="monthly-allocation-preview">
           <div className="monthly-panel-heading">
             <div>
               <h3>리밸런싱 추정</h3>
               <p>{koreaTime.format(new Date(preview.quote.checkedAt))} 조회 · USD 주식 평가액 {format(preview.balance.stockCents)} + 달러 매수 가능 {format(preview.balance.buyingPowerCents)}</p>
             </div>
-            {quoteDiffers && <button className="portfolio-primary" type="button" onClick={confirmAllocation} disabled={!!pending || needsAuth}>
+            <button className="portfolio-primary" type="button" onClick={confirmAllocation} disabled={!!pending || needsAuth || !quoteDiffers}>
               {pending === "save" ? "저장 중…" : forThisRank ? "이번 달 배정 다시 확정" : "이번 달 배정 확정"}
+            </button>
+          </div>
+          <div className="monthly-allocation-adjustment">
+            <div><span>토스 실제 달러 합계</span><strong>{format(preview.quote.capitalCents)}</strong></div>
+            <label htmlFor="monthly-capital-adjustment">배정금 조정 (USD)
+              <input id="monthly-capital-adjustment" type="text" inputMode="decimal" value={adjustment}
+                placeholder="예: +500 또는 -100" onChange={(event) => setAdjustment(event.target.value)}
+                disabled={!!pending} aria-invalid={draftCapital === null} />
+            </label>
+            {priorCents !== null && <button className="portfolio-primary" type="button" disabled={!!pending}
+              onClick={() => setAdjustment(((priorCents - preview.quote.capitalCents) / 100).toFixed(2))}>
+              {forThisRank ? "현재 확정액 맞추기" : "직전 배정액 맞추기"}
             </button>}
           </div>
+          <p className="monthly-panel-note">조정액은 배정 계산에만 반영하며 실제 토스 예수금에는 합산하지 않습니다.</p>
+          {draftCapital === null && <p className="monthly-panel-note monthly-allocation-shortfall" role="alert">유효한 달러 조정액을 입력해 주세요. 최종 배정액은 0 이상이어야 합니다.</p>}
+          {plan && draftCapital !== null && planTarget !== null && <>
           <dl className="monthly-allocation-metrics">
-            <div><dt>{quoteDiffers ? "새 배정 제안" : "토스 달러 합계"}</dt><dd>{format(preview.quote.capitalCents)}</dd>
-              {quoteDiffers && priorCents !== null && <small>기존 배정 대비 {signedDollars.format((preview.quote.capitalCents - priorCents) / 100)}</small>}</div>
+            <div><dt>조정 후 배정 제안</dt><dd>{format(draftCapital)}</dd>
+              {priorCents !== null && <small>기존 배정 대비 {signedDollars.format((draftCapital - priorCents) / 100)}</small>}</div>
             <div><dt>조정 기준 · 종목당</dt><dd>{format(planTarget)}</dd>
-              <small>{forThisRank ? "이번 달 확정 기준" : "토스 제안 기준"}</small></div>
+              <small>조정 후 배정의 {MONTHLY_WEIGHT * 100}%</small></div>
             <div><dt>예상 매도액</dt><dd>{format(plan.sellCents)}</dd></div>
             <div><dt>예상 매수액</dt><dd>{format(plan.buyCents)}</dd></div>
             <div><dt>교체 후 예상 예수금</dt><dd className={plan.cashAfterCents < 0 ? "monthly-loss" : "monthly-profit"}>{format(plan.cashAfterCents)}</dd>
               <small>현재보다 {signedDollars.format((plan.sellCents - plan.buyCents) / 100)}</small></div>
           </dl>
-          {quoteDiffers && forThisRank && <p className="monthly-panel-note">실시간 달러 합계로 다시 확정하면 종목당 목표가 {format(draftTarget)}로 바뀝니다.</p>}
+          {quoteDiffers && forThisRank && <p className="monthly-panel-note">다시 확정하기 전까지 기존 종목당 목표는 유지됩니다.</p>}
           <p className="monthly-panel-note">
             USD 보유 전 계좌 합산 · 상위 10종목을 평가액 기준으로 조정하고 지난 목록 이탈 종목의 매도를 가정합니다.
             기타 보유 종목은 유지하며, 체결가·수수료·결제 시점에 따라 실제 주문 가능액은 달라질 수 있습니다.
@@ -169,6 +189,7 @@ export default function MonthlyAllocationPanel({ ranking }: { ranking: Ranking |
               ))}</ul>
             </details>
           )}
+          </>}
         </div>
       )}
     </section>

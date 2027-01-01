@@ -717,6 +717,12 @@ body,.portfolio-page{font-variant-numeric:tabular-nums lining-nums;font-feature-
 .monthly-allocation-metrics dd{margin:4px 0 0;font-size:clamp(15px,2vw,21px);font-weight:700;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .monthly-allocation-preview{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
 .monthly-allocation-preview h3{margin:0;font-size:15px}
+.monthly-allocation-adjustment{display:flex;flex-wrap:wrap;align-items:end;gap:12px;margin:10px 0}
+.monthly-allocation-adjustment>div,.monthly-allocation-adjustment label{display:grid;gap:5px;flex:1;min-width:min(100%,180px);font-size:12px;color:#a6b5c6}
+.monthly-allocation-adjustment strong{font-size:18px;color:#d7e4f0;font-variant-numeric:tabular-nums;min-height:40px;display:flex;align-items:center}
+.monthly-allocation-adjustment input{min-width:0;width:100%;min-height:40px;padding:8px 12px;border:1px solid #45677c;border-radius:8px;background:#0e1721;color:#e4edf6;font:inherit;font-size:16px;font-variant-numeric:tabular-nums}
+.monthly-allocation-adjustment input:focus{outline:2px solid #5bbfa3;outline-offset:1px}
+.monthly-allocation-adjustment input[aria-invalid=true]{border-color:#f9a1a7}
 .monthly-allocation-preview .monthly-allocation-metrics{grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr))}
 .monthly-allocation-shortfall{color:#f9a1a7}
 .monthly-allocation-actions{margin-top:10px;color:#d7e4f0;font-size:13px}

@@ -3,7 +3,7 @@ import path from "node:path";
 import { NextRequest, NextResponse } from "next/server";
 import { isValidAllocationSignature, isValidPortfolioSession, PORTFOLIO_COOKIE_NAME } from "@/lib/portfolio-auth";
 import { supabaseRequest } from "@/lib/portfolio-supabase";
-import { MONTHLY_ALLOCATION_KEY, readAllocation, usdCents } from "@/lib/monthly-allocation";
+import { MONTHLY_ALLOCATION_KEY, readAllocation, confirmAllocationQuote, usdCents } from "@/lib/monthly-allocation";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -38,12 +38,12 @@ export async function GET(request: NextRequest) {
 export async function POST(request: NextRequest) {
   if (!authorized(request)) return reply({ error: "인증이 필요합니다." }, 401);
   const body: unknown = await request.json().catch(() => null);
-  const confirmed = readAllocation({ ...(body && typeof body === "object" ? body : {}), confirmedAt: new Date().toISOString() });
+  const confirmed = confirmAllocationQuote(body, new Date().toISOString());
   if (!confirmed) return reply({ error: "배정 금액을 다시 조회해 주세요." }, 400);
-  const { referenceDate, capitalCents, checkedAt } = confirmed;
+  const { referenceDate, capitalCents, baseCapitalCents, adjustmentCents, checkedAt } = confirmed;
   const quoteAge = Date.now() - Date.parse(checkedAt);
   if (quoteAge < -60_000 || quoteAge > 15 * 60_000 ||
-      !isValidAllocationSignature(referenceDate, capitalCents, checkedAt, (body as Record<string, unknown>).signature)) {
+      !isValidAllocationSignature(referenceDate, baseCapitalCents, checkedAt, (body as Record<string, unknown>).signature)) {
     return reply({ error: "토스 조회 정보가 만료되었거나 변경됐습니다. 다시 조회해 주세요." }, 409);
   }
 
@@ -56,7 +56,8 @@ export async function POST(request: NextRequest) {
     if (!owner) return reply({ error: "배정 자금 저장 계정을 확인할 수 없습니다." }, 503);
     const settings = owner.calculator_settings ?? {};
     const stored = readAllocation(settings[MONTHLY_ALLOCATION_KEY]);
-    if (stored?.referenceDate === referenceDate && stored.checkedAt === checkedAt && stored.capitalCents === capitalCents) {
+    if (stored?.referenceDate === referenceDate && stored.checkedAt === checkedAt && stored.capitalCents === capitalCents &&
+        stored.baseCapitalCents === baseCapitalCents && stored.adjustmentCents === adjustmentCents) {
       return reply({ confirmed: stored });
     }
     if (stored && Date.parse(stored.checkedAt) > Date.parse(checkedAt)) {

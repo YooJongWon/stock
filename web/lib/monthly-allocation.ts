@@ -5,13 +5,41 @@ export const MONTHLY_STOCK_COUNT = 10;
 export const MONTHLY_CASH_WEIGHT = 1 - MONTHLY_WEIGHT * MONTHLY_STOCK_COUNT;
 export const MONTHLY_ALLOCATION_KEY = "monthlyAllocation";
 export type AllocationQuote = { referenceDate: string; capitalCents: number; checkedAt: string; signature: string };
-export type MonthlyAllocation = Omit<AllocationQuote, "signature"> & { confirmedAt: string };
+export type MonthlyAllocation = Omit<AllocationQuote, "signature"> & { confirmedAt: string; baseCapitalCents: number; adjustmentCents: number };
 export type AllocationSettings = { confirmed: MonthlyAllocation | null; legacyCents: number | null };
 
 export function usdCents(value: string | null | undefined) {
   if (typeof value !== "string" || !/^\d+(\.\d+)?$/.test(value)) return null;
   const cents = Math.round(Number(value) * 100);
   return Number.isSafeInteger(cents) ? cents : null;
+}
+
+export function usdAdjustmentCents(value: string): number | null {
+  const input = value.trim();
+  if (!input) return 0;
+  const match = /^([+-]?)(\d+|\d{1,3}(?:,\d{3})+)(?:\.(\d{0,2}))?$/.exec(input);
+  if (!match) return null;
+  const magnitude = Number(match[2].replaceAll(",", "")) * 100 + Number((match[3] ?? "").padEnd(2, "0"));
+  return Number.isSafeInteger(magnitude) ? (match[1] === "-" ? -magnitude : magnitude) : null;
+}
+
+export function adjustedCapitalCents(base: number, adjustment: number): number | null {
+  const total = base + adjustment;
+  return Number.isSafeInteger(base) && base >= 0 && Number.isSafeInteger(adjustment) &&
+    Number.isSafeInteger(total) && total >= 0 ? total : null;
+}
+
+// The quote's capital is the signed Toss snapshot, never the user's adjusted total.
+export function confirmAllocationQuote(value: unknown, confirmedAt: string): MonthlyAllocation | null {
+  if (!value || typeof value !== "object") return null;
+  const quote = value as Record<string, unknown>;
+  const base = quote.capitalCents;
+  const adjustment = quote.adjustmentCents === undefined ? 0 : quote.adjustmentCents;
+  if (typeof base !== "number" || typeof adjustment !== "number") return null;
+  const capitalCents = adjustedCapitalCents(base, adjustment);
+  if (capitalCents === null) return null;
+  return readAllocation({ referenceDate: quote.referenceDate, checkedAt: quote.checkedAt, confirmedAt,
+    capitalCents, baseCapitalCents: base, adjustmentCents: adjustment });
 }
 
 export function allocationTicker(symbol: string) {
@@ -87,5 +115,10 @@ export function readAllocation(value: unknown): MonthlyAllocation | null {
       !Number.isSafeInteger(row.capitalCents) || row.capitalCents < 0 ||
       typeof row.checkedAt !== "string" || !Number.isFinite(Date.parse(row.checkedAt)) ||
       typeof row.confirmedAt !== "string" || !Number.isFinite(Date.parse(row.confirmedAt))) return null;
-  return { referenceDate: row.referenceDate, capitalCents: row.capitalCents, checkedAt: row.checkedAt, confirmedAt: row.confirmedAt };
+  const legacy = row.baseCapitalCents === undefined && row.adjustmentCents === undefined;
+  const baseCapitalCents = legacy ? row.capitalCents : row.baseCapitalCents;
+  const adjustmentCents = legacy ? 0 : row.adjustmentCents;
+  if (adjustedCapitalCents(baseCapitalCents, adjustmentCents) !== row.capitalCents) return null;
+  return { referenceDate: row.referenceDate, capitalCents: row.capitalCents, checkedAt: row.checkedAt, confirmedAt: row.confirmedAt,
+    baseCapitalCents, adjustmentCents };
 }
